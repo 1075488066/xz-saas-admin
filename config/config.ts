@@ -12,7 +12,7 @@ export default defineConfig({
     hmr: true,
   },
   layout: {
-    name: 'Ant Design Pro',
+    name: '象征技术',
     locale: true,
     siderWidth: 208,
   },
@@ -65,10 +65,21 @@ export default defineConfig({
     //   ],
     // },
     {
-      name: '提现审核',
+      name: 'withdrawalAudit', //提现审核
       icon: 'table',
       path: '/list',
       component: './WithdrawalAudit',
+    },
+    {
+      name: 'noticeList',
+      icon: 'SnippetsOutlined',
+      path: '/notice/list',
+      component: './NoticeList',
+    },
+    {
+      path: '/notice/detail',
+      component: './NoticeDetail',
+      hideInMenu: true,
     },
     {
       path: '/',

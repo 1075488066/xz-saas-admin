@@ -13,7 +13,7 @@ export default {
     locale: true,
     defaultOpenAll: true,
   },
-  title: 'Ant Design Pro',
+  title: '象征技术',
   pwa: false,
   iconfontUrl: '',
 } as LayoutSettings & {

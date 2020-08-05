@@ -1,4 +1,4 @@
-import { Alert, Checkbox, message } from 'antd';
+import { Alert, message } from 'antd';
 import React, { useState } from 'react';
 import { Link, SelectLang, history, useModel } from 'umi';
 import { getPageQuery } from '@/utils/utils';
@@ -7,7 +7,7 @@ import { LoginParamsType, fakeAccountLogin } from '@/services/login';
 import LoginFrom from './components/Login';
 import styles from './style.less';
 
-const { Tab, Username, Password, Mobile, Captcha, Submit } = LoginFrom;
+const { Tab, Username, Password, Submit } = LoginFrom;
 
 const LoginMessage: React.FC<{
   content: string;
@@ -25,7 +25,7 @@ const LoginMessage: React.FC<{
 /**
  * 此方法会跳转到 redirect 参数所在的位置
  */
-const replaceGoto = () => {
+const replaceGoto = (): void => {
   const urlParams = new URL(window.location.href);
   const params = getPageQuery();
   let { redirect } = params as { redirect: string };
@@ -49,7 +49,7 @@ const Login: React.FC<{}> = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const { refresh } = useModel('@@initialState');
-  const [autoLogin, setAutoLogin] = useState(true);
+  // const [autoLogin, setAutoLogin] = useState(true);
   const [type, setType] = useState<string>('account');
 
   const handleSubmit = async (values: LoginParamsType) => {
@@ -150,7 +150,7 @@ const Login: React.FC<{}> = () => {
                 ]}
               />
             </Tab> */}
-            <div>
+            {/* <div>
               <Checkbox checked={autoLogin} onChange={(e) => setAutoLogin(e.target.checked)}>
                 自动登录
               </Checkbox>
@@ -161,13 +161,13 @@ const Login: React.FC<{}> = () => {
               >
                 忘记密码
               </a>
-            </div>
+            </div> */}
             <Submit loading={submitting}>登录</Submit>
-            <div className={styles.other}>
+            {/* <div className={styles.other}>
               <Link className={styles.register} to="/user/register">
                 注册账户
               </Link>
-            </div>
+            </div> */}
           </LoginFrom>
         </div>
       </div>
