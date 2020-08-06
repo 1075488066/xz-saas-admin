@@ -1,15 +1,23 @@
 import { request, history } from 'umi';
 import { message } from 'antd';
 
-const callback = ({ res, res: { code }, resolve, reject }: any) => {
-  if (code === 200) {
+const callback = <T>({
+  res,
+  resolve,
+  reject,
+}: {
+  res: any;
+  resolve: (value?: T | PromiseLike<T>) => void;
+  reject: (reason?: any) => void;
+}) => {
+  if (res.code === 200) {
     resolve(res);
   } else if (
-    code === 500001 ||
-    code === 500002 ||
-    code === 500003 ||
-    code === 500004 ||
-    code === 500005
+    res.code === 500001 ||
+    res.code === 500002 ||
+    res.code === 500003 ||
+    res.code === 500004 ||
+    res.code === 500005
   ) {
     // 跳转到登录页面前，取消其他所有网络请求
     // cancelAllRequest();
@@ -21,23 +29,27 @@ const callback = ({ res, res: { code }, resolve, reject }: any) => {
   }
 };
 
+interface RequestMethod {
+  <T>(url: string, data: {}, config: {}): Promise<T>;
+}
+
 // 单请求
-export const get = <T = any>(url: string, params = {}, config = {}) => {
+export const get: RequestMethod = <T = any>(url: string, params = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
     request<T>(url, { method: 'GET', params, ...config }).then((res) => {
-      callback({ res, resolve, reject });
+      callback<T>({ res, resolve, reject });
     });
   });
 };
 
-export const post = <T = any>(url: string, data = {}, config = {}) => {
+export const post: RequestMethod = <T = any>(url: string, data = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
     request<T>(url, {
       method: 'POST',
       data,
       ...config,
     }).then((res) => {
-      callback({ res, resolve, reject });
+      callback<T>({ res, resolve, reject });
     });
   });
 };
