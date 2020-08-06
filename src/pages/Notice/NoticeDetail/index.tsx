@@ -43,7 +43,7 @@ const Detail: React.FC<{
 
   useEffect(() => {
     if (oEditor.current) {
-      oEditor.current.editor.setContent(value);
+      // oEditor.current.editor.setContent(value);
     }
   }, [value]);
 

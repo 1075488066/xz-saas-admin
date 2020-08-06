@@ -38,7 +38,7 @@ export const getHashids = (...args: any[]) => {
   return new Hashids(...args);
 };
 // 获取图片尺寸
-export const getImageSize = (file: any) => {
+export const getImageSize = (file: File) => {
   return new Promise<{ w?: number; h?: number } | null>((resolve) => {
     if (!file.type.startsWith('image/')) {
       resolve(null);

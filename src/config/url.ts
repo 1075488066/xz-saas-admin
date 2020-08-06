@@ -137,7 +137,7 @@ const CONFIG = {
   },
 };
 
-const config = CONFIG['beta' || (REACT_APP_API_ENV as string)];
+const config = CONFIG[REACT_APP_API_ENV];
 
 if (!config) {
   throw new Error(`请检查环境配置，当前环境：[${REACT_APP_API_ENV}]`);

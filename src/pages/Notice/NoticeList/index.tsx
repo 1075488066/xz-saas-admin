@@ -25,7 +25,7 @@ const getTableData = (
   }));
 };
 
-const TableList: React.FC = () => {
+const TableList = () => {
   const [form] = Form.useForm();
   const history = useHistory();
 
