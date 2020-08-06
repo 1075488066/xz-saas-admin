@@ -12,9 +12,10 @@ export default defineConfig({
     hmr: true,
   },
   layout: {
-    name: '象征技术',
+    name: '象征技术运营后台',
     locale: true,
     siderWidth: 208,
+    logo: '/logo.png',
   },
   locale: {
     // default zh-CN

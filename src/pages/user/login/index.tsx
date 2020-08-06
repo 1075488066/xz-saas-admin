@@ -85,7 +85,7 @@ const Login: React.FC<{}> = () => {
           <div className={styles.header}>
             <Link to="/">
               <img alt="logo" className={styles.logo} src={logo} />
-              <span className={styles.title}>象征技术</span>
+              <span className={styles.title}>象征技术运营后台</span>
             </Link>
           </div>
         </div>

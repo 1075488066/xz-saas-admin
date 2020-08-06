@@ -13,7 +13,7 @@ export default {
     locale: true,
     defaultOpenAll: true,
   },
-  title: '象征技术',
+  title: '象征技术运营后台',
   pwa: false,
   iconfontUrl: '',
 } as LayoutSettings & {
