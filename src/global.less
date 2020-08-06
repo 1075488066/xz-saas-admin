@@ -52,3 +52,120 @@ ol {
     min-height: 100vh;
   }
 }
+
+//搜索表单
+.query-form-container {
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(235, 238, 245, 1);
+  background: rgba(255, 255, 255, 1);
+  margin-bottom: 16px;
+
+  & > .ant-form.ant-form-inline {
+    .ant-form-item {
+      margin-right: 0;
+      margin-bottom: 16px;
+
+      &.query-range-picker {
+        & > .ant-form-item-control {
+          width: 500px;
+
+          .ant-picker-range {
+            width: 100%;
+          }
+        }
+      }
+
+      &.query-date-range {
+        width: 100%;
+      }
+
+      &.query-buttons {
+        width: 100%;
+        padding-left: 100px;
+        margin-bottom: 0;
+      }
+
+      & > .ant-form-item-label {
+        width: 100px;
+      }
+
+      & > .ant-form-item-control {
+        width: 180px;
+      }
+    }
+  }
+}
+
+.query-tabs-container {
+  .ant-tabs {
+    .ant-tabs-tab {
+      width: 80px;
+      margin-right: 10px !important;
+      justify-content: center;
+      font-size: 14px;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: 500;
+      color: rgba(48, 49, 51, 1);
+    }
+
+    .ant-tabs-tab.ant-tabs-tab-active {
+      color: @primary-color;
+    }
+  }
+}
+
+//tabs
+.query-tabs-container {
+  padding: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(235, 238, 245, 1);
+  background: rgba(255, 255, 255, 1);
+
+  .ant-tabs {
+    &.ant-tabs-top {
+      & > .ant-tabs-nav {
+        &::before {
+          border-bottom: 2px solid #f0f0f0;
+        }
+      }
+    }
+
+    .ant-tabs-tab {
+      margin: 0;
+      text-align: center;
+      padding-left: 40px;
+      padding-right: 40px;
+      font-weight: bold;
+
+      &.ant-tabs-tab-active {
+      }
+    }
+  }
+
+  .query-table-container {
+    padding: 16px 0;
+    border: none;
+  }
+}
+
+//table
+.query-table-container {
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(235, 238, 245, 1);
+  background: rgba(255, 255, 255, 1);
+
+  .query-table-container {
+    padding: 16px 0;
+    border: none;
+  }
+
+  .query-tabs-container {
+    padding: 16px 0;
+    padding-bottom: 0;
+    border: none;
+  }
+}

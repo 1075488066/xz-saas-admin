@@ -1,0 +1,225 @@
+import React, { useEffect, useCallback, useRef } from 'react';
+import { request, useHistory } from 'umi';
+import { Form, Input, Select, Button, message } from 'antd';
+import { Editor } from '@tinymce/tinymce-react';
+import FormSwitch from '@/components/FormSwitch/index';
+import { sysProductIds, storesysNoticeTypes } from '@/services/notice';
+import Cfg from '@/config';
+import { getSuffix, getHashids, getImageSize, getPageQuery } from '@/utils/utils';
+
+const genFileName = () => {
+  const hashids = getHashids('xz-aliyunoss-upload', 0, 'abcdefghijklmnopqrstuvwxyz1234567890');
+  return `file_${hashids.encode(Date.now() + (Math.random() * (999 - 100) + 100).toFixed(0))}`;
+};
+
+const Detail: React.FC<{
+  value?: string;
+  onChange?: (value: string) => void;
+}> = ({ value = '', onChange }) => {
+  const oEditor = useRef<any>(null);
+  // 获取上传凭证
+  const genPolicy = useCallback((fileName) => {
+    return request('/oss/direct/getPolicy', {
+      method: 'GET',
+      params: {
+        fileName,
+      },
+      headers: {
+        'x-access-token': 'b4bb53c87af5eaf7440f1d9f39055dfbc87b2571',
+        'x-storesys-id': '54VZM7NQ3G',
+        'x-token-time': '1596685593101',
+        'x-user-id': 'SA00000018',
+      },
+    }).then(({ data }) => {
+      return data;
+    });
+  }, []);
+
+  const handleEditorChange = (e) => {
+    if (onChange) {
+      onChange(e.target.getContent());
+    }
+  };
+
+  useEffect(() => {
+    if (oEditor.current) {
+      oEditor.current.editor.setContent(value);
+    }
+  }, [value]);
+
+  return (
+    <Editor
+      ref={oEditor}
+      initialValue={value}
+      init={{
+        language_url: '/tinymce/zh_CN.js',
+        language: 'zh_CN',
+        height: 500,
+        menubar: false,
+        // plugins: [
+        //   'advlist autolink lists link image',
+        //   'charmap print preview anchor help',
+        //   'searchreplace visualblocks code',
+        //   'insertdatetime media table paste wordcount',
+        // ],
+        plugins: 'link lists image code table colorpicker textcolor wordcount contextmenu',
+        toolbar:
+          'bold italic underline strikethrough | fontsizeselect | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent blockquote | undo redo | image code | removeformat',
+        images_upload_handler: async (blobInfo: any, success: any, failure: any) => {
+          // 上传之前获取凭证
+          const ossData = await genPolicy(blobInfo.filename());
+          let filename = genFileName();
+          const size = await getImageSize(blobInfo.blob());
+          if (size) {
+            filename += `-w${size.w}_h${size.h}`;
+          }
+          const key = ossData.dir + filename + getSuffix(blobInfo.filename());
+
+          const formData = new FormData();
+          formData.append('key', key);
+          formData.append('OSSAccessKeyId', ossData.accessid);
+          formData.append('policy', ossData.policy);
+          formData.append('Signature', ossData.signature);
+          formData.append('success_action_status', '200');
+          formData.append('callback', ossData.callback);
+          formData.append('file', blobInfo.blob(), blobInfo.filename());
+
+          const result = await request(ossData.host, {
+            method: 'POST',
+            data: formData,
+          });
+
+          if (result.code * 1 === 200) {
+            success(Cfg.ossDomain + key);
+          } else {
+            failure('上传失败');
+          }
+        },
+      }}
+      onChange={handleEditorChange}
+    />
+  );
+};
+
+const layout = {
+  labelCol: {
+    span: 3,
+  },
+  wrapperCol: {
+    span: 19,
+  },
+};
+
+const tailLayout = {
+  wrapperCol: { offset: 3 },
+};
+
+const NoticeDetail: React.FC = () => {
+  const { sysStoresysNoticeId } = getPageQuery();
+  const [form] = Form.useForm();
+  const history = useHistory();
+
+  const loadData = () => {
+    request('/notice/queryNoticeInfoById', {
+      method: 'POST',
+      data: {
+        sysStoresysNoticeId: Number(sysStoresysNoticeId),
+        scene: 0,
+      },
+    }).then((res) => {
+      if (res.data) {
+        form.setFieldsValue({
+          ...res.data,
+        });
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (sysStoresysNoticeId) {
+      loadData();
+    }
+  }, []);
+
+  // 保存
+  const onFinish = (values: {}) => {
+    request(sysStoresysNoticeId ? '/notice/upNoticeInfo' : '/notice/addNoticeInfo', {
+      method: 'POST',
+      data: {
+        ...values,
+        sysStoresysNoticeId: Number(sysStoresysNoticeId),
+      },
+    }).then(() => {
+      message.success('保存成功');
+      history.goBack();
+    });
+  };
+
+  return (
+    <Form
+      {...layout}
+      form={form}
+      onFinish={onFinish}
+      initialValues={{
+        sysProductId: 1,
+        storesysNoticeType: 1,
+        storesysIsShow: 1,
+      }}
+    >
+      <Form.Item
+        label="产品线"
+        name="sysProductId"
+        rules={[{ required: true, message: '请选择产品线' }]}
+      >
+        <Select>
+          {sysProductIds.map(({ label, value }) => {
+            return (
+              <Select.Option value={value} key={value}>
+                {label}
+              </Select.Option>
+            );
+          })}
+        </Select>
+      </Form.Item>
+      <Form.Item
+        label="公告标题"
+        name="storesysNoticeTitle"
+        rules={[{ required: true, message: '请输入公告标题' }]}
+      >
+        <Input />
+      </Form.Item>
+      <Form.Item
+        label="公告类型"
+        name="storesysNoticeType"
+        rules={[{ required: true, message: '请选择公告类型' }]}
+      >
+        <Select allowClear placeholder="全部">
+          {storesysNoticeTypes.map(({ label, value }) => {
+            return (
+              <Select.Option value={value} key={value}>
+                {label}
+              </Select.Option>
+            );
+          })}
+        </Select>
+      </Form.Item>
+      <Form.Item label="是否显示" name="storesysIsShow" valuePropName="checked">
+        <FormSwitch />
+      </Form.Item>
+      <Form.Item
+        label="公告详情"
+        name="storesysNoticeContent"
+        rules={[{ required: true, message: '请输入详情' }]}
+      >
+        <Detail />
+      </Form.Item>
+      <Form.Item {...tailLayout}>
+        <Button type="primary" htmlType="submit">
+          保存
+        </Button>
+      </Form.Item>
+    </Form>
+  );
+};
+
+export default NoticeDetail;

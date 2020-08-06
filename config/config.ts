@@ -3,7 +3,7 @@ import { defineConfig } from 'umi';
 import defaultSettings from './defaultSettings';
 import proxy from './proxy';
 
-const { REACT_APP_ENV } = process.env;
+const { REACT_APP_ENV, REACT_APP_API_ENV } = process.env;
 
 export default defineConfig({
   hash: true,
@@ -71,15 +71,22 @@ export default defineConfig({
       component: './WithdrawalAudit',
     },
     {
-      name: 'noticeList',
+      path: '/notice',
+      name: 'notice',
       icon: 'SnippetsOutlined',
-      path: '/notice/list',
-      component: './NoticeList',
-    },
-    {
-      path: '/notice/detail',
-      component: './NoticeDetail',
-      hideInMenu: true,
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/notice/list',
+          component: './Notice/NoticeList',
+        },
+        {
+          path: '/notice/detail',
+          component: './Notice/NoticeDetail',
+          hideInMenu: true,
+        },
+      ],
     },
     {
       path: '/',
@@ -100,5 +107,8 @@ export default defineConfig({
   proxy: proxy[REACT_APP_ENV || 'dev'],
   manifest: {
     basePath: '/',
+  },
+  define: {
+    REACT_APP_API_ENV: REACT_APP_API_ENV || 'pro',
   },
 });

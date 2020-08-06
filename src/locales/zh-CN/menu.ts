@@ -51,5 +51,6 @@ export default {
   'menu.editor.koni': '拓扑编辑器',
 
   'menu.withdrawalAudit': '提现审核',
-  'menu.noticeList': '公告列表',
+  'menu.notice': '公告管理',
+  'menu.notice.list': '公告列表',
 };

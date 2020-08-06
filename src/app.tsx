@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import { queryCurrent } from './services/user';
 
 import defaultSettings from '../config/defaultSettings';
+import { getUrl } from './config/url';
 
 export async function getInitialState(): Promise<{
   currentUser?: API.CurrentUser;
@@ -84,9 +85,14 @@ const errorHandler = (error: { response: Response }) => {
       message: '网络异常',
     });
   }
-  throw error;
+  // throw error;
 };
 
 export const request: RequestConfig = {
   errorHandler,
+  requestInterceptors: [
+    (url, options) => {
+      return { url: getUrl(url), options };
+    },
+  ],
 };
