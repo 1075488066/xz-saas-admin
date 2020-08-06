@@ -3,22 +3,20 @@ import { Table, Switch, Form, Popconfirm, message } from 'antd';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable } from 'ahooks';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
-import { request, useHistory } from 'umi';
+import { useHistory } from 'umi';
 import moment from 'moment';
 import { Result, sysProductIds, storesysNoticeTypes, Notice } from '@/services/notice';
 import QueryFrom from './components/QueryForm';
+import { post } from '@/utils/request';
 
 const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
 ): Promise<Result> => {
-  return request('/notice/queryPageNoticeInfoList', {
-    method: 'POST',
-    data: {
-      currentPage: current,
-      pageSize,
-      ...formData,
-    },
+  return post('/notice/queryPageNoticeInfoList', {
+    currentPage: current,
+    pageSize,
+    ...formData,
   }).then((res) => ({
     total: res.data.total,
     list: res.data.records,
@@ -35,11 +33,8 @@ const TableList = () => {
   });
 
   const handleDel = ({ sysStoresysNoticeId }: { sysStoresysNoticeId: number }) => {
-    request('/notice/delNoticeInfo', {
-      method: 'POST',
-      data: {
-        sysStoresysNoticeId,
-      },
+    post('/notice/delNoticeInfo', {
+      sysStoresysNoticeId,
     }).then(() => {
       message.success('删除成功!');
       search.submit();

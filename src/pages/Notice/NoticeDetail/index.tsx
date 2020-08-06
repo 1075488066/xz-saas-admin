@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useRef } from 'react';
+import React, { useEffect, useCallback, useRef, useState } from 'react';
 import { request, useHistory } from 'umi';
 import { Form, Input, Select, Button, message } from 'antd';
 import { Editor } from '@tinymce/tinymce-react';
@@ -6,6 +6,7 @@ import FormSwitch from '@/components/FormSwitch/index';
 import { sysProductIds, storesysNoticeTypes } from '@/services/notice';
 import Cfg from '@/config';
 import { getSuffix, getHashids, getImageSize, getPageQuery } from '@/utils/utils';
+import { get, post } from '@/utils/request';
 
 const genFileName = () => {
   const hashids = getHashids('xz-aliyunoss-upload', 0, 'abcdefghijklmnopqrstuvwxyz1234567890');
@@ -19,18 +20,20 @@ const Detail: React.FC<{
   const oEditor = useRef<any>(null);
   // 获取上传凭证
   const genPolicy = useCallback((fileName) => {
-    return request('/oss/direct/getPolicy', {
-      method: 'GET',
-      params: {
+    return get(
+      '/oss/direct/getPolicy',
+      {
         fileName,
       },
-      headers: {
-        'x-access-token': 'b4bb53c87af5eaf7440f1d9f39055dfbc87b2571',
-        'x-storesys-id': '54VZM7NQ3G',
-        'x-token-time': '1596685593101',
-        'x-user-id': 'SA00000018',
+      {
+        headers: {
+          'x-access-token': 'b4bb53c87af5eaf7440f1d9f39055dfbc87b2571',
+          'x-storesys-id': '54VZM7NQ3G',
+          'x-token-time': '1596685593101',
+          'x-user-id': 'SA00000018',
+        },
       },
-    }).then(({ data }) => {
+    ).then(({ data }) => {
       return data;
     });
   }, []);
@@ -40,13 +43,6 @@ const Detail: React.FC<{
       onChange(e.target.getContent());
     }
   };
-
-  useEffect(() => {
-    if (oEditor.current) {
-      // oEditor.current.editor.setContent(value);
-    }
-  }, [value]);
-
   return (
     <Editor
       ref={oEditor}
@@ -84,10 +80,7 @@ const Detail: React.FC<{
           formData.append('callback', ossData.callback);
           formData.append('file', blobInfo.blob(), blobInfo.filename());
 
-          const result = await request(ossData.host, {
-            method: 'POST',
-            data: formData,
-          });
+          const result = await post(ossData.host, formData);
 
           if (result.code * 1 === 200) {
             success(Cfg.ossDomain + key);
@@ -118,6 +111,7 @@ const NoticeDetail: React.FC = () => {
   const { sysStoresysNoticeId } = getPageQuery();
   const [form] = Form.useForm();
   const history = useHistory();
+  const [dataIsLoad, setDataIsLoad] = useState(false);
 
   const loadData = () => {
     request('/notice/queryNoticeInfoById', {
@@ -132,12 +126,15 @@ const NoticeDetail: React.FC = () => {
           ...res.data,
         });
       }
+      setDataIsLoad(true);
     });
   };
 
   useEffect(() => {
     if (sysStoresysNoticeId) {
       loadData();
+    } else {
+      setDataIsLoad(true);
     }
   }, []);
 
@@ -206,13 +203,15 @@ const NoticeDetail: React.FC = () => {
       <Form.Item label="是否显示" name="storesysIsShow" valuePropName="checked">
         <FormSwitch />
       </Form.Item>
-      <Form.Item
-        label="公告详情"
-        name="storesysNoticeContent"
-        rules={[{ required: true, message: '请输入详情' }]}
-      >
-        <Detail />
-      </Form.Item>
+      {dataIsLoad ? (
+        <Form.Item
+          label="公告详情"
+          name="storesysNoticeContent"
+          rules={[{ required: true, message: '请输入详情' }]}
+        >
+          <Detail />
+        </Form.Item>
+      ) : null}
       <Form.Item {...tailLayout}>
         <Button type="primary" htmlType="submit">
           保存
