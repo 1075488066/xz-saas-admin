@@ -41,10 +41,14 @@ export default defineConfig({
           path: '/user/login',
           component: './user/login',
         },
+        {
+          name: '空白页面',
+          icon: 'smile',
+          path: '/userinfo',
+          component: './UserInfo',
+        },
       ],
-    },
-
-    // {
+    }, // {
     //   path: '/welcome',
     //   name: 'welcome',
     //   icon: 'smile',
@@ -68,7 +72,7 @@ export default defineConfig({
     {
       name: 'withdrawalAudit', //提现审核
       icon: 'table',
-      path: '/list',
+      path: '/withdrawalAudit',
       component: './WithdrawalAudit',
     },
     {
@@ -88,6 +92,12 @@ export default defineConfig({
           hideInMenu: true,
         },
       ],
+    },
+    {
+      name: '用户信息',
+      icon: 'table',
+      path: '/userInfo',
+      component: './UserInfo',
     },
     {
       path: '/',
