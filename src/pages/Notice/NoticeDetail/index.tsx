@@ -63,7 +63,7 @@ const Detail: React.FC<{
           'bold italic underline strikethrough | fontsizeselect | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent blockquote | undo redo | image code | removeformat',
         images_upload_handler: async (blobInfo: any, success: any, failure: any) => {
           // 上传之前获取凭证
-          const ossData = await genPolicy(blobInfo.filename());
+          const ossData: any = await genPolicy(blobInfo.filename());
           let filename = genFileName();
           const size = await getImageSize(blobInfo.blob());
           if (size) {

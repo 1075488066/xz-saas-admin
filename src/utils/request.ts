@@ -30,11 +30,11 @@ const callback = <T>({
 };
 
 interface RequestMethod {
-  <T>(url: string, data: {}, config: {}): Promise<T>;
+  <T = any>(url: string, data?: {}, config?: {}): Promise<T>;
 }
 
 // 单请求
-export const get: RequestMethod = <T = any>(url: string, params = {}, config = {}) => {
+export const get: RequestMethod = <T>(url: string, params = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
     request<T>(url, { method: 'GET', params, ...config }).then((res) => {
       callback<T>({ res, resolve, reject });
@@ -42,7 +42,7 @@ export const get: RequestMethod = <T = any>(url: string, params = {}, config = {
   });
 };
 
-export const post: RequestMethod = <T = any>(url: string, data = {}, config = {}) => {
+export const post: RequestMethod = <T>(url: string, data = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
     request<T>(url, {
       method: 'POST',
