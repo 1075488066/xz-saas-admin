@@ -14,17 +14,17 @@ export async function getInitialState(): Promise<{
   settings?: LayoutSettings;
 }> {
   // 如果是登录页面，不执行
-  if (history.location.pathname !== '/user/login') {
-    try {
-      const currentUser = await queryCurrent();
-      return {
-        currentUser,
-        settings: defaultSettings,
-      };
-    } catch (error) {
-      history.push('/user/login');
-    }
-  }
+  // if (history.location.pathname !== '/user/login') {
+  //   try {
+  //     const currentUser = await queryCurrent();
+  //     return {
+  //       currentUser,
+  //       settings: defaultSettings,
+  //     };
+  //   } catch (error) {
+  //     history.push('/user/login');
+  //   }
+  // }
   return {
     settings: defaultSettings,
   };
@@ -84,7 +84,7 @@ const errorHandler = (error: { response: Response }) => {
       message: '网络异常',
     });
   }
-  // throw error;
+  throw error;
 };
 
 export const request: RequestConfig = {

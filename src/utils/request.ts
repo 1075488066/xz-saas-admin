@@ -10,6 +10,7 @@ const callback = <T>({
   resolve: (value?: T | PromiseLike<T>) => void;
   reject: (reason?: any) => void;
 }) => {
+  console.log(res)
   if (res.code === 200) {
     resolve(res);
   } else if (
@@ -37,6 +38,7 @@ interface RequestMethod {
 export const get: RequestMethod = <T>(url: string, params = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
     request<T>(url, { method: 'GET', params, ...config }).then((res) => {
+      console.log(res)
       callback<T>({ res, resolve, reject });
     });
   });
@@ -49,7 +51,10 @@ export const post: RequestMethod = <T>(url: string, data = {}, config = {}) => {
       data,
       ...config,
     }).then((res) => {
-      callback<T>({ res, resolve, reject });
+      console.log(res)
+      // callback<T>({ res, resolve, reject });
+    }).catch(err => {
+      console.log(err)
     });
   });
 };
