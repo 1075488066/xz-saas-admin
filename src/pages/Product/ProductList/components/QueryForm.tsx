@@ -8,7 +8,7 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
   return (
     <div className="query-form-container">
       <Form layout="inline" form={form}>
-        <Form.Item label="产品名称" name="storesysNoticeTitle">
+        <Form.Item label="产品名称" name="mainProductName">
           <Input placeholder="标题关键字" />
         </Form.Item>
         <Form.Item className="query-buttons">
@@ -16,11 +16,11 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
             <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
               查询
             </Button>
-            <Button onClick={() => form.resetFields()}>重置</Button>
+            <Button onClick={() => search.reset()}>重置</Button>
             <Button
               type="primary"
               icon={<PlusOutlined />}
-              onClick={() => history.push('/product/detail')}
+              onClick={() => history.push({ pathname: '/product/detail', state: {} })}
             >
               新增
             </Button>

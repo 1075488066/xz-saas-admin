@@ -1,0 +1,54 @@
+.upload-image-list-dialog{
+  user-select: none;
+  .upload-image-list-wrap{
+    .upload-image-list{
+      margin:20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      .upload-image-item{
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 0 0 100px;
+        height: 100px;
+        overflow: hidden;
+        border: 1px dashed #d9d9d9;
+        padding: 5px;
+        margin-right:6px;
+        margin-bottom:6px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        position: relative;
+        .upload-images-item-img{
+          display: block;
+          width: 100%;
+          height:100%;
+          background-size: contain;
+          background-position: center center;
+          background-repeat: no-repeat;
+        }
+        .select-index-tag{
+          position: absolute;
+          right: 0;
+          top: 0;
+          color: #fff;
+          width: 20px;
+          height: 20px;
+          background: @primary-color;
+          text-align: center;
+          line-height: 20px;
+        }
+        &.upload-image-item-active{
+          border: 1px solid @primary-color;
+        }
+        &.upload-image-item-disabled{
+          opacity: 0.5;
+        }
+      }
+    }
+    :global(.ant-pagination){
+      text-align: right;
+    }
+  }
+}

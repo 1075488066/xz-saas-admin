@@ -47,12 +47,12 @@ export default defineConfig({
           path: '/user/login',
           component: './user/login',
         },
-        {
-          name: '空白页面',
-          icon: 'smile',
-          path: '/userinfo',
-          component: './UserInfo',
-        },
+        // {
+        //   name: '空白页面',
+        //   icon: 'smile',
+        //   path: '/userinfo',
+        //   component: './UserInfo',
+        // },
       ],
     }, // {
     //   path: '/welcome',

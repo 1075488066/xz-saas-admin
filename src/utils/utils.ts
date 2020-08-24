@@ -64,3 +64,7 @@ export const getImageSize = (file: File) => {
     }
   });
 };
+//生成唯一id
+export const getUniqueId = (prefix: string = 'xz'): string => {
+  return prefix + (Math.random() + '').replace(/\D/g, '');
+};

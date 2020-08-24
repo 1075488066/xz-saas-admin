@@ -114,6 +114,11 @@ const ApiInfos = [
     service: '/api/system',
     dev: 'http://192.168.1.4:8088',
   },
+  {
+    key: '/system/',
+    service: '/api/system',
+    dev: 'http://192.168.100.115:8088',
+  },
 ];
 
 const genMap = ({ origin = 'https://saas.xzintl.com', isDev = false } = {}) => {
