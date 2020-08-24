@@ -84,11 +84,17 @@ const errorHandler = (error: { response: Response }) => {
       message: '网络异常',
     });
   }
-  throw error;
 };
 
 export const request: RequestConfig = {
   errorHandler,
+  errorConfig: {
+    adaptor: () => {
+      return {
+        success: true,
+      };
+    },
+  },
   requestInterceptors: [
     (url, options) => {
       return { url: getUrl(url), options };
