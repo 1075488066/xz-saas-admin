@@ -33,6 +33,12 @@ export default defineConfig({
   // umi routes: https://umijs.org/docs/routing
   routes: [
     {
+      name: 'home',
+      icon: 'home',
+      path: '/home',
+      component: './Home',
+    },
+    {
       path: '/user',
       layout: false,
       routes: [
@@ -94,11 +100,24 @@ export default defineConfig({
       ],
     },
     {
+      path: '/payment',
+      name: 'payment',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          path: '/payment/list',
+          component: './Payment/List',
+        },
+      ],
+    },
+    {
       name: 'userInfo',
       icon: 'table',
       path: '/userInfo',
       component: './UserInfo',
     },
+
     {
       path: '/product',
       name: 'product',

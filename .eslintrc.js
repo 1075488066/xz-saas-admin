@@ -10,5 +10,6 @@ module.exports = {
   rules: {
     'no-param-reassign': 0,
     'no-plusplus': 0,
+    '@typescript-eslint/no-unused-vars': 0,
   },
 };

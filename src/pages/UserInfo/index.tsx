@@ -1,5 +1,5 @@
 import React from 'react';
-import { Table, Divider, Form, Input, Button, Select, Row, Col, Card } from 'antd';
+import { Table, Divider, Form, Input, Button, Card } from 'antd';
 import { useAntdTable } from 'ahooks';
 import { PageContainer } from '@ant-design/pro-layout';
 import { TableListPagination } from './data.d';
@@ -100,7 +100,7 @@ const TableList = () => {
           <Table
             bordered={false}
             {...tableProps}
-            rowKey={'dealerInnerId'}
+            rowKey="dealerInnerId"
             columns={columns}
             pagination={{
               ...tableProps.pagination,

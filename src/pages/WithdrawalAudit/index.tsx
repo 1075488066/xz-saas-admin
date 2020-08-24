@@ -1,5 +1,5 @@
 import React from 'react';
-import { Table, Divider, Form, Input, Button, Select, Row, Col, Card } from 'antd';
+import { Table, Divider, Form, Button, Select, Card } from 'antd';
 import { useAntdTable } from 'ahooks';
 import { PageContainer } from '@ant-design/pro-layout';
 import DateRangeSelector from '@/components/DateRangeSelector';
@@ -61,7 +61,7 @@ const columns = [
 const TableList = () => {
   const [form] = Form.useForm();
 
-  const { tableProps, search } = useAntdTable(()=>{}, {
+  const { tableProps, search } = useAntdTable(() => {}, {
     manual: true,
     defaultPageSize: 10,
     defaultParams: [defaultPaginated],
@@ -74,13 +74,13 @@ const TableList = () => {
         <Card>
           <Form layout="inline" form={form}>
             <Form.Item label="申请商家" name="cate">
-              <Select placeholder={'全部'} style={{ width: 240 }} allowClear></Select>
+              <Select placeholder="全部" style={{ width: 240 }} allowClear />
             </Form.Item>
             <Form.Item label="申请时间" name="date">
               <DateRangeSelector />
             </Form.Item>
             <Form.Item label="提现状态" name="cate">
-              <Select placeholder={'全部'} style={{ width: 240 }} allowClear></Select>
+              <Select placeholder="全部" style={{ width: 240 }} allowClear />
             </Form.Item>
             <Form.Item className="query-buttons">
               <Button type="primary" onClick={submit}>
@@ -96,7 +96,7 @@ const TableList = () => {
           <Table
             bordered={false}
             {...tableProps}
-            rowKey={'dealerInnerId'}
+            rowKey="dealerInnerId"
             columns={columns}
             pagination={{
               ...tableProps.pagination,

@@ -1,0 +1,70 @@
+.home-wrap {
+  width: 100%;
+  .tabs-box {
+    margin: 60px 0 80px 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 184px);
+    gap: 24px;
+    justify-content: center;
+    .card-item {
+      cursor: pointer;
+      border: 1px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 184px;
+      height: 88px;
+      background: rgba(255, 255, 255, 1);
+      border-radius: 2px;
+
+      font-size: 18px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.85);
+
+      &:hover {
+        border: 1px solid #ff6a00;
+        background: #ffe9d9;
+      }
+      &.card-item-active {
+        border: 1px solid #ff6a00;
+        background: #ffe9d9;
+      }
+    }
+  }
+  .content-box {
+    display: flex;
+    .public-content {
+      flex: 1;
+      margin: 0 12px;
+      background: #fff;
+      .header-box {
+        padding: 0 16px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .notices {
+          font-size: 16px;
+          font-family: PingFangSC-Medium, PingFang SC;
+          font-weight: 500;
+          color: rgba(0, 0, 0, 0.85);
+        }
+        .more-btn {
+          cursor: pointer;
+          font-size: 12px;
+          font-family: PingFangSC-Regular, PingFang SC;
+          font-weight: 400;
+          color: rgba(255, 106, 0, 1);
+        }
+      }
+      .list-item {
+        padding: 12px 16px;
+        box-sizing: border-box;
+        border: none;
+        cursor: pointer;
+      }
+    }
+  }
+}

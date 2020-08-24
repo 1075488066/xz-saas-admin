@@ -64,4 +64,7 @@ export default {
 
   'menu.apply': '应用',
   'menu.apply.list': '应用列表',
+  'menu.payment': '付费管理',
+  'menu.payment.list': '订购单管理',
+  'menu.空白页面': 'ff',
 };
