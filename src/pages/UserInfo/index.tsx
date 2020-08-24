@@ -1,9 +1,8 @@
 import React from 'react';
 import { Table, Divider, Form, Input, Button, Select, Row, Col, Card } from 'antd';
-import { useFormTable } from '@umijs/hooks';
+import { useAntdTable } from 'ahooks';
 import { PageContainer } from '@ant-design/pro-layout';
 import { TableListPagination } from './data.d';
-import { getTableData } from './service';
 
 const defaultPaginated: TableListPagination = {
   current: 1,
@@ -66,10 +65,10 @@ const columns = [
   },
 ];
 
-const TableList: React.FC<{}> = () => {
+const TableList = () => {
   const [form] = Form.useForm();
 
-  const { tableProps, search } = useFormTable(() => {}, {
+  const { tableProps, search } = useAntdTable(() => {}, {
     manual: true,
     defaultPageSize: 10,
     defaultParams: [defaultPaginated],
@@ -94,7 +93,7 @@ const TableList: React.FC<{}> = () => {
             </Form.Item>
           </Form>
         </Card>
-        <Card style={{ marginTop: 40 }}>
+        <Card style={{ marginTop: 16 }}>
           <div style={{ marginBottom: 20 }}>
             <Button type="primary">创建用户</Button>
           </div>

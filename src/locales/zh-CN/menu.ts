@@ -53,4 +53,5 @@ export default {
   'menu.withdrawalAudit': '提现审核',
   'menu.notice': '公告管理',
   'menu.notice.list': '公告列表',
+  'menu.userInfo': '用户信息',
 };

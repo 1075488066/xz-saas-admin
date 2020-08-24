@@ -94,7 +94,7 @@ export default defineConfig({
       ],
     },
     {
-      name: '用户信息',
+      name: 'userInfo',
       icon: 'table',
       path: '/userInfo',
       component: './UserInfo',

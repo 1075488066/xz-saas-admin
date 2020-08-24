@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{forwardRef, useImperativeHandle} from 'react';
 import { DatePicker, Button } from 'antd';
 import moment from 'moment';
 import { getTime } from '@/utils/index';
@@ -10,7 +10,10 @@ interface DateRangeSelectorParams {
   other?: any;
 }
 
-const DateRangeSelector = ({ onChange, value, other }: DateRangeSelectorParams) => {
+const DateRangeSelector = ({ onChange, value, other }: DateRangeSelectorParams, ref:any) => {
+  useImperativeHandle(ref,()=>{
+    return {}
+  })
   const setTimer = (type: string) => {
     if(onChange){
       onChange(getTime(type));
@@ -64,4 +67,4 @@ const DateRangeSelector = ({ onChange, value, other }: DateRangeSelectorParams) 
   );
 };
 
-export default DateRangeSelector;
+export default forwardRef(DateRangeSelector);
