@@ -100,6 +100,66 @@ export default defineConfig({
       component: './UserInfo',
     },
     {
+      path: '/product',
+      name: 'product',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/product/list',
+          component: './Product/ProductList',
+        },
+        {
+          path: '/product/detail',
+          component: './Product/ProductDetail',
+          hideInMenu: true,
+        },
+        {
+          name: 'authority',
+          path: '/product/authority',
+          icon: 'SnippetsOutlined',
+          component: './Authority',
+        },
+      ],
+    },
+    {
+      path: '/subProduct',
+      name: 'subProduct',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/subProduct/list',
+          component: './SubProduct/SubProductList',
+        },
+        {
+          path: '/subProduct/detail',
+          component: './SubProduct/SubProductDetail',
+          hideInMenu: true,
+        },
+      ],
+    },
+    {
+      path: '/apply',
+      name: 'apply',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/apply/list',
+          component: './Apply/ApplyList',
+        },
+        {
+          path: '/Apply/detail',
+          component: './Apply/ApplyDetail',
+          hideInMenu: true,
+        },
+      ],
+    },
+    {
       path: '/',
       redirect: '/welcome',
     },

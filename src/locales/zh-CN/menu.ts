@@ -54,4 +54,14 @@ export default {
   'menu.notice': '公告管理',
   'menu.notice.list': '公告列表',
   'menu.userInfo': '用户信息',
+
+  'menu.product': '产品',
+  'menu.product.list': '产品信息',
+  'menu.product.authority': '权限管理',
+
+  'menu.subProduct': '子产品',
+  'menu.subProduct.list': '子产品列表',
+
+  'menu.apply': '应用',
+  'menu.apply.list': '应用列表',
 };

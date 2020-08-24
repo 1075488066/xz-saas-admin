@@ -7,4 +7,8 @@ module.exports = {
     REACT_APP_API_ENV: true,
     tinymce: true,
   },
+  rules: {
+    'no-param-reassign': 0,
+    'no-plusplus': 0,
+  },
 };
