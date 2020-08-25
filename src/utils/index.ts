@@ -1,4 +1,5 @@
 import moment from 'moment';
+
 /**
  * 获取时间区间 今天 | 昨天 | 7天 | 30天
  * @param type String
@@ -20,4 +21,9 @@ export const getTime = (type: string): moment.Moment[] | void => {
     return [moment().subtract(1, 'months'), moment()];
   }
   return [moment().startOf('day'), moment()];
+};
+
+// 生成唯一id
+export const getUniqueId = (prefix = 'xz') => {
+  return prefix + (Math.random() + '').replace(/\D/g, '');
 };

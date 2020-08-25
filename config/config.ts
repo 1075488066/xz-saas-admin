@@ -105,9 +105,25 @@ export default defineConfig({
       icon: 'SnippetsOutlined',
       routes: [
         {
-          name: 'list',
-          path: '/payment/list',
-          component: './Payment/List',
+          name: 'orderManage',
+          path: '/payment/orderManage',
+          component: './Payment/OrderManage',
+        },
+        {
+          name: 'payItem',
+          path: '/payment/payItem',
+          component: './Payment/PayItem',
+        },
+        {
+          hideInMenu: true,
+          name: 'addPayItem',
+          path: '/payment/addPayItem',
+          component: './Payment/AddPayItem',
+        },
+        {
+          name: 'payItemRules',
+          path: '/payment/payItemRules',
+          component: './Payment/PayItemRules',
         },
       ],
     },

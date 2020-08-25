@@ -10,7 +10,7 @@ interface Record {
   price?: number;
 }
 
-const PaymentList: React.FC = () => {
+const OrderManage: React.FC = () => {
   const dataOne = [
     {
       key: 0,
@@ -139,4 +139,4 @@ const PaymentList: React.FC = () => {
   );
 };
 
-export default PaymentList;
+export default OrderManage;

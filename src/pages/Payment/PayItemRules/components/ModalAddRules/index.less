@@ -1,0 +1,30 @@
+.tag-wrap {
+  border: 1px solid #dcdfe6;
+  margin-top: 8px;
+  min-height: 32px;
+  width: 250px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 2px;
+}
+.tag {
+  margin: 4px;
+  background: rgba(242, 243, 245, 1);
+  border-radius: 2px;
+  border: 1px solid rgba(228, 231, 237, 1);
+  display: inline-block;
+  padding: 0 20px 0 10px;
+  position: relative;
+  font-size: 10px;
+
+  &::after {
+    content: 'x';
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    right: 6px;
+    color: #bbb;
+    cursor: pointer;
+  }
+}
