@@ -81,19 +81,21 @@ const TableList = () => {
   return (
     <PageContainer>
       <QueryFrom form={form} search={search} />
-      <Table
-        bordered
-        columns={columns}
-        rowKey="mainProductId"
-        {...tableProps}
-        pagination={{
-          ...tableProps.pagination,
-          showSizeChanger: true,
-          showQuickJumper: true,
-          showTotal: (total) => `共 ${total} 条`,
-        }}
-        loading={tableProps.loading || handleDel.loading}
-      />
+      <div style={{ background: '#ffffff', padding: 16 }}>
+        <Table
+          bordered
+          columns={columns}
+          rowKey="mainProductId"
+          {...tableProps}
+          pagination={{
+            ...tableProps.pagination,
+            showSizeChanger: true,
+            showQuickJumper: true,
+            showTotal: (total) => `共 ${total} 条`,
+          }}
+          loading={tableProps.loading || handleDel.loading}
+        />
+      </div>
     </PageContainer>
   );
 };

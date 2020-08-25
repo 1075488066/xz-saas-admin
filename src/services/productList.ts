@@ -24,6 +24,10 @@ export interface TableListItem {
   mainProductIntro: string
 }
 
+export interface findSysMainProductAppTypeListParams {
+  productAppTypeCate: number;
+}
+
 interface UpdateSysMainProductParams extends AddSysMainProductParams, MainProductIdParams {
 }
 
@@ -60,3 +64,6 @@ export const findSysMainProductList = () => get('/system/sysMainProduct/findSysM
 
 // 系统主产品ID查询
 export const findSysMainProductById = (params: MainProductIdParams) => get('/system/sysMainProduct/findSysMainProductById', params);
+
+// 产品分类
+export const findSysMainProductAppTypeList = (params: findSysMainProductAppTypeListParams) => get('/system/sysMainProductAppType/findSysMainProductAppTypeList', params);

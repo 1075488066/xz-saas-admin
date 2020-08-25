@@ -1,15 +1,15 @@
 const ApiInfos = [
-  { key: '/store/', service: '/api/store', dev: 'http://192.168.100.114:8082' },
-  { key: '/oss/', service: '/api/oss', dev: 'http://192.168.100.114:8081' },
+  { key: '/store/', service: '/api/store', dev: 'http://192.168.100.115:8082' },
+  { key: '/oss/', service: '/api/oss', dev: 'http://192.168.100.115:8081' },
   {
     key: '/client/',
     service: '/api/client',
-    dev: 'http://192.168.100.114:8083',
+    dev: 'http://192.168.100.115:8083',
   },
   {
     key: '/storage/',
     service: '/api/storage',
-    dev: 'http://192.168.100.114:8084',
+    dev: 'http://192.168.100.115:8084',
   },
   {
     key: '/sysBackendCategoryAttr/',
@@ -91,7 +91,7 @@ const ApiInfos = [
     service: '/api/product',
     dev: 'http://192.168.1.4:8080',
   },
-  { key: '/order/', service: '/api/order', dev: 'http://192.168.100.114:8086' },
+  { key: '/order/', service: '/api/order', dev: 'http://192.168.100.115:8086' },
   { key: '/sms/', service: '/api/product', dev: 'http://192.168.1.4:8080' },
   { key: '/captcha/', service: '/api/sms', dev: 'http://192.168.100.112:80' },
   {
@@ -102,7 +102,7 @@ const ApiInfos = [
   {
     key: '/apply/',
     service: '/api/apply',
-    dev: 'http://192.168.100.114:8089',
+    dev: 'http://192.168.100.115:8089',
   },
   {
     key: `/sysBaseInfo/`,

@@ -195,6 +195,24 @@ export default defineConfig({
       ],
     },
     {
+      path: '/classify',
+      name: 'classify',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/classify/list',
+          component: './Classify/ClassifyList',
+        },
+        {
+          path: '/classify/detail',
+          component: './Classify/ClassifyDetail',
+          hideInMenu: true,
+        },
+      ],
+    },
+    {
       path: '/',
       redirect: '/welcome',
     },

@@ -1,14 +1,22 @@
 import React, { useEffect } from 'react';
-import { request, useHistory } from 'umi';
-import { Form, Input, Upload, Button, message, Select, Radio } from 'antd';
-import { getPageQuery } from '@/utils/utils';
-
+import { useHistory, useLocation, Link } from 'umi';
+import { Form, Input, Button, message, Select, Radio } from 'antd';
+import { useRequest } from 'ahooks';
+import UploadTool from '@/components/UploadTool';
+import {
+  addSysMainProductApp,
+  updateSysMainProductApp,
+  findSysMainProductAppById,
+  findSysMainProductList,
+  findSysMainProductAppTypeList,
+} from '@/services/applyList';
+import './index.less';
 const layout = {
   labelCol: {
     span: 3,
   },
   wrapperCol: {
-    span: 19,
+    span: 5,
   },
 };
 
@@ -16,128 +24,187 @@ const tailLayout = {
   wrapperCol: { offset: 3 },
 };
 
-const ProductDetail: React.FC = () => {
-  const { sysStoresysNoticeId } = getPageQuery();
+interface SelectParams {
+  list: any[];
+  id: string;
+  name: string;
+}
+
+const renderOptions = (list: any, id = 'id', name = 'name'): SelectParams => {
+  return list.map((d: any, i: number) => {
+    return (
+      <Select.Option value={d[id]} key={i}>
+        {d[name]}
+      </Select.Option>
+    );
+  });
+};
+const ApplyDetail: React.FC = ({}) => {
   const [form] = Form.useForm();
   const history = useHistory();
-
-  const uploadButton = (
-    <div>
-      <div className="ant-upload-text">上传图片</div>
-    </div>
-  );
-
-  const loadData = () => {
-    request('/notice/queryNoticeInfoById', {
-      method: 'POST',
-      data: {
-        sysStoresysNoticeId: Number(sysStoresysNoticeId),
-        scene: 0,
-      },
-    }).then((res) => {
+  const {
+    state: { mainProductAppId },
+  } = useLocation();
+  // 主产品列表
+  const mainProductList = useRequest(findSysMainProductList, {
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
+  // 应用分类
+  const productTypeList = useRequest(findSysMainProductAppTypeList, {
+    initialData: [],
+    defaultParams: [{ productAppTypeCate: 1 }],
+    formatResult: (res) => res.data,
+  });
+  // 添加
+  const addApp = useRequest(addSysMainProductApp, {
+    manual: true,
+    onSuccess: () => {
+      message.success('添加成功!');
+      history.goBack();
+    },
+  });
+  // 修改
+  const editApp = useRequest(updateSysMainProductApp, {
+    manual: true,
+    onSuccess: () => {
+      message.success('修改成功!');
+      history.goBack();
+    },
+  });
+  // byId 获取系统信息
+  const getApp = useRequest(findSysMainProductAppById, {
+    manual: true,
+    onSuccess: (res) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
+          mainProductAppIcon: [res.data.mainProductAppIcon],
         });
       }
-    });
+    },
+  });
+  // 提交
+  const onFinish = (values: any) => {
+    values.mainProductAppIcon =
+      'http://xz-front-assets.oss-cn-hangzhou.aliyuncs.com/xz-saas-wxapp/images/tabbar/user-center.jpg';
+    if (mainProductAppId) {
+      editApp.run({
+        ...values,
+        mainProductAppId,
+      });
+    } else {
+      addApp.run(values);
+    }
   };
-
+  // 如果有id 获取数据
   useEffect(() => {
-    if (sysStoresysNoticeId) {
-      loadData();
+    if (mainProductAppId) {
+      getApp.run({ mainProductAppId: mainProductAppId });
     }
   }, []);
 
-  // 保存
-  const onFinish = (values: {}) => {
-    request(sysStoresysNoticeId ? '/notice/upNoticeInfo' : '/notice/addNoticeInfo', {
-      method: 'POST',
-      data: {
-        ...values,
-        sysStoresysNoticeId: Number(sysStoresysNoticeId),
-      },
-    }).then(() => {
-      message.success('保存成功');
-      history.goBack();
-    });
-  };
-
   return (
-    <Form
-      {...layout}
-      form={form}
-      onFinish={onFinish}
-      initialValues={{
-        sysProductId: 1,
-        storesysNoticeType: 1,
-        storesysIsShow: 1,
-      }}
-    >
-      <Form.Item
-        label="应用名称"
-        name="sysProductId"
-        rules={[{ required: true, message: '请输入应用名称' }]}
-      >
-        <Input />
-      </Form.Item>
-      <Form.Item
-        label="应用图标"
-        name="storesysNoticeTitle"
-        rules={[{ required: true, message: '请上传子应用图标' }]}
-      >
-        <Upload
-          name="avatar"
-          listType="picture-card"
-          className="avatar-uploader"
-          showUploadList={false}
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+    <div className="sub-product-detail-page">
+      <Form {...layout} form={form} onFinish={onFinish}>
+        <Form.Item
+          label="应用名称"
+          name="mainProductAppName"
+          rules={[
+            {
+              required: true,
+              message: '请输入应用名称',
+            },
+          ]}
         >
-          {uploadButton}
-        </Upload>
-      </Form.Item>
-      <Form.Item
-        label="所属产品"
-        name="storesysNoticeTitle"
-        rules={[{ required: true, message: '请选择所属产品' }]}
-      >
-        <Select>
-          <Select.Option value="智慧零售" key="智慧零售">
-            智慧零售
-          </Select.Option>
-        </Select>
-      </Form.Item>
-      <Form.Item
-        label="应用描述"
-        name="storesysIsShow"
-        rules={[{ required: true, message: '请输入应用描述' }]}
-      >
-        <Input.TextArea />
-      </Form.Item>
-      <Form.Item
-        label="应用路径"
-        name="storesysIsShow"
-        rules={[{ required: true, message: '请输入应用路径' }]}
-      >
-        <Input.TextArea />
-      </Form.Item>
-      <Form.Item
-        label="应用状态"
-        name="storesysIsShow"
-        rules={[{ required: true, message: '请输入应用状态' }]}
-      >
-        <Radio.Group>
-          <Radio.Button value="a">立即上线</Radio.Button>
-          <Radio.Button value="b">暂不开放</Radio.Button>
-        </Radio.Group>
-      </Form.Item>
-      <Form.Item {...tailLayout}>
-        <Button type="primary" htmlType="submit">
-          保存
-        </Button>
-      </Form.Item>
-    </Form>
+          <Input placeholder="请输入应用名称" />
+        </Form.Item>
+        <Form.Item
+          label="应用图标"
+          name="mainProductAppIcon"
+          // rules={[
+          //   {
+          //     required: true,
+          //     message: '请上传应用图标',
+          //   },
+          // ]}
+        >
+          <UploadTool />
+        </Form.Item>
+        <Form.Item
+          label="所属产品"
+          name="mainProductId"
+          rules={[
+            {
+              required: true,
+              message: '请选择所属产品',
+            },
+          ]}
+        >
+          <Select placeholder={'请选择所属产品'} allowClear>
+            {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
+          </Select>
+        </Form.Item>
+        <Form.Item
+          label="应用分类"
+          name="productAppTypeId"
+          rules={[{ required: true, message: '请选择应用分类' }]}
+        >
+          <Select placeholder="请选择应用分类">
+            {renderOptions(productTypeList.data, 'productAppTypeId', 'productAppTypeName')}
+          </Select>
+        </Form.Item>
+        <Form.Item
+          label="应用描述"
+          name="mainProductAppIntro"
+          rules={[
+            {
+              required: true,
+              message: '请输入应用描述',
+            },
+          ]}
+        >
+          <Input.TextArea placeholder="请输入应用描述" />
+        </Form.Item>
+        <Form.Item
+          label="应用路径"
+          name="mainProductAppPath"
+          rules={[
+            {
+              required: true,
+              message: '请输入应用路径',
+            },
+          ]}
+        >
+          <Input.TextArea placeholder="请输入应用路径" />
+        </Form.Item>
+        <Form.Item
+          label="应用状态"
+          name="mainProductAppStatus"
+          rules={[{ required: true, message: '请选择应用状态' }]}
+        >
+          <Radio.Group>
+            <Radio value={0}>暂不开放</Radio>
+            <Radio value={1}>立即上线</Radio>
+          </Radio.Group>
+        </Form.Item>
+
+        <Form.Item {...tailLayout}>
+          <Button>
+            <Link to="/apply/list">取消</Link>
+          </Button>
+          <Button
+            type="primary"
+            htmlType="submit"
+            style={{ marginLeft: 16 }}
+            loading={addApp.loading || editApp.loading}
+          >
+            {mainProductAppId ? '修改' : '创建'}
+          </Button>
+        </Form.Item>
+      </Form>
+    </div>
   );
 };
 
-export default ProductDetail;
+export default ApplyDetail;

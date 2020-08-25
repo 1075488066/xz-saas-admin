@@ -70,4 +70,6 @@ export default {
   'menu.payment.addPayItem': '添加付费项',
   'menu.payment.payItemRules': '付费项规格',
   'menu.空白页面': 'ff',
+  'menu.classify': '分类',
+  'menu.classify.list': '分类列表',
 };

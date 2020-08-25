@@ -7,6 +7,8 @@ import {
   addSysSubProduct,
   updateSysSubProduct,
   findSysSubProductById,
+  findSysMainProductList,
+  findSysSubProductList,
 } from '@/services/subProductList';
 import './index.less';
 const layout = {
@@ -21,13 +23,31 @@ const layout = {
 const tailLayout = {
   wrapperCol: { offset: 3 },
 };
-
+const renderOptions = (list: any, id = 'id', name = 'name') => {
+  return list.map((d: any, i: number) => {
+    return (
+      <Select.Option value={d[id]} key={i}>
+        {d[name]}
+      </Select.Option>
+    );
+  });
+};
 const SubProductDetail: React.FC = ({}) => {
   const [form] = Form.useForm();
   const history = useHistory();
   const {
     state: { subProductId },
   } = useLocation();
+  // 产品分类
+  const mainProductList = useRequest(findSysMainProductList, {
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
+  // 子产品
+  const subProductList = useRequest(findSysSubProductList, {
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
   // 添加
   const addSubProduct = useRequest(addSysSubProduct, {
     manual: true,
@@ -58,6 +78,8 @@ const SubProductDetail: React.FC = ({}) => {
   });
   // 提交
   const onFinish = (values: any) => {
+    values.subProductIcon =
+      'http://xz-front-assets.oss-cn-hangzhou.aliyuncs.com/xz-saas-wxapp/images/tabbar/user-center.jpg';
     if (subProductId) {
       editSubProduct.run({
         ...values,
@@ -80,37 +102,66 @@ const SubProductDetail: React.FC = ({}) => {
         <Form.Item
           label="子产品名称"
           name="subProductName"
-          rules={[{ required: true, message: '请输入子产品名称' }]}
+          rules={[
+            {
+              required: true,
+              message: '请输入子产品名称',
+            },
+          ]}
         >
           <Input placeholder="请输入子产品名称" />
         </Form.Item>
         <Form.Item
           label="简称"
           name="subProductAbbr"
-          rules={[{ required: true, message: '请输入子产品简称' }]}
+          rules={[
+            {
+              required: true,
+              message: '请输入子产品简称',
+            },
+          ]}
         >
           <Input placeholder="请输入子产品简称" />
         </Form.Item>
         <Form.Item
           label="子产品图标"
           name="subProductIcon"
-          rules={[{ required: true, message: '请上传子产品图标' }]}
+          // rules={[
+          //   {
+          //     required: true,
+          //     message: '请上传子产品图标',
+          //   },
+          // ]}
         >
           <UploadTool />
         </Form.Item>
         <Form.Item
           label="所属产品"
           name="mainProductId"
-          rules={[{ required: true, message: '请选择所属产品' }]}
+          rules={[
+            {
+              required: true,
+              message: '请选择所属产品',
+            },
+          ]}
         >
-          <Select placeholder={'请选择所属产品'} allowClear></Select>
+          <Select placeholder={'请选择所属产品'} allowClear>
+            {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
+          </Select>
         </Form.Item>
         <Form.Item
           label="前置模块"
           name="subProductDependent"
-          rules={[{ required: true, message: '请选择前置模块' }]}
+          // rules={[
+          //   {
+          //     required: true,
+          //     message: '请选择前置模块',
+          //   },
+          // ]}
         >
-          <Select placeholder={'请选择前置模块'} allowClear></Select>
+          <Select placeholder={'请选择前置模块'} allowClear>
+            {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+          </Select>
         </Form.Item>
         <Form.Item
           label="选配设置"
@@ -124,8 +175,13 @@ const SubProductDetail: React.FC = ({}) => {
         </Form.Item>
         <Form.Item
           label="子产品描述"
-          name="SubProductIntro"
-          rules={[{ required: true, message: '请输入子产品描述' }]}
+          name="subProductIntro"
+          rules={[
+            {
+              required: true,
+              message: '请输入子产品描述',
+            },
+          ]}
         >
           <Input.TextArea placeholder="请输入子产品描述" />
         </Form.Item>
@@ -133,7 +189,12 @@ const SubProductDetail: React.FC = ({}) => {
           <Button>
             <Link to="/subProduct/list">取消</Link>
           </Button>
-          <Button type="primary" htmlType="submit" style={{ marginLeft: 16 }}>
+          <Button
+            type="primary"
+            htmlType="submit"
+            style={{ marginLeft: 16 }}
+            loading={addSubProduct.loading || editSubProduct.loading}
+          >
             {subProductId ? '修改' : '创建'}
           </Button>
         </Form.Item>
