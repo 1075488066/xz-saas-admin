@@ -1,10 +1,12 @@
 import React, { useState, useImperativeHandle, forwardRef, useRef, useEffect } from 'react';
-import { Modal, Form, Input, Radio, Row, Tag, message, Button } from 'antd';
-import { post } from '@/utils/request';
+import { Modal, Form, Input, Radio, Row, Tag, message, Button, InputNumber } from 'antd';
+import { post, get } from '@/utils/request';
 import './index.less';
 
 interface Tag {
   attrValue: string;
+  paidItemAttrTimeUnit?: number;
+  paidItemAttrTimeValue?: number;
 }
 interface FormValues {
   attrName: string;
@@ -22,29 +24,27 @@ const formItemLayout = {
   },
 };
 
-const Content: any = forwardRef(({ record, submit }: { record: any; submit: any }, ref) => {
+const Content: any = forwardRef(({ id, search }: { id: number | undefined; search: any }, ref) => {
   const [form] = Form.useForm();
-  const [id, setId] = useState<string>();
   const [tags, setTags] = useState<Tag[]>([]);
-  const [redioValue, setRadioValue] = useState(0);
+  const [data, setData] = useState<any>({});
+  const [radioValue, setRadioValue] = useState(0);
 
   // 修改或者新增api
   const onFinish = async (values: any) => {
-    values.attrValueList = tags;
-    values.orderBy = Number(values.orderBy);
-    values.sysAttrName = values.attrName;
-    values.type = values.attrType;
+    values.sysPaidItemAttrValues = tags;
     if (id) {
+      values.paidItemAttrId = data.paidItemAttrId;
+      values.paidItemAttrLevel = data.paidItemAttrLevel;
       // 编辑
-      values.sysAttrId = id;
-      await post('/sysBackendCategoryAttr/updateSysCategoryAttr', values);
+      await post('/system/sysPaidItemAttr/updateSysPaidItemAttr', values);
       message.success('编辑成功');
-      submit();
+      search.submit();
     } else {
       // 新增
-      await post('/sysBackendCategoryAttr/insertSysCategoryAttr', values);
+      await post('/system/sysPaidItemAttr/addSysPaidItemAttr', values);
       message.success('添加成功');
-      submit();
+      search.submit();
     }
   };
 
@@ -74,6 +74,31 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
     form.setFieldsValue({ ruleInput: null });
   };
 
+  // 类型为时间时候加标签
+  const addTagsType2 = () => {
+    const type = form.getFieldValue('paidItemAttrTimeUnit');
+    const typeStr = ['日', '月', '年'][type];
+    const time = form.getFieldValue('paidItemAttrTimeValue');
+    if (time == undefined) {
+      message.error('请输入规格值');
+      return;
+    }
+    const tagsTemp = [...tags];
+    const flag = tagsTemp.find((item: Tag) => item.attrValue == time + typeStr);
+    if (flag) {
+      message.error('规格已存在');
+      form.setFieldsValue({ paidItemAttrTimeValue: null });
+      return;
+    }
+    tagsTemp.push({
+      attrValue: time + typeStr,
+      paidItemAttrTimeUnit: type,
+      paidItemAttrTimeValue: time,
+    });
+    setTags(tagsTemp);
+    form.setFieldsValue({ paidItemAttrTimeValue: null });
+  };
+
   // 减标签
   const handleCloseTag = (attrValue: string) => {
     const tagsFilter = tags.filter((item: Tag) => item.attrValue !== attrValue);
@@ -85,19 +110,23 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
     setRadioValue(value);
   };
 
+  const getInit = async () => {
+    const api = '/system/sysPaidItemAttr/findSysPaidItemAttrById';
+    const { data } = await get(api, { paidItemAttrId: id });
+    form.setFieldsValue(data);
+    setTags(data.sysPaidItemAttrValues);
+    setData(data);
+    setRadioValue(data.paidItemAttrType);
+  };
+
   useEffect(() => {
-    if (record.cateAttrInnerId) {
-      form.setFieldsValue(record);
-      setTags(record.attrValue);
-      setRadioValue(record.attrType);
-      setId(record.cateAttrInnerId);
+    if (id) {
+      getInit();
     } else {
       form.resetFields();
       setTags([]);
-      setRadioValue(0);
-      setId('');
     }
-  }, [form, record]);
+  }, [form]);
   useImperativeHandle(ref, () => ({
     form,
     onFinish,
@@ -107,12 +136,13 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
       {...formItemLayout}
       form={form}
       initialValues={{
-        attrType: 0,
+        paidItemAttrType: 0,
+        paidItemAttrTimeUnit: 0,
       }}
     >
       <Form.Item
         label="规格名称"
-        name="attrName"
+        name="paidItemAttrName"
         rules={[
           {
             required: true,
@@ -125,7 +155,7 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
 
       <Form.Item
         label="规格类型"
-        name="attrType"
+        name="paidItemAttrType"
         rules={[
           {
             required: true,
@@ -133,16 +163,17 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
           },
         ]}
       >
-        <Radio.Group onChange={onRadioChange} disabled={record.cateAttrInnerId}>
+        <Radio.Group onChange={onRadioChange} disabled={Boolean(id)}>
           <Radio value={0}>多选</Radio>
           <Radio value={1}>自定义</Radio>
+          <Radio value={2}>时间</Radio>
         </Radio.Group>
       </Form.Item>
 
       <Form.Item label="排序" name="orderBy">
-        <Input placeholder="请输入" style={{ width: 250 }} type="number" />
+        <InputNumber placeholder="请输入" style={{ width: 250 }} />
       </Form.Item>
-      {redioValue === 0 && (
+      {radioValue === 0 && (
         <div>
           <Form.Item label="规格值" style={{ marginBottom: 0 }}>
             <Row>
@@ -173,18 +204,59 @@ const Content: any = forwardRef(({ record, submit }: { record: any; submit: any 
           </Form.Item>
         </div>
       )}
+      {radioValue === 2 && (
+        <>
+          <Form.Item name="paidItemAttrTimeUnit" label="类型">
+            <Radio.Group>
+              <Radio value={0}>日</Radio>
+              <Radio value={1}>月</Radio>
+              <Radio value={2}>年</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item label="数量" style={{ marginBottom: 0 }}>
+            <Row>
+              <Form.Item name="paidItemAttrTimeValue">
+                <InputNumber
+                  placeholder="请选择数量"
+                  style={{ width: 250 }}
+                  onPressEnter={addTagsType2}
+                />
+              </Form.Item>
+              <Form.Item>
+                <Button onClick={addTagsType2} type="link">
+                  新增
+                </Button>
+              </Form.Item>
+            </Row>
+          </Form.Item>
+          <Form.Item label=" " colon={false}>
+            <div style={{ color: '#8F939A' }}>保存后生效</div>
+            <div className="tag-wrap">
+              {tags.map((item: Tag) => (
+                <div
+                  className="tag"
+                  key={item.attrValue}
+                  onClick={() => handleCloseTag(item.attrValue)}
+                >
+                  <span>{item.attrValue}</span>
+                </div>
+              ))}
+            </div>
+          </Form.Item>
+        </>
+      )}
     </Form>
   );
 });
 
-const ModalAddRules: any = ({ submit }: { submit: any }, ref: any) => {
+const ModalAddRules = ({ search }: { search: any }, ref: any) => {
   const [visible, setVisible] = useState(false);
-  const [record, setRecord] = useState({});
+  const [id, setId] = useState();
   const content = useRef();
   useImperativeHandle(ref, () => ({
-    open: (record: object) => {
+    open: (id: number | undefined) => {
       setVisible(true);
-      setRecord(record);
+      setId(id);
     },
     close: () => setVisible(false),
   }));
@@ -192,26 +264,22 @@ const ModalAddRules: any = ({ submit }: { submit: any }, ref: any) => {
   const handleOk = () => {
     const { form, onFinish }: any = content.current;
     form.validateFields().then((res: FormValues) => {
-      console.log(res);
       onFinish(res);
       setVisible(false);
     });
   };
 
-  const handleCancel = () => {
-    setVisible(false);
-  };
-
   return (
     <Modal
-      title={true ? '添加规格' : '编辑规格'}
+      title={id ? '编辑规格' : '添加规格'}
       visible={visible}
       onOk={handleOk}
       getContainer={false}
-      onCancel={handleCancel}
+      onCancel={() => setVisible(false)}
       maskClosable={false}
+      destroyOnClose
     >
-      <Content ref={content} record={record} submit={submit} />
+      <Content ref={content} id={id} search={search} />
     </Modal>
   );
 };

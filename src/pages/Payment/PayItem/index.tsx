@@ -3,16 +3,30 @@ import { Table, Space, Form, Popconfirm, message } from 'antd';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable } from 'ahooks';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
-import { Result, Notice } from '@/services/notice';
-import { post } from '@/utils/request';
+import { post, get } from '@/utils/request';
 import QueryFrom from './components/QueryForm';
 import { history } from 'umi';
+
+interface PayItemTS {
+  paidItemId: number;
+  paidItemIcon: string;
+  paidItemName: string;
+  paidItemTypeName: number;
+  joinItemAppName: string;
+  paidItemDependentName: string;
+  paidItemChooseType: number;
+  mainProductName: string;
+}
+interface Result {
+  total: number;
+  list: PayItemTS[];
+}
 
 const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
 ): Promise<Result> => {
-  return post('/notice/queryPageNoticeInfoList', {
+  return get('/system/sysPaidItem/findSysPaidItemPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -30,9 +44,9 @@ const PayItem = () => {
     form,
   });
 
-  const handleDel = ({ sysStoresysNoticeId }: { sysStoresysNoticeId: number }) => {
-    post('/notice/delNoticeInfo', {
-      sysStoresysNoticeId,
+  const handleDel = ({ paidItemId }: { paidItemId: number }) => {
+    post('/system/sysPaidItem/deleteSysPaidItem', {
+      paidItemId,
     }).then(() => {
       message.success('删除成功!');
       search.submit();
@@ -42,50 +56,57 @@ const PayItem = () => {
   const columns = [
     {
       title: '付费项名称',
-      dataIndex: 'sysProductId',
-      key: 'sysProductId',
+      dataIndex: 'paidItemName',
+      key: 'paidItemName',
     },
     {
       title: '付费项类型',
-      dataIndex: 'storesysNoticeTitle',
-      key: 'storesysNoticeTitle',
+      dataIndex: 'paidItemTypeName',
+      key: 'paidItemTypeName',
+      render: (type: number) => {
+        return type === 0 ? '类型0' : '类型1';
+      },
     },
     {
       title: '关联子产品/应用',
-      dataIndex: 'storesysNoticeType',
-      key: 'storesysNoticeType',
+      dataIndex: 'joinItemAppName',
+      key: 'joinItemAppName',
     },
     {
       title: '前置项',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'paidItemDependentName',
+      key: 'paidItemDependentName',
     },
     {
       title: '选购设置',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'paidItemChooseType',
+      key: 'paidItemChooseType',
+      render: (type: number) => {
+        return type === 0 ? '可选' : '必选';
+      },
     },
     {
       title: '所属产品',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'mainProductName',
+      key: 'mainProductName',
     },
     {
       title: '操作',
       align: 'center',
-      dataIndex: 'storesysPageView',
-      render: (item: Notice) => {
+      render: (item: PayItemTS) => {
         return (
           <Space size={16}>
             <a
-              onClick={() =>
+              onClick={() => {
+                console.log('item==>', item);
+
                 history.push({
                   pathname: '/payment/addPayItem',
                   state: {
-                    id: '4545421',
+                    paidItemId: item.paidItemId,
                   },
-                })
-              }
+                });
+              }}
             >
               编辑
             </a>
@@ -101,7 +122,7 @@ const PayItem = () => {
   return (
     <PageContainer>
       <QueryFrom form={form} search={search} />
-      <Table columns={columns} rowKey="sysStoresysNoticeId" {...tableProps} />
+      <Table columns={columns} rowKey="paidItemId" {...tableProps} />
     </PageContainer>
   );
 };

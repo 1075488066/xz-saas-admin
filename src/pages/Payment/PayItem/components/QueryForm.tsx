@@ -8,7 +8,7 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
   return (
     <div className="query-form-container">
       <Form layout="inline" form={form}>
-        <Form.Item label="付费项名称" name="storesysNoticeTitle">
+        <Form.Item label="付费项名称" name="paidItemName">
           <Input placeholder="请输入付费项名称" />
         </Form.Item>
         <Form.Item className="query-buttons">

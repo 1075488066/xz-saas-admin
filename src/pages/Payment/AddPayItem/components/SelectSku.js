@@ -6,24 +6,11 @@ import api from '../api';
 const { Option } = Select;
 const { Search } = Input;
 
-const SelectSku = ({ onChange, value, specId }, ref) => {
+const SelectSku = ({ onChange, value, paidItemAttrId }, ref) => {
   const [originData, setOriginData] = useState([]);
   const [addLoading, setAddLoading] = useState(false);
   const [valueProps, reset] = useEventTarget(null);
-  const getSpecValueList = useCallback(
-    async (name = '') => {
-      const data = await get(api.getSpecValueList, {
-        attrId: specId,
-      });
-      setOriginData(data.data);
-    },
-    [specId],
-  );
-  useEffect(() => {
-    if (specId) {
-      getSpecValueList();
-    }
-  }, [specId, getSpecValueList]);
+
   const renderOptions = useMemo(() => {
     return originData.map((d) => {
       return (
@@ -33,28 +20,33 @@ const SelectSku = ({ onChange, value, specId }, ref) => {
       );
     });
   }, [originData]);
-  const handleSelect = (e) => {
-    onChange(e);
-  };
+
+  const getSpecValueList = useCallback(async () => {
+    const api = '/system/sysPaidItemAttr/findSysPaidItemAttrValueList';
+    const { data } = await get(api, {
+      paidItemAttrId,
+    });
+    setOriginData(data);
+  }, [paidItemAttrId]);
 
   const addSpecValue = async (e) => {
-    const list = originData.filter((d) => d.attrName === e);
-    if (!e) {
-      return message.warning('请输入规格名');
-    }
+    const list = originData.filter((d) => d.attrValue === e);
     if (list.length !== 0) {
       return message.error('已有此规格值');
     }
+    if (!e) {
+      return message.warning('请输入规格名');
+    }
     setAddLoading(true);
     try {
-      const result = await post(api.addSpecValue, {
+      const api = '/system/sysPaidItemAttr/insertSysPaidItemAttrValue';
+      const { code, data } = await post(api, {
         attrValue: e,
-        attrId: specId,
+        paidItemAttrId,
       });
-      if (result.code === 200) {
-        let id = result.data;
-        setOriginData([...originData, { attrValue: e, attrValueId: id }]);
-        onChange([...value, { label: e, value: id }]);
+      if (code === 200) {
+        setOriginData([...originData, { attrValue: e, attrValueId: data }]);
+        onChange([...value, { label: e, value: data }]);
         reset();
       }
       setAddLoading(false);
@@ -62,17 +54,22 @@ const SelectSku = ({ onChange, value, specId }, ref) => {
       setAddLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (paidItemAttrId) {
+      getSpecValueList();
+    }
+  }, [paidItemAttrId, getSpecValueList]);
   return (
     <>
       <Select
-        disabled={!specId}
+        disabled={!paidItemAttrId}
         mode="multiple"
         placeholder="(请选择规格值)"
         value={value}
         style={{ width: '100%' }}
         showSearch
-        onChange={handleSelect}
-        // onSearch={handleSearch}
+        onChange={(e) => onChange(e)}
         labelInValue
         filterOption={(input, option) =>
           option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0

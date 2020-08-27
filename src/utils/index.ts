@@ -23,7 +23,20 @@ export const getTime = (type: string): moment.Moment[] | void => {
   return [moment().startOf('day'), moment()];
 };
 
-// 生成唯一id
-export const getUniqueId = (prefix = 'xz') => {
-  return prefix + (Math.random() + '').replace(/\D/g, '');
+const getProto = Object.getPrototypeOf;
+const hasOwn = {}.hasOwnProperty;
+const fnToString = hasOwn.toString;
+const ObjectFunctionString = fnToString.call(Object);
+
+export const isPlainObject = (obj: object) => {
+  var proto, Ctor;
+  if (!obj || toString.call(obj) !== '[object Object]') {
+    return false;
+  }
+  proto = getProto(obj);
+  if (!proto) {
+    return true;
+  }
+  Ctor = hasOwn.call(proto, 'constructor') && proto.constructor;
+  return typeof Ctor === 'function' && fnToString.call(Ctor) === ObjectFunctionString;
 };

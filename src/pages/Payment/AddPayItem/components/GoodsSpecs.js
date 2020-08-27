@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useMemo } from 'react';
 import { Col, Button, Table, Popconfirm, message } from 'antd';
 import { DndProvider } from 'react-dnd';
@@ -6,19 +5,22 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import SelectSpec from './SelectSpec';
 import SelectSku from './SelectSku';
 import DragableBodyRow from './DragableBodyRow';
-import { getUniqueId } from '@/utils/index';
+import { getUniqueId } from '@/utils/utils';
+
 //自定义Table内部
 const components = {
   body: {
     row: DragableBodyRow,
   },
 };
-const GoodsSpecs = ({ onChange }) => {
+
+const GoodsSpecs = ({ onChange, value }) => {
   // 当前已创建的规格
-  const [specList, setSpecList] = useState([]);
+  const [specList, setSpecList] = useState(value);
   useEffect(() => {
-    onChange(specList);
-  }, [specList]);
+    setSpecList(value);
+  }, [value]);
+
   /**
    * 添加规格列
    */
@@ -36,7 +38,8 @@ const GoodsSpecs = ({ onChange }) => {
         child: [],
       },
     ];
-    setSpecList(newList);
+    // setSpecList(newList);
+    onChange(newList);
   };
   /**
    * 删除规格列
@@ -45,7 +48,8 @@ const GoodsSpecs = ({ onChange }) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const deleteSpec = (id) => {
     let newList = specList.filter((d) => d.id !== id);
-    setSpecList(newList);
+    // setSpecList(newList);
+    onChange(newList);
   };
   /**
    * 添加|修改规格名称
@@ -64,7 +68,8 @@ const GoodsSpecs = ({ onChange }) => {
         break;
       }
     }
-    setSpecList(newList);
+    // setSpecList(newList);
+    onChange(newList);
   };
   /**
    * 添加|修改规格值
@@ -79,7 +84,8 @@ const GoodsSpecs = ({ onChange }) => {
         break;
       }
     }
-    setSpecList(newList);
+    // setSpecList(newList);
+    onChange(newList);
   };
   /**
    * 拖拽赋值
@@ -91,7 +97,8 @@ const GoodsSpecs = ({ onChange }) => {
     let current = newList[dragIndex];
     newList[dragIndex] = newList[hoverIndex];
     newList[hoverIndex] = current;
-    setSpecList(newList);
+    // setSpecList(newList);
+    onChange(newList);
   };
   /**
    * 生成规格Columns
@@ -103,21 +110,21 @@ const GoodsSpecs = ({ onChange }) => {
         dataIndex: 'name',
         align: 'center',
         width: 200,
-        render: (text, record) => {
-          return <SelectSpec value={text} onChange={(e) => specChange(e, record.id)}></SelectSpec>;
+        render: (name, record) => {
+          return <SelectSpec value={name} onChange={(e) => specChange(e, record.id)} />;
         },
       },
       {
         title: '规格值',
         align: 'center',
-        dataIndex: 'attrList',
+        // dataIndex: 'attrList',
         render: (text, record, index) => {
           return (
             <SelectSku
               value={record.child}
-              specId={record.name.value}
+              paidItemAttrId={record.name.value}
               onChange={(e) => skuChange(e, record.id)}
-            ></SelectSku>
+            />
           );
         },
       },
@@ -132,18 +139,12 @@ const GoodsSpecs = ({ onChange }) => {
               placement="top"
               title="是否删除此规格?"
               onConfirm={() => {
-                // if (record.child.length > 0)
-                //   return message.warning('请先清空规格值再进行删除~');
                 deleteSpec(record.id);
               }}
               okText="确定"
               cancelText="取消"
             >
-              <Button
-                type="primary"
-                size="small"
-                // disabled={record.child.length > 0}
-              >
+              <Button type="primary" size="small">
                 删除
               </Button>
             </Popconfirm>
@@ -169,7 +170,7 @@ const GoodsSpecs = ({ onChange }) => {
               index,
               moveRow: moveRow,
             })}
-          ></Table>
+          />
         </DndProvider>
       )}
       <Button style={{ marginBottom: 20 }} onClick={addSpecRow}>

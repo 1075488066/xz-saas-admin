@@ -34,8 +34,8 @@ interface RequestMethod {
 }
 
 const headers = {
-  'x-storesys-id': '-3'
-}
+  'x-storesys-id': '-3',
+};
 
 // 单请求
 export const get: RequestMethod = <T>(url: string, params = {}, config = {}) => {
@@ -53,10 +53,12 @@ export const post: RequestMethod = <T>(url: string, data = {}, config = {}) => {
       data,
       headers,
       ...config,
-    }).then((res) => {
-      callback<T>({ res, resolve, reject });
-    }).catch(err => {
-      console.log(err)
-    });
+    })
+      .then((res) => {
+        callback<T>({ res, resolve, reject });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   });
 };

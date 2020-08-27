@@ -1,18 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Table, Space, Form, Popconfirm, message, Button } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable } from 'ahooks';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
-import { Result, Notice } from '@/services/notice';
-import { post } from '@/utils/request';
+import { post, get } from '@/utils/request';
 import ModalAddRules from './components/ModalAddRules';
 
 const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
-): Promise<Result> => {
-  return post('/notice/queryPageNoticeInfoList', {
+): Promise<any> => {
+  return get('/system/sysPaidItemAttr/findSysPaidItemAttrPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -30,55 +29,59 @@ const PayItem = () => {
     form,
   });
 
-  const handleDel = ({ sysStoresysNoticeId }: { sysStoresysNoticeId: number }) => {
-    post('/notice/delNoticeInfo', {
-      sysStoresysNoticeId,
+  const handleDel = ({ paidItemAttrId }: { paidItemAttrId: number }) => {
+    post('/system/sysPaidItemAttr/deleteSysPaidItemAttr', {
+      paidItemAttrId,
     }).then(() => {
       message.success('删除成功!');
       search.submit();
     });
   };
-  const editRules = (record: any) => {
-    modalAddRules.current.open(record);
-  };
+
   const columns = [
     {
       title: '编号',
-      dataIndex: 'sysProductId',
-      key: 'sysProductId',
+      dataIndex: 'paidItemAttrId',
     },
     {
       title: '规格名称',
-      dataIndex: 'storesysNoticeTitle',
-      key: 'storesysNoticeTitle',
+      dataIndex: 'paidItemAttrName',
     },
     {
       title: '规格类型',
-      dataIndex: 'storesysNoticeType',
-      key: 'storesysNoticeType',
+      dataIndex: 'paidItemAttrType',
+      render: (type: number) => {
+        return ['多选', '自定义', '时间'][type];
+      },
     },
     {
       title: '规格级别',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'paidItemAttrLevel',
+      render: (type: number) => {
+        return ['系统级', '自定义'][type];
+      },
     },
     {
       title: '可选规格值',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'attrValues',
     },
     {
       title: '排序',
-      dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
+      dataIndex: 'orderBy',
     },
     {
       title: '操作',
       align: 'center',
-      render: (item: Notice) => {
+      render: (item: any) => {
         return (
           <Space size={16}>
-            <a onClick={() => editRules(item)}>编辑</a>
+            <a
+              onClick={() => {
+                modalAddRules.current.open(item.paidItemAttrId);
+              }}
+            >
+              编辑
+            </a>
             <Popconfirm title="确定要删除吗?" onConfirm={() => handleDel(item)}>
               <a>删除</a>
             </Popconfirm>
@@ -88,18 +91,19 @@ const PayItem = () => {
     },
   ] as any;
 
+  useEffect(() => {}, []);
   return (
     <PageContainer>
       <Button
         type="primary"
         icon={<PlusOutlined />}
         style={{ marginBottom: 16 }}
-        onClick={() => modalAddRules.current.open({})}
+        onClick={() => modalAddRules.current.open()}
       >
         添加
       </Button>
-      <Table columns={columns} rowKey="sysStoresysNoticeId" {...tableProps} />
-      <ModalAddRules ref={modalAddRules} />
+      <Table columns={columns} rowKey="paidItemAttrId" {...tableProps} />
+      <ModalAddRules ref={modalAddRules} search={search} />
     </PageContainer>
   );
 };

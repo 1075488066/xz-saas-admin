@@ -1,46 +1,22 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Col, Table, Input, InputNumber, Select, Checkbox } from 'antd';
-import { getUniqueId } from '@/utils/index';
+import { getUniqueId } from '@/utils/utils';
 import SyncInput from './SyncInput';
 import { get } from '@/utils/request';
 import api from '../api';
 import { useDebounceFn } from 'ahooks';
 const { Option } = Select;
-const SkuTable = ({ specList, onChange }) => {
+const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
   // 当前已创建的规格名列表
   const [specNames, setSpecNames] = useState([]);
   // sku列表
   const [tableData, setTableData] = useState([]);
-  // 当前已创建的规格
-  const [stockUnit, setStockUnit] = useState([]);
+
   useEffect(() => {
-    generateTableData();
-  }, [specList]);
-  useEffect(() => {
-    // getStockUnit();
-  }, []);
-  useEffect(() => {
-    onChange(tableData, specNames);
-  }, [onChange, specNames, tableData]);
-  /**
-   * 获取计量单位
-   */
-  const getStockUnit = async () => {
-    const { data } = await get(api.getStockUnit);
-    setStockUnit(data);
-  };
-  /**
-   * 渲染下拉选择
-   */
-  const renderOptions = useCallback((list, id, name) => {
-    return list.map((d, i) => {
-      return (
-        <Option value={d[id]} key={d[id]}>
-          {d[name]}
-        </Option>
-      );
-    });
-  }, []);
+    setSpecNames(specNames2);
+    setTableData(tableData2);
+  }, [specNames2, tableData2]);
+
   /**
    * 生成表格可渲染数据
    */
@@ -49,20 +25,16 @@ const SkuTable = ({ specList, onChange }) => {
     let names = [];
     for (let item of specList) {
       if (item.name && item.child.length > 0) {
-        newList.push(item.child.map((d) => d));
+        newList.push(item.child);
         names.push(item.name);
       }
     }
-    setSpecNames(names);
     const calcDescartesData = calcDescartes(newList);
+    console.log('calcDescartesData===', calcDescartesData);
+
     let tableList = [];
     let basicInfo = {
-      singleProductThirdCode: '', //第三方编号
       price: '', //标准价
-      cost_price: '', // 成本价
-      num: 0, //库存
-      weight: '', //重量
-      volume: '', //体积
       isChecked: true, // 是否可用
     };
     // 如果没有规格 创建一个默认规格
@@ -88,14 +60,17 @@ const SkuTable = ({ specList, onChange }) => {
       }
     } else {
       const id = getUniqueId('sku_');
-      tableList.push({
-        key: id,
-        id: id,
-        ...basicInfo,
-      });
     }
-    setTableData(tableList);
+    onChange(tableList, names);
+    // onChange(tableList);
   };
+
+  useEffect(() => {
+    if (tableData2.length !== 0) {
+      generateTableData();
+    }
+  }, [specList]);
+
   /**
    * 笛卡尔积
    * @param {*} array
@@ -133,7 +108,7 @@ const SkuTable = ({ specList, onChange }) => {
         item[type] = e;
       }
     }
-    setTableData(newList);
+    onChange(newList, specNames);
   }, 300);
   /**
    * 修改单条sku信息
@@ -148,8 +123,9 @@ const SkuTable = ({ specList, onChange }) => {
         item[type] = value;
       }
     }
-    setTableData(newList);
+    onChange(newList, specNames);
   };
+
   /**
    * 生成表格Columns
    */
@@ -179,63 +155,11 @@ const SkuTable = ({ specList, onChange }) => {
       {
         title: (
           <SyncInput
-            placeholder={'单品第三方编号'}
-            handleSyncChangeValue={handleSyncChangeValue.run}
-            colType={'singleProductThirdCode'}
-          ></SyncInput>
-        ),
-        dataIndex: 'singleProductThirdCode',
-        align: 'center',
-        width: 150,
-        render: (text, record, index) => {
-          return (
-            <Input
-              value={text}
-              onChange={(e) =>
-                handleChangeValue(e.target.value, record.id, 'singleProductThirdCode')
-              }
-              maxLength={30}
-              style={{ width: 100 }}
-              disabled={!record.isChecked}
-            />
-          );
-        },
-      },
-      {
-        title: (
-          <SyncInput
-            placeholder={'成本价'}
-            handleSyncChangeValue={handleSyncChangeValue.run}
-            colType={'cost_price'}
-            isPrice
-          ></SyncInput>
-        ),
-        dataIndex: 'cost_price',
-        align: 'center',
-        width: 150,
-        render: (text, record, index) => {
-          return (
-            <InputNumber
-              value={text}
-              onChange={(e) => handleChangeValue(e, record.id, 'cost_price')}
-              maxLength={8}
-              style={{ width: 100 }}
-              precision={2}
-              min={0.01}
-              max={999999}
-              disabled={!record.isChecked}
-            />
-          );
-        },
-      },
-      {
-        title: (
-          <SyncInput
-            placeholder={'*标准价'}
+            placeholder={'价格'}
             handleSyncChangeValue={handleSyncChangeValue.run}
             colType={'price'}
             isPrice
-          ></SyncInput>
+          />
         ),
         dataIndex: 'price',
         align: 'center',
@@ -256,62 +180,6 @@ const SkuTable = ({ specList, onChange }) => {
         },
       },
       {
-        title: (
-          <SyncInput
-            placeholder={'重量(kg)'}
-            handleSyncChangeValue={handleSyncChangeValue.run}
-            colType={'weight'}
-            isNumber
-            precision={3}
-          ></SyncInput>
-        ),
-        dataIndex: 'weight',
-        align: 'center',
-        width: 150,
-        render: (text, record, index) => {
-          return (
-            <InputNumber
-              value={text}
-              onChange={(e) => handleChangeValue(e, record.id, 'weight')}
-              maxLength={8}
-              style={{ width: 100 }}
-              min={0.001}
-              max={999999}
-              precision={3}
-              disabled={!record.isChecked}
-            />
-          );
-        },
-      },
-      {
-        title: (
-          <SyncInput
-            placeholder={'体积(m³)'}
-            handleSyncChangeValue={handleSyncChangeValue.run}
-            colType={'volume'}
-            isNumber
-            precision={3}
-          ></SyncInput>
-        ),
-        dataIndex: 'volume',
-        align: 'center',
-        width: 150,
-        render: (text, record, index) => {
-          return (
-            <InputNumber
-              value={text}
-              onChange={(e) => handleChangeValue(e, record.id, 'volume')}
-              maxLength={8}
-              style={{ width: 100 }}
-              min={0.001}
-              max={999999}
-              precision={3}
-              disabled={!record.isChecked}
-            />
-          );
-        },
-      },
-      {
         title: '是否可用',
         dataIndex: 'key',
         align: 'center',
@@ -320,23 +188,15 @@ const SkuTable = ({ specList, onChange }) => {
         render: (text, record) => {
           return (
             <Checkbox
-              disabled={tableData.length <= 1}
               checked={record.isChecked}
-              onChange={(value) => handleChangeValue(!record.isChecked, record.id, 'isChecked')}
-            ></Checkbox>
+              onChange={() => handleChangeValue(!record.isChecked, record.id, 'isChecked')}
+            />
           );
         },
       },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    handleSyncChangeValue.run,
-    stockUnit,
-    specNames,
-    handleChangeValue,
-    renderOptions,
-    tableData.length,
-  ]);
+  }, [handleSyncChangeValue.run, specNames, handleChangeValue, tableData.length]);
   return (
     <Col span={24}>
       {tableData.length > 0 && (
@@ -346,12 +206,8 @@ const SkuTable = ({ specList, onChange }) => {
           dataSource={tableData}
           bordered
           size="small"
-          scroll={{
-            x: renderColumns.length * 150,
-            y: 500,
-          }}
           pagination={false}
-        ></Table>
+        />
       )}
     </Col>
   );
