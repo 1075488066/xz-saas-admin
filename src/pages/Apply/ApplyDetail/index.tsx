@@ -87,7 +87,9 @@ const ApplyDetail: React.FC = ({}) => {
   // 提交
   const onFinish = (values: any) => {
     values.mainProductAppIcon =
-      'http://xz-front-assets.oss-cn-hangzhou.aliyuncs.com/xz-saas-wxapp/images/tabbar/user-center.jpg';
+      values.mainProductAppIcon && values.mainProductAppIcon.length > 0
+        ? values.mainProductAppIcon[0]
+        : null;
     if (mainProductAppId) {
       editApp.run({
         ...values,
@@ -122,12 +124,12 @@ const ApplyDetail: React.FC = ({}) => {
         <Form.Item
           label="应用图标"
           name="mainProductAppIcon"
-          // rules={[
-          //   {
-          //     required: true,
-          //     message: '请上传应用图标',
-          //   },
-          // ]}
+          rules={[
+            {
+              required: true,
+              message: '请上传应用图标',
+            },
+          ]}
         >
           <UploadTool />
         </Form.Item>

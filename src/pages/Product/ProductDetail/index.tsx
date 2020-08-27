@@ -74,7 +74,9 @@ const ProductDetail: React.FC = ({}) => {
   // 提交
   const onFinish = (values: any) => {
     values.mainProductIcon =
-      'http://xz-front-assets.oss-cn-hangzhou.aliyuncs.com/xz-saas-wxapp/images/tabbar/user-center.jpg';
+      values.mainProductIcon && values.mainProductIcon.length > 0
+        ? values.mainProductIcon[0]
+        : null;
     if (mainProductId) {
       editProduct.run({
         ...values,
@@ -104,7 +106,7 @@ const ProductDetail: React.FC = ({}) => {
         <Form.Item
           label="产品图标"
           name="mainProductIcon"
-          // rules={[{ required: true, message: '请上传产品图标' }]}
+          rules={[{ required: true, message: '请上传产品图标' }]}
         >
           <UploadTool />
         </Form.Item>

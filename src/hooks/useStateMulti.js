@@ -1,12 +1,12 @@
 import { useState, useCallback } from 'react';
-import { isPlainObject } from '@/utils/index';
+import { isPlainObject } from '@/utils/utils';
 
-const useStateMulti = initState => {
+const useStateMulti = (initState) => {
   const [state, _setState] = useState(initState);
 
-  const setState = useCallback(updatedValues => {
+  const setState = useCallback((updatedValues) => {
     if (isPlainObject(updatedValues)) {
-      _setState(prevState => {
+      _setState((prevState) => {
         return {
           ...prevState,
           ...updatedValues,

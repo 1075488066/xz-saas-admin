@@ -43,7 +43,7 @@ const UploadImageList = React.forwardRef(({ value, maxLength, size }: Partial<Co
   };
 
   const loadImgs = useCallback(() => {
-    get('/oss/sysImagesStore/findCDRByStoresysId', {
+    get('/oss/operation/sysSaasImagesStore/findCDR', {
       currentPage: state.currentPage,
       pageSize: state.pageSize,
     }).then(({ data }) => {

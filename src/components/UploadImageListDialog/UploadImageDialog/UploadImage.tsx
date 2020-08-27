@@ -26,7 +26,7 @@ const UploadImage = ({ onChange, size }: { onChange?: () => void; size: number }
 
   //获取上传凭证
   const genPolicy = useCallback((file) => {
-    return get('/oss/direct/getPolicy', {
+    return get('/oss/operation/direct/getPolicy', {
       fileName: file.name,
     }).then(({ data }) => {
       setOssData(data);

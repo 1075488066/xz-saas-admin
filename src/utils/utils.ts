@@ -68,3 +68,24 @@ export const getImageSize = (file: File) => {
 export const getUniqueId = (prefix: string = 'xz'): string => {
   return prefix + (Math.random() + '').replace(/\D/g, '');
 };
+
+
+const getProto = Object.getPrototypeOf;
+const hasOwn = {}.hasOwnProperty;
+const fnToString = hasOwn.toString;
+const ObjectFunctionString = fnToString.call(Object);
+
+export const isPlainObject = (obj: any) => {
+  var proto, Ctor;
+  if (!obj || toString.call(obj) !== '[object Object]') {
+    return false;
+  }
+  proto = getProto(obj);
+  if (!proto) {
+    return true;
+  }
+  Ctor = hasOwn.call(proto, 'constructor') && proto.constructor;
+  return (
+    typeof Ctor === 'function' && fnToString.call(Ctor) === ObjectFunctionString
+  );
+};
