@@ -1,91 +1,182 @@
-import React from 'react';
+import React, { useImperativeHandle, useEffect } from 'react';
 import { Form, Input, Select, Radio, Checkbox } from 'antd';
+import { useRequest } from 'ahooks';
+import { StoreValue } from '../../store';
+import {
+  authTypeList,
+  findSysSubProductList,
+  organizationList,
+  getParentItem,
+} from '@/services/authority';
+interface PorpsValue {
+  state: StoreValue;
+  dispatch: React.Dispatch<any>;
+}
+const layout = {
+  labelCol: {
+    span: 4,
+  },
+  wrapperCol: {
+    span: 6,
+  },
+};
 
-const Detail = () => {
+const renderOptions = (list: any, id = 'id', name = 'name') => {
+  return list.map((d: any, i: number) => {
+    return (
+      <Select.Option value={d[id]} key={i}>
+        {d[name]}
+      </Select.Option>
+    );
+  });
+};
+
+const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
+  const { currentNode, currentProduct, isEdit, authTree } = state;
   const [form] = Form.useForm();
+  // 选择产品后先获取子产品
+  useEffect(() => {
+    if (currentProduct) {
+      subProductList.run({ mainProductId: currentProduct.mainProductId });
+    }
+  }, [currentProduct]);
+  useEffect(() => {
+    if (currentNode) {
+      if (!isEdit) {
+        setAddParams();
+      } else {
+        setEditParams();
+      }
+    }
+  }, [currentNode, isEdit]);
+  // 添加走这里
+  const setAddParams = () => {
+    let parentId = currentNode.authFeaturesType === undefined ? -1 : currentNode.authFeaturesType;
+    let values = {
+      authParentFeaturesId: currentNode.authFeaturesName || currentNode.mainProductName,
+      authFeaturesType: parentId + 1,
+      mainProductName: currentProduct.mainProductName || null,
+    };
+    form.setFieldsValue(values);
+  };
+  // 修改走这里
+  const setEditParams = () => {
+    if (currentNode && isEdit) {
+      let item = getParentItem(authTree, currentNode.authParentFeaturesId);
+      let values = {
+        authParentFeaturesId:
+          currentNode.authParentFeaturesId !== -1
+            ? item.authFeaturesName
+            : currentProduct.mainProductName,
+        mainProductName: currentProduct.mainProductName || null,
+        authFeaturesName: currentNode.authFeaturesName,
+        authFeaturesType: currentNode.authFeaturesType,
+        authFeaturesWord: currentNode.authFeaturesWord,
+        mainProductId: currentNode.mainProductId,
+        subProductId: currentNode.subProductId,
+        belongBy: currentNode.belongBy,
+        usedAfterExpiration: currentNode.usedAfterExpiration,
+        isRequired: currentNode.isRequired,
+        organizationArray: currentNode.organizationArray,
+      };
+      form.setFieldsValue(values);
+    }
+  };
 
+  useImperativeHandle(ref, () => {
+    return {
+      form: form,
+    };
+  });
+  const subProductList = useRequest(findSysSubProductList, {
+    manual: true,
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
   return (
-    <Form form={form}>
+    <Form form={form} {...layout}>
       <Form.Item
-        name="productParam"
+        name="authFeaturesName"
         label="权限名称"
-        rules={[{ required: true, message: '请输入' }]}
+        rules={[{ required: true, message: '请输入权限名称' }]}
       >
-        <Input />
+        <Input placeholder="请输入权限名称" />
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="authParentFeaturesId"
         label="父级权限"
         rules={[{ required: true, message: '请选择' }]}
       >
-        <Select>
-          <Select.Option value={1}>1</Select.Option>
-        </Select>
+        <Input disabled />
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="authFeaturesType"
         label="权限类别"
         rules={[{ required: true, message: '请选择' }]}
       >
-        <Select>
-          <Select.Option value={1}>1</Select.Option>
-        </Select>
+        <Select disabled>{renderOptions(authTypeList)}</Select>
       </Form.Item>
-      <Form.Item name="productParam" label="识别码" rules={[{ required: true, message: '请输入' }]}>
+      <Form.Item
+        name="authFeaturesWord"
+        label="识别码"
+        rules={[{ required: true, message: '请输入' }]}
+      >
         <Input />
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="mainProductName"
         label="所属产品"
         rules={[{ required: true, message: '请输入' }]}
       >
-        智慧零售
+        <Input disabled />
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="subProductId"
         label="关联子产品"
         rules={[{ required: true, message: '请选择' }]}
       >
-        <Select>
-          <Select.Option value={1}>1</Select.Option>
+        <Select placeholder="请选择关联的子产品">
+          {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
         </Select>
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="belongBy"
         label="应用场所"
         rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 12 }}
       >
         <Radio.Group>
-          <Radio value="超管专属">超管专属</Radio>
-          <Radio value="角色管理">角色管理</Radio>
-          <Radio value="后端控制">后端控制</Radio>
+          <Radio value={0}>超管专属</Radio>
+          <Radio value={1}>角色管理</Radio>
+          <Radio value={2}>后端控制</Radio>
         </Radio.Group>
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="organizationArray"
         label="适用组织"
         rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 12 }}
       >
-        <Checkbox.Group>
-          <Checkbox value="超管专属">超管专属</Checkbox>
-          <Checkbox value="角色管理">角色管理</Checkbox>
-          <Checkbox value="后端控制">后端控制</Checkbox>
-        </Checkbox.Group>
+        <Checkbox.Group options={organizationList} />
       </Form.Item>
       <Form.Item
-        name="productParam"
+        name="usedAfterExpiration"
         label="服务过期禁用"
         rules={[{ required: true, message: '请选择' }]}
       >
         <Radio.Group>
-          <Radio value="禁用">禁用</Radio>
-          <Radio value="不禁用">不禁用</Radio>
+          <Radio value={1}>禁用</Radio>
+          <Radio value={0}>不禁用</Radio>
         </Radio.Group>
       </Form.Item>
-      <Form.Item name="productParam" label="是否必选项">
+      <Form.Item
+        name="isRequired"
+        label="是否必选项"
+        rules={[{ required: true, message: '请选择' }]}
+      >
         <Radio.Group>
-          <Radio value="否">否</Radio>
-          <Radio value="是">是</Radio>
+          <Radio value={1}>是</Radio>
+          <Radio value={0}>否</Radio>
         </Radio.Group>
       </Form.Item>
     </Form>

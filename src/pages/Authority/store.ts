@@ -1,0 +1,63 @@
+export interface StoreValue {
+  authTree: any;
+  treeLoading: boolean;
+  currentProduct: any;
+  currentNode: any;
+  currentApiList: any;
+  totalApiList: any;
+  isEdit: boolean;
+}
+const initState = {
+  authTree: [],
+  treeLoading: false,
+  currentProduct: null,
+  currentNode: null,
+  totalApiList: [],
+  currentApiList: [],
+  isEdit: false,
+};
+const reducer = (state: StoreValue, action: any) => {
+  switch (action.type) {
+    case 'setAuthTree':
+      return {
+        ...state,
+        authTree: action.value,
+        treeLoading: false,
+      };
+    case 'setTreeLoading':
+      return {
+        ...state,
+        treeLoading: true,
+      };
+    case 'setCurrentProduct':
+      return {
+        ...state,
+        currentProduct: action.value,
+        currentNode: action.value,
+      };
+    case 'setCurrentNode':
+      return {
+        ...state,
+        currentNode: action.value,
+      };
+    case 'setIsEdit':
+      return {
+        ...state,
+        isEdit: action.value,
+      };
+    case 'setTotalApiList':
+      return {
+        ...state,
+        totalApiList: action.value,
+      };
+    case 'setCurrentApiList':
+      return {
+        ...state,
+        currentApiList: action.value,
+      };
+    default:
+      return state;
+  }
+};
+
+export { initState, reducer };

@@ -1,11 +1,50 @@
-import React, { useImperativeHandle, useState, useRef } from 'react';
-import { Modal } from 'antd';
+import React, { useImperativeHandle, useState, useRef, useEffect } from 'react';
+import { Modal, message } from 'antd';
+import { useRequest } from 'ahooks';
+import { StoreValue } from '../../store';
+import {
+  addSysAuthFeatures,
+  AddSysAuthFeaturesParams,
+  updateSysAuthFeatures,
+  getParentItem,
+} from '@/services/authority';
 import Detail from './detail';
-
-const DetailDialog = (props: any, ref: any) => {
+interface PorpsValue {
+  state: StoreValue;
+  dispatch: React.Dispatch<any>;
+  onChange: () => void;
+}
+const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
+  const { currentProduct, currentNode, isEdit, authTree } = state;
   const [visible, setVisible] = useState(false);
-  const detail = useRef(null);
-
+  const detail: any = useRef(null);
+  const addAuth = useRequest(addSysAuthFeatures, {
+    manual: true,
+    onSuccess: () => {
+      message.success('添加成功!');
+      setVisible(false);
+      onChange();
+    },
+  });
+  const editAuth = useRequest(updateSysAuthFeatures, {
+    manual: true,
+    onSuccess: () => {
+      message.success('修改成功!');
+      setVisible(false);
+      onChange();
+    },
+  });
+  useEffect(() => {
+    if (!visible && detail.current) {
+      detail.current.form.resetFields();
+      if (isEdit) {
+        dispatch({
+          type: 'setIsEdit',
+          value: false,
+        });
+      }
+    }
+  }, [visible]);
   useImperativeHandle(ref, () => {
     return {
       open: () => setVisible(true),
@@ -15,18 +54,32 @@ const DetailDialog = (props: any, ref: any) => {
 
   // 点击确定按钮
   const handleOk = () => {
-    // let linkInfo = detail.current.getLinkInfo();
-    // if (linkInfo) {
-    //   onChange(linkInfo);
-    //   setVisible(false);
-    // } else {
-    //   return message.error('请选择链接~');
-    // }
+    detail.current.form.validateFields().then((values: AddSysAuthFeaturesParams) => {
+      if (!isEdit) {
+        add(values);
+      } else {
+        edit(values);
+      }
+    });
+  };
+  const add = (values: AddSysAuthFeaturesParams) => {
+    values.mainProductId = currentProduct.mainProductId;
+    values.authParentFeaturesId =
+      currentNode.authFeaturesId !== undefined ? currentNode.authFeaturesId : -1;
+    addAuth.run({ ...values });
+  };
+  const edit = (values: any) => {
+    let item = getParentItem(authTree, currentNode.authParentFeaturesId);
+    values.mainProductId = currentProduct.mainProductId;
+    values.authParentFeaturesId =
+      currentNode.authParentFeaturesId !== -1 ? item.authFeaturesId : -1;
+    values.authFeaturesId = currentNode.authFeaturesId;
+    editAuth.run({ ...values });
   };
 
   return (
     <Modal
-      title="新增权限"
+      title={isEdit ? '修改权限' : '新增权限'}
       centered
       visible={visible}
       onOk={handleOk}
@@ -37,8 +90,9 @@ const DetailDialog = (props: any, ref: any) => {
       bodyStyle={{
         height: 624,
       }}
+      confirmLoading={addAuth.loading}
     >
-      <Detail ref={detail} />
+      <Detail ref={detail} state={state} dispatch={dispatch} />
     </Modal>
   );
 };

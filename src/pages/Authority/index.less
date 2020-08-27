@@ -1,0 +1,66 @@
+.authority-page {
+  .header-wrap {
+    background: white;
+    padding: 16px 28px;
+  }
+
+  .main-wrap {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 80vh;
+    grid-column-gap: 16px;
+
+    .auth-tree-wrap {
+      background: white;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .right-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 50%;
+      grid-row-gap: 16px;
+
+      .auth-detail-wrap {
+        background: white;
+      }
+
+      .api-list-wrap {
+        background: white;
+      }
+    }
+
+  }
+
+}
+
+.api-dialog-wrap {
+  display: grid;
+  grid-template-columns: 6fr 4fr;
+  grid-column-gap: 24px;
+
+  .api-dialog-header {
+    height: 50px;
+    line-height: 50px;
+    font-size: 18px;
+    font-weight: 500;
+
+    .api-dialog-header-form-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+
+  .left-content {}
+
+  .right-content {}
+}
+
+.auth-detail-scrollView {
+  padding: 16px;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+}
