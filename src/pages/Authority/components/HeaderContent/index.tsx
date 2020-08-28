@@ -113,7 +113,7 @@ const HeaderContent = ({ state, dispatch }: any) => {
         </Button>
         {currentNode?.authFeaturesId && (
           <Button type="primary" onClick={handleEdit}>
-            修改
+            编辑
           </Button>
         )}
         {currentNode?.authFeaturesId && (

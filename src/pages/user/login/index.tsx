@@ -1,6 +1,6 @@
 import { Alert, message } from 'antd';
 import React, { useState } from 'react';
-import { Link, SelectLang, history, useModel } from 'umi';
+import { Link, SelectLang, history, useModel, useLocation } from 'umi';
 import { getPageQuery } from '@/utils/utils';
 import logo from '@/assets/images/logo.png';
 import { LoginParamsType, fakeAccountLogin } from '@/services/login';
@@ -45,10 +45,11 @@ const replaceGoto = (): void => {
 };
 
 const Login: React.FC<{}> = () => {
+  const location = useLocation();
   const [userLoginState, setUserLoginState] = useState<API.LoginStateType>({});
   const [submitting, setSubmitting] = useState(false);
-
-  const { refresh } = useModel('@@initialState');
+  const { initialState, setInitialState } = useModel('@@initialState');
+  // const { refresh } = useModel('@@initialState');
   // const [autoLogin, setAutoLogin] = useState(true);
   const [type, setType] = useState<string>('account');
 
@@ -56,17 +57,19 @@ const Login: React.FC<{}> = () => {
     setSubmitting(true);
     try {
       // 登录
-      const msg = await fakeAccountLogin({ ...values, type });
-      if (msg.status === 'ok') {
-        message.success('登录成功！');
-        replaceGoto();
-        setTimeout(() => {
-          refresh();
-        }, 0);
+      const { data } = await fakeAccountLogin({ ...values });
+      if (data && data.account) {
+        message.success('登录成功');
+        setInitialState({ ...initialState, currentUser: data.account });
+        localStorage.setItem('userInfo', JSON.stringify(data.account));
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('tokenTime', data.tokenTime);
+        let { from }: any = location.state || {
+          from: { pathname: '/home' },
+        };
+        history.replace(from);
         return;
       }
-      // 如果失败去设置用户错误信息
-      setUserLoginState(msg);
     } catch (error) {
       message.error('登录失败，请重试！');
     }
@@ -94,22 +97,22 @@ const Login: React.FC<{}> = () => {
           <LoginFrom activeKey={type} onTabChange={setType} onSubmit={handleSubmit}>
             <Tab key="account" tab="">
               {status === 'error' && loginType === 'account' && !submitting && (
-                <LoginMessage content="账户或密码错误（admin/ant.design）" />
+                <LoginMessage content="账户或密码错误" />
               )}
 
               <Username
-                name="username"
-                placeholder="用户名: admin or user"
+                name="account"
+                placeholder="请输入账号"
                 rules={[
                   {
                     required: true,
-                    message: '请输入用户名!',
+                    message: '请输入账号!',
                   },
                 ]}
               />
               <Password
                 name="password"
-                placeholder="密码: ant.design"
+                placeholder="请输入密码"
                 rules={[
                   {
                     required: true,

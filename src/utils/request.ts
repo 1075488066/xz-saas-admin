@@ -33,14 +33,12 @@ interface RequestMethod {
   <T = any>(url: string, data?: {}, config?: {}): Promise<T>;
 }
 
-const headers = {
-  'x-storesys-id': '-3',
-};
+
 
 // 单请求
 export const get: RequestMethod = <T>(url: string, params = {}, config = {}) => {
   return new Promise<T>((resolve, reject) => {
-    request<T>(url, { method: 'GET', params, headers, ...config }).then((res) => {
+    request<T>(url, { method: 'GET', params, ...config }).then((res) => {
       callback<T>({ res, resolve, reject });
     });
   });
@@ -51,7 +49,6 @@ export const post: RequestMethod = <T>(url: string, data = {}, config = {}) => {
     request<T>(url, {
       method: 'POST',
       data,
-      headers,
       ...config,
     })
       .then((res) => {

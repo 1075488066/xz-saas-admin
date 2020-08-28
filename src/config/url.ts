@@ -119,6 +119,11 @@ const ApiInfos = [
     service: '/api/system',
     dev: 'http://192.168.100.115:8088',
   },
+  {
+    key: '/sysOperUser/',
+    service: '/api/system',//还没问
+    dev: 'http://192.168.100.108:8090',
+  },
 ];
 
 const genMap = ({ origin = 'https://saas.xzintl.com', isDev = false } = {}) => {

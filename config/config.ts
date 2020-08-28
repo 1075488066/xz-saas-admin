@@ -128,12 +128,17 @@ export default defineConfig({
       ],
     },
     {
-      name: 'userInfo',
+      name: 'userManage',
       icon: 'table',
-      path: '/userInfo',
-      component: './UserInfo',
+      path: '/userManage',
+      routes: [
+        {
+          name: 'userInfo',
+          path: '/userManage/userInfo',
+          component: './UserManage/UserList',
+        },
+      ]
     },
-
     {
       path: '/product',
       name: 'product',
