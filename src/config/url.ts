@@ -121,7 +121,7 @@ const ApiInfos = [
   },
   {
     key: '/saasoperation/',
-    service: '/api/system',
+    service: '/api/operation',
     dev: 'http://192.168.100.115:8091',
   },
 ];
