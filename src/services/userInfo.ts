@@ -19,4 +19,4 @@ export interface AddAccountUserParams {
 export interface TableListParams { }
 
 
-export const addAccountUser = (params: AddAccountUserParams) => post('sysOperUser/addAccountUser', params)
+export const addAccountUser = (params: AddAccountUserParams) => post('/saasoperation/addAccountUser', params)

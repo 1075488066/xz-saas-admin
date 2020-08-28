@@ -40,48 +40,48 @@ export interface OrderBySysAuthFeaturesParams {
 
 // 查询主产品列表
 export const findSysMainProductList = () => {
-  return get('/system/sysMainProduct/findSysMainProductList');
+  return get('/saasoperation/sysMainProduct/findSysMainProductList');
 }
 
 // 查询权限列表
 export const findSysAuthFeaturesTree = (params: MainProductIdParams) => {
-  return get('/system/sysAuthFeatures/findSysAuthFeaturesTree', params);
+  return get('/saasoperation/sysAuthFeatures/findSysAuthFeaturesTree', params);
 }
 
 //权限排序
 export const orderBySysAuthFeatures = (params: OrderBySysAuthFeaturesParams) => {
-  return post('/system/sysAuthFeatures/orderBySysAuthFeatures', params);
+  return post('/saasoperation/sysAuthFeatures/orderBySysAuthFeatures', params);
 }
 
 // 查询子产品列表
 export const findSysSubProductList = (params: MainProductIdParams) => {
-  return get('/system/sysSubProduct/findSysSubProductList', params);
+  return get('/saasoperation/sysSubProduct/findSysSubProductList', params);
 }
 
 // 添加权限
 export const addSysAuthFeatures = (params: AddSysAuthFeaturesParams) => {
-  return post('/system/sysAuthFeatures/addSysAuthFeatures', params);
+  return post('/saasoperation/sysAuthFeatures/addSysAuthFeatures', params);
 }
 
 // 修改权限
 export const updateSysAuthFeatures = (params: UpdateSysAuthFeaturesParams) => {
-  return post('/system/sysAuthFeatures/updateSysAuthFeatures', params);
+  return post('/saasoperation/sysAuthFeatures/updateSysAuthFeatures', params);
 }
 
 // 删除权限
 export const deleteSysAuthFeatures = (params: AuthFeaturesIdParams) => {
-  return post('/system/sysAuthFeatures/deleteSysAuthFeatures', params);
+  return post('/saasoperation/sysAuthFeatures/deleteSysAuthFeatures', params);
 }
 
 // API列表 权限下的
 export const findSysAuthFeaturesApiJoinPage = (params: AuthFeaturesIdParams) => {
-  return get('/system/sysAuthFeaturesApiJoin/findSysAuthFeaturesApiJoinPage', { ...params, currentPage: 1, pageSize: 999 });
+  return get('/saasoperation/sysAuthFeaturesApiJoin/findSysAuthFeaturesApiJoinPage', { ...params, currentPage: 1, pageSize: 999 });
 }
 
 // 接口全列表分页
 export const findSysAuthApiPage = ({ current, pageSize }: PaginatedParams[0],
   formData: FindSysAuthApiPageParams) => {
-  return get('/system/sysAuthApi/findSysAuthApiPage', {
+  return get('/saasoperation/sysAuthApi/findSysAuthApiPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -95,12 +95,12 @@ export const findSysAuthApiPage = ({ current, pageSize }: PaginatedParams[0],
 
 // 添加api
 export const addSysAuthFeaturesApiJoin = (params: AddSysAuthFeaturesApiJoinParams) => {
-  return post('/system/sysAuthFeaturesApiJoin/addSysAuthFeaturesApiJoin', params);
+  return post('/saasoperation/sysAuthFeaturesApiJoin/addSysAuthFeaturesApiJoin', params);
 }
 
 // 删除api
 export const deleteSysAuthFeaturesApiJoin = (params: { authFeaturesApiJoinId: number }) => {
-  return post('/system/sysAuthFeaturesApiJoin/deleteSysAuthFeaturesApiJoin', params);
+  return post('/saasoperation/sysAuthFeaturesApiJoin/deleteSysAuthFeaturesApiJoin', params);
 }
 
 // 递归添加字段 用于Tree组件使用

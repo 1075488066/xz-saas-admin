@@ -39,7 +39,7 @@ interface DeleteSysSubProductParams extends SubProductIdParams {
 // 子产品分页查询
 export const findSysSubProductPage = ({ current, pageSize }: PaginatedParams[0],
   formData: FindSysSubProductPageParams) => {
-  return get('/system/sysSubProduct/findSysSubProductPage', {
+  return get('/saasoperation/sysSubProduct/findSysSubProductPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -53,30 +53,30 @@ export const findSysSubProductPage = ({ current, pageSize }: PaginatedParams[0],
 
 // 子产品添加
 export const addSysSubProduct = (params: AddSysSubProductParams) => {
-  return post('/system/sysSubProduct/addSysSubProduct', params);
+  return post('/saasoperation/sysSubProduct/addSysSubProduct', params);
 }
 
 // 子产品修改
 export const updateSysSubProduct = (params: UpdateSysSubProductParams) => {
-  return post('/system/sysSubProduct/updateSysSubProduct', params);
+  return post('/saasoperation/sysSubProduct/updateSysSubProduct', params);
 }
 
 // 子产品删除
 export const deleteSysSubProduct = (params: DeleteSysSubProductParams) => {
-  return post('/system/sysSubProduct/deleteSysSubProduct', params);
+  return post('/saasoperation/sysSubProduct/deleteSysSubProduct', params);
 }
 
 // 查询子产品列表
 export const findSysSubProductList = () => {
-  return get('/system/sysSubProduct/findSysSubProductList');
+  return get('/saasoperation/sysSubProduct/findSysSubProductList');
 }
 
 // 子主产品ID查询
 export const findSysSubProductById = (params: SubProductIdParams) => {
-  return get('/system/sysSubProduct/findSysSubProductById', params);
+  return get('/saasoperation/sysSubProduct/findSysSubProductById', params);
 }
 
 // 查询主产品列表
 export const findSysMainProductList = () => {
-  return get('/system/sysMainProduct/findSysMainProductList');
+  return get('/saasoperation/sysMainProduct/findSysMainProductList');
 }

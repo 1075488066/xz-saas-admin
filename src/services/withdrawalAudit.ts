@@ -12,13 +12,13 @@ interface WithdrawalList {
 }
 
 // 查询申请人列表
-export const getApplicantList = () => get('/system/sysWithdrawApply/findSysWithdrawApplyTeaIdAndTeaNamePlatformManagement')
+export const getApplicantList = () => get('/saasoperation/sysWithdrawApply/findSysWithdrawApplyTeaIdAndTeaNamePlatformManagement')
 
 // 提现通过
-export const auditSysWithdrawApplyPass = (params: WithdrawApplyOuterId) => post('/system/sysWithdrawApply/auditSysWithdrawApplyPass', params)
+export const auditSysWithdrawApplyPass = (params: WithdrawApplyOuterId) => post('/saasoperation/sysWithdrawApply/auditSysWithdrawApplyPass', params)
 
 // 提现拒绝
-export const auditSysWithdrawApplyDefeated = (params: WithdrawApplyOuterId) => post('/system/sysWithdrawApply/auditSysWithdrawApplyDefeated', params)
+export const auditSysWithdrawApplyDefeated = (params: WithdrawApplyOuterId) => post('/saasoperation/sysWithdrawApply/auditSysWithdrawApplyDefeated', params)
 
 // 提现列表
 export const findWithdrawalList = ({ current, pageSize }: PaginatedParams[0],
@@ -29,7 +29,7 @@ export const findWithdrawalList = ({ current, pageSize }: PaginatedParams[0],
     values.endTime = values.date[1];
     delete values.date;
   }
-  return get('/system/sysWithdrawApply/findSysWithdrawApplyPlatformManagement', {
+  return get('/saasoperation/sysWithdrawApply/findSysWithdrawApplyPlatformManagement', {
     currentPage: current,
     pageSize,
     ...values,

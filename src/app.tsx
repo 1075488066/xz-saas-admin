@@ -1,31 +1,37 @@
 import React from 'react';
 import { BasicLayoutProps, Settings as LayoutSettings } from '@ant-design/pro-layout';
-
 import { notification, message } from 'antd';
 import { history, RequestConfig } from 'umi';
 import RightContent from '@/components/RightContent';
 import defaultSettings from '../config/defaultSettings';
-import { queryCurrent } from './services/user';
 import account from '@/utils/account';
-
 import { getUrl } from './config/url';
+
+// 如果不在登录页, 并且没有token  跳转登录页
+const checkRouter = () => {
+  // const token = localStorage.getItem('token') || '';
+  // const tokenTime = localStorage.getItem('tokenTime') || '';
+  // if (history.location.pathname !== '/user/login' && (!token || !tokenTime)) {
+  //   message.warning('请先登录!');
+  //   history.replace('/user/login');
+  //   return false;
+  // }
+  return true;
+};
 
 export async function getInitialState(): Promise<{
   currentUser?: any;
   settings?: LayoutSettings;
 }> {
   let { userInfo } = account;
-  console.log(userInfo);
-  if (history.location.pathname !== '/user/login') {
-    const token = localStorage.getItem('token') || '';
-    const tokenTime = localStorage.getItem('tokenTime') || '';
-    if (!token || !tokenTime) {
-      message.warning('请先登录!');
-      history.replace('/user/login');
-      return {
-        settings: defaultSettings,
-      };
-    }
+  // 监听路由变化
+  history.listen((location: any) => {
+    checkRouter();
+  });
+  if (!checkRouter()) {
+    return {
+      settings: defaultSettings,
+    };
   }
   return {
     currentUser: userInfo,
@@ -92,11 +98,14 @@ const errorHandler = (error: { response: Response }) => {
 
 // 请求前
 const interceptors = (url: string, options: any) => {
-  options.headers['x-access-token'] = localStorage.getItem('token') || '';
-  options.headers['x-token-time'] = localStorage.getItem('tokenTime') || '';
+  const token = localStorage.getItem('token') || '';
+  const tokenTime = localStorage.getItem('tokenTime') || '';
+  options.headers['x-access-token'] = token;
+  options.headers['x-token-time'] = tokenTime;
   options.url = getUrl(url);
   return options;
 };
+
 export const request: RequestConfig = {
   errorHandler,
   requestInterceptors: [interceptors],

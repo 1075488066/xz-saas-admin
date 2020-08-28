@@ -5,4 +5,4 @@ export interface LoginParamsType {
   password: string;
 }
 
-export const fakeAccountLogin = (params: LoginParamsType) => get('/sysOperUser/login', params);
+export const fakeAccountLogin = (params: LoginParamsType) => get('/saasoperation/login', params);

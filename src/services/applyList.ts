@@ -44,7 +44,7 @@ interface DeleteSysMainProductAppParams extends MainProductIdParams {
 // 主产品应用分页
 export const findSysMainProductAppPage = ({ current, pageSize }: PaginatedParams[0],
   formData: FindSysMainProductAppPageParams) => {
-  return get('/system/sysMainProductApp/findSysMainProductAppPage', {
+  return get('/saasoperation/sysMainProductApp/findSysMainProductAppPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -58,33 +58,33 @@ export const findSysMainProductAppPage = ({ current, pageSize }: PaginatedParams
 
 // 主产品应用添加
 export const addSysMainProductApp = (params: AddSysMainProductAppParams) => {
-  return post('/system/sysMainProductApp/addSysMainProductApp', params);
+  return post('/saasoperation/sysMainProductApp/addSysMainProductApp', params);
 }
 
 // 主产品应用修改
 export const updateSysMainProductApp = (params: UpdateSysMainProductAppParams) => {
-  return post('/system/sysMainProductApp/updateSysMainProductApp', params);
+  return post('/saasoperation/sysMainProductApp/updateSysMainProductApp', params);
 }
 
 // 主产品应用删除
 export const deleteSysMainProductApp = (params: DeleteSysMainProductAppParams) => {
-  return post('/system/sysMainProductApp/deleteSysMainProductApp', params);
+  return post('/saasoperation/sysMainProductApp/deleteSysMainProductApp', params);
 }
 
 // 主产品应用列表
 export const findSysMainProductAppList = () => {
-  return get('/system/sysMainProductApp/findSysMainProductAppList');
+  return get('/saasoperation/sysMainProductApp/findSysMainProductAppList');
 }
 
 // 主产品应用ID查询
 export const findSysMainProductAppById = (params: MainProductIdParams) => {
-  return get('/system/sysMainProductApp/findSysMainProductAppById', params);
+  return get('/saasoperation/sysMainProductApp/findSysMainProductAppById', params);
 }
 
 // 查询主产品列表
 export const findSysMainProductList = () => {
-  return get('/system/sysMainProduct/findSysMainProductList');
+  return get('/saasoperation/sysMainProduct/findSysMainProductList');
 }
 
 // 产品分类
-export const findSysMainProductAppTypeList = (params: findSysMainProductAppTypeListParams) => get('/system/sysMainProductAppType/findSysMainProductAppTypeList', params);
+export const findSysMainProductAppTypeList = (params: findSysMainProductAppTypeListParams) => get('/saasoperation/sysMainProductAppType/findSysMainProductAppTypeList', params);
