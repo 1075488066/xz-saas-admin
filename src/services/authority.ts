@@ -32,6 +32,12 @@ export interface AddSysAuthFeaturesApiJoinParams {
   authFeaturesId: number;
 }
 
+export interface OrderBySysAuthFeaturesParams {
+  authFeaturesId: number;
+  authParentFeaturesId: number;
+  orderBy: number;
+}
+
 // 查询主产品列表
 export const findSysMainProductList = () => {
   return get('/system/sysMainProduct/findSysMainProductList');
@@ -40,6 +46,11 @@ export const findSysMainProductList = () => {
 // 查询权限列表
 export const findSysAuthFeaturesTree = (params: MainProductIdParams) => {
   return get('/system/sysAuthFeatures/findSysAuthFeaturesTree', params);
+}
+
+//权限排序
+export const orderBySysAuthFeatures = (params: OrderBySysAuthFeaturesParams) => {
+  return post('/system/sysAuthFeatures/orderBySysAuthFeatures', params);
 }
 
 // 查询子产品列表

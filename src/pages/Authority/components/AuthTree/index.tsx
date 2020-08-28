@@ -1,7 +1,9 @@
 import React from 'react';
-import { Tree, Empty, Spin } from 'antd';
+import { Tree, Empty, Spin, message } from 'antd';
+import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
 import { Key, EventDataNode, DataNode } from 'node_modules/rc-tree/lib/interface';
+import { orderBySysAuthFeatures, findSysAuthFeaturesTree, mapTree } from '@/services/authority';
 interface TreeSelect {
   event: 'select';
   selected: boolean;
@@ -23,6 +25,24 @@ interface PorpsValue {
 }
 const AuthTree = ({ state, dispatch }: PorpsValue) => {
   const { authTree, treeLoading, currentProduct } = state;
+  const sortAuthTree = useRequest(orderBySysAuthFeatures, {
+    manual: true,
+    onSuccess: (res) => {
+      authFeaturesTree.run({ mainProductId: currentProduct.mainProductId });
+    },
+  });
+  // 获取树状列表
+  const authFeaturesTree = useRequest(findSysAuthFeaturesTree, {
+    manual: true,
+    formatResult: (res) => res.data,
+    onSuccess: (res) => {
+      let list = mapTree(res);
+      dispatch({
+        type: 'setAuthTree',
+        value: list,
+      });
+    },
+  });
   const handleSelect = (selectedKeys: Key[], e: TreeSelect) => {
     dispatch({
       type: 'setCurrentNode',
@@ -39,12 +59,18 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
     const startNode: any = info.dragNode;
     const endNode: any = info.node;
     if (startNode.authFeaturesType !== endNode.authFeaturesType) {
+      message.warning('请不要跨级拖动');
       return;
     }
+    sortAuthTree.run({
+      authFeaturesId: startNode.authFeaturesId,
+      authParentFeaturesId: startNode.authParentFeaturesId,
+      orderBy: endNode.orderBy,
+    });
   };
   return (
     <div>
-      <Spin spinning={treeLoading}>
+      <Spin spinning={treeLoading || sortAuthTree.loading}>
         {authTree.length > 0 ? (
           <Tree
             className="draggable-tree"
