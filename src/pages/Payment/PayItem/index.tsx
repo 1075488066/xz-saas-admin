@@ -26,7 +26,7 @@ const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
 ): Promise<Result> => {
-  return get('/system/sysPaidItem/findSysPaidItemPage', {
+  return get('/saasoperation/sysPaidItem/findSysPaidItemPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -45,7 +45,7 @@ const PayItem = () => {
   });
 
   const handleDel = ({ paidItemId }: { paidItemId: number }) => {
-    post('/system/sysPaidItem/deleteSysPaidItem', {
+    post('/saasoperation/sysPaidItem/deleteSysPaidItem', {
       paidItemId,
     }).then(() => {
       message.success('删除成功!');
@@ -98,8 +98,6 @@ const PayItem = () => {
           <Space size={16}>
             <a
               onClick={() => {
-                console.log('item==>', item);
-
                 history.push({
                   pathname: '/payment/addPayItem',
                   state: {

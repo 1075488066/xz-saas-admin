@@ -37,12 +37,12 @@ const Content: any = forwardRef(({ id, search }: { id: number | undefined; searc
       values.paidItemAttrId = data.paidItemAttrId;
       values.paidItemAttrLevel = data.paidItemAttrLevel;
       // 编辑
-      await post('/system/sysPaidItemAttr/updateSysPaidItemAttr', values);
+      await post('/saasoperation/sysPaidItemAttr/updateSysPaidItemAttr', values);
       message.success('编辑成功');
       search.submit();
     } else {
       // 新增
-      await post('/system/sysPaidItemAttr/addSysPaidItemAttr', values);
+      await post('/saasoperation/sysPaidItemAttr/addSysPaidItemAttr', values);
       message.success('添加成功');
       search.submit();
     }
@@ -111,7 +111,7 @@ const Content: any = forwardRef(({ id, search }: { id: number | undefined; searc
   };
 
   const getInit = async () => {
-    const api = '/system/sysPaidItemAttr/findSysPaidItemAttrById';
+    const api = '/saasoperation/sysPaidItemAttr/findSysPaidItemAttrById';
     const { data } = await get(api, { paidItemAttrId: id });
     form.setFieldsValue(data);
     setTags(data.sysPaidItemAttrValues);

@@ -6,16 +6,11 @@ import { get } from '@/utils/request';
 import api from '../api';
 import { useDebounceFn } from 'ahooks';
 const { Option } = Select;
-const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
+const SkuTable = ({ tableInfo, specList, onChange }) => {
   // 当前已创建的规格名列表
   const [specNames, setSpecNames] = useState([]);
   // sku列表
   const [tableData, setTableData] = useState([]);
-
-  useEffect(() => {
-    setSpecNames(specNames2);
-    setTableData(tableData2);
-  }, [specNames2, tableData2]);
 
   /**
    * 生成表格可渲染数据
@@ -25,12 +20,15 @@ const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
     let names = [];
     for (let item of specList) {
       if (item.name && item.child.length > 0) {
-        newList.push(item.child);
+        newList.push(item.child.map((d) => d));
         names.push(item.name);
       }
     }
+    setSpecNames(names);
     const calcDescartesData = calcDescartes(newList);
-    console.log('calcDescartesData===', calcDescartesData);
+    console.log('calcDescartesData', calcDescartesData);
+
+    calcDescartesData.forEach((item) => {});
 
     let tableList = [];
     let basicInfo = {
@@ -39,7 +37,7 @@ const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
     };
     // 如果没有规格 创建一个默认规格
     if (calcDescartesData.length > 0) {
-      for (let item of calcDescartesData) {
+      calcDescartesData.forEach((item, index) => {
         let other = {};
         if (Array.isArray(item)) {
           item.map((d, i) => {
@@ -51,26 +49,39 @@ const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
           };
         }
         const id = getUniqueId('sku_');
+        console.log(7878, tableInfo);
+
+        // if (tableInfo.length) {
+        //   basicInfo.price = tableInfo[index]?.price;
+        // }
         tableList.push({
           key: id,
           id: id,
           ...basicInfo,
+
           ...other,
         });
-      }
+      });
     } else {
       const id = getUniqueId('sku_');
+      tableList.push({
+        key: id,
+        id: id,
+        ...basicInfo,
+      });
     }
-    onChange(tableList, names);
-    // onChange(tableList);
+    setTableData(tableList);
   };
 
   useEffect(() => {
-    if (tableData2.length !== 0) {
-      generateTableData();
-    }
+    console.log(33333);
+    generateTableData();
   }, [specList]);
 
+  useEffect(() => {
+    onChange(tableData, specNames);
+    console.log(333, tableInfo);
+  }, [onChange, specNames, tableData]);
   /**
    * 笛卡尔积
    * @param {*} array
@@ -108,7 +119,7 @@ const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
         item[type] = e;
       }
     }
-    onChange(newList, specNames);
+    setTableData(newList);
   }, 300);
   /**
    * 修改单条sku信息
@@ -123,7 +134,8 @@ const SkuTable = ({ specList, onChange, tableData2, specNames2 }) => {
         item[type] = value;
       }
     }
-    onChange(newList, specNames);
+
+    setTableData(newList);
   };
 
   /**

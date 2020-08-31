@@ -13,13 +13,12 @@ const SelectSpec = ({ onChange, value }, ref) => {
   const [valueProps, { reset }] = useEventTarget(null);
   const [ruleName, setRuleName] = useState('');
   const getSpecList = async () => {
-    const api = '/system/sysPaidItemAttr/findSysPaidItemAttrList';
+    const api = '/saasoperation/sysPaidItemAttr/findSysPaidItemAttrList';
     const { data } = await get(api);
     setOriginData(data);
   };
   useEffect(() => {
     getSpecList();
-    console.log(9999, value);
   }, []);
 
   const renderOptions = useMemo(() => {
@@ -47,7 +46,7 @@ const SelectSpec = ({ onChange, value }, ref) => {
   };
 
   const addSpecApi = async (paidItemAttrType) => {
-    const api = '/system/sysPaidItemAttr/insertSysPaidItemAttr';
+    const api = '/saasoperation/sysPaidItemAttr/insertSysPaidItemAttr';
     try {
       const { data } = await post(api, { paidItemAttrName: ruleName, paidItemAttrType });
       message.success('添加规格成功');

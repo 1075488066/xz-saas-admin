@@ -156,6 +156,12 @@ export default defineConfig({
           hideInMenu: true,
         },
         {
+          name: 'apiManage',
+          path: '/product/apiManage',
+          icon: 'SnippetsOutlined',
+          component: './Product/ApiManage',
+        },
+        {
           name: 'authority',
           path: '/product/authority',
           icon: 'SnippetsOutlined',

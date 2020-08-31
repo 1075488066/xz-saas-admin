@@ -11,7 +11,7 @@ const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
 ): Promise<any> => {
-  return get('/system/sysPaidItemAttr/findSysPaidItemAttrPage', {
+  return get('/saasoperation/sysPaidItemAttr/findSysPaidItemAttrPage', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -30,7 +30,7 @@ const PayItem = () => {
   });
 
   const handleDel = ({ paidItemAttrId }: { paidItemAttrId: number }) => {
-    post('/system/sysPaidItemAttr/deleteSysPaidItemAttr', {
+    post('/saasoperation/sysPaidItemAttr/deleteSysPaidItemAttr', {
       paidItemAttrId,
     }).then(() => {
       message.success('删除成功!');

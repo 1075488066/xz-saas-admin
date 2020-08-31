@@ -41,7 +41,7 @@ const AddPayItem = ({ location: { state } }) => {
    * @param initData  当类型id为2、来编辑时，要对前置项做赋值处理
    */
   const getFrontList = async (mainProductId: number | string, initData?: any) => {
-    const api = '/system/sysPaidItem/findPaidItemDependentList';
+    const api = '/saasoperation/sysPaidItem/findPaidItemDependentList';
     let { data } = await get(api, { mainProductId });
     data = [
       {
@@ -97,7 +97,7 @@ const AddPayItem = ({ location: { state } }) => {
     }
   };
   const handleGoodsSpecsChange = (list: any) => {
-    console.log('付费项规格', list);
+    console.log('付费项规格specList', list);
     setSpecList(list);
   };
 
@@ -173,21 +173,18 @@ const AddPayItem = ({ location: { state } }) => {
 
     // 以后有个upload组件要换掉下面的代码
     values.paidItemIcon = 'http://paidItemIcon';
-    console.log('values', values);
-    console.log('tableData', tableData);
-    console.log('specNames', specNames);
     onSubmit(values);
   };
   const onSubmit = async (params: any) => {
     if (state?.paidItemId) {
       // 编辑
-      params.paidItemAttrId = state.paidItemId;
-      const api = '/system/sysPaidItemAttr/updateSysPaidItemAttr';
+      params.paidItemId = state.paidItemId;
+      const api = '/saasoperation/sysPaidItem/updateSysPaidItem';
       await post(api, params);
       message.success('编辑成功!');
     } else {
       // 新增
-      const api = '/system/sysPaidItem/addSysPaidItem';
+      const api = '/saasoperation/sysPaidItem/addSysPaidItem';
       await post(api, params);
       message.success('添加成功!');
     }
@@ -195,13 +192,13 @@ const AddPayItem = ({ location: { state } }) => {
   };
   // wlz付费项类型为0
   const getChildProductList0 = async () => {
-    const api = '/system/sysSubProduct/findSysSubProductList';
+    const api = '/saasoperation/sysSubProduct/findSysSubProductList';
     const { data } = await get(api);
     setChildProductList0(data);
   };
   // wlz付费项类型为1
   const getChildProductList1 = async () => {
-    const api = '/system/sysMainProductApp/findSysMainProductAppList';
+    const api = '/saasoperation/sysMainProductApp/findSysMainProductAppList';
     const { data } = await get(api);
     setChildProductList1(data);
   };
@@ -217,11 +214,11 @@ const AddPayItem = ({ location: { state } }) => {
   const handleSkuTableChange = (list: any, names: any) => {
     setTableData(list);
     setSpecNames(names);
-    console.log('setTableData', list);
+    // console.log('tableData', list);
   };
 
   const getInitInfoById = async () => {
-    const api = '/system/sysPaidItem/findSysPaidItemById';
+    const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
     const { paidItemType, correlationId, sysPaidItemDetails } = data;
     form.setFieldsValue(data);
@@ -238,7 +235,7 @@ const AddPayItem = ({ location: { state } }) => {
           value: i.paidItemAttrId,
         };
       });
-      // console.log('specNames2===', specNames2);
+
       setSpecNames(specNames2);
 
       //setSpecList
@@ -255,14 +252,14 @@ const AddPayItem = ({ location: { state } }) => {
           if (!isExist) {
             spec.child.push({
               key: obj.attrValueId,
-              // label: '88',
+              label: obj.attrValue,
               value: obj.attrValueId,
             });
           }
         });
         return spec;
       });
-      // console.log('specList2=====', specList2);
+      // console.log('specList2', specList2);
       setSpecList(specList2);
 
       // setTableData
@@ -282,7 +279,7 @@ const AddPayItem = ({ location: { state } }) => {
         });
         arr22.push(obj);
       });
-      // console.log('111=====', arr22);
+      // console.log('init tableData', arr22);
       setTableData(arr22);
     }
   };
@@ -290,7 +287,6 @@ const AddPayItem = ({ location: { state } }) => {
   useEffect(() => {
     getChildProductList0();
     getChildProductList1();
-    console.log('999tableData==>', tableData);
   }, []);
 
   useEffect(() => {
@@ -432,8 +428,7 @@ const AddPayItem = ({ location: { state } }) => {
                 <SkuTable
                   specList={specList}
                   onChange={handleSkuTableChange}
-                  tableData2={tableData}
-                  specNames2={specNames}
+                  tableInfo={tableData}
                 />
               </Row>
             </Form.Item>

@@ -22,7 +22,7 @@ const SelectSku = ({ onChange, value, paidItemAttrId }, ref) => {
   }, [originData]);
 
   const getSpecValueList = useCallback(async () => {
-    const api = '/system/sysPaidItemAttr/findSysPaidItemAttrValueList';
+    const api = '/saasoperation/sysPaidItemAttr/findSysPaidItemAttrValueList';
     const { data } = await get(api, {
       paidItemAttrId,
     });
@@ -39,7 +39,7 @@ const SelectSku = ({ onChange, value, paidItemAttrId }, ref) => {
     }
     setAddLoading(true);
     try {
-      const api = '/system/sysPaidItemAttr/insertSysPaidItemAttrValue';
+      const api = '/saasoperation/sysPaidItemAttr/insertSysPaidItemAttrValue';
       const { code, data } = await post(api, {
         attrValue: e,
         paidItemAttrId,

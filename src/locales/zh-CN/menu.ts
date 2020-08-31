@@ -59,6 +59,7 @@ export default {
   'menu.product': '产品',
   'menu.product.list': '产品信息',
   'menu.product.authority': '权限管理',
+  'menu.product.apiManage': 'api管理',
 
   'menu.subProduct': '子产品',
   'menu.subProduct.list': '子产品列表',
