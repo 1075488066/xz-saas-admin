@@ -72,6 +72,7 @@ const SubProductDetail: React.FC = ({}) => {
         form.setFieldsValue({
           ...res.data,
           subProductIcon: [res.data.subProductIcon],
+          subProductDependent: res.data.subProductDependent || -99,
         });
       }
     },
@@ -80,7 +81,8 @@ const SubProductDetail: React.FC = ({}) => {
   const onFinish = (values: any) => {
     values.subProductIcon =
       values.subProductIcon && values.subProductIcon.length > 0 ? values.subProductIcon[0] : null;
-
+    values.subProductDependent =
+      values.subProductDependent === -99 ? null : values.subProductDependent;
     if (subProductId) {
       editSubProduct.run({
         ...values,
@@ -99,7 +101,12 @@ const SubProductDetail: React.FC = ({}) => {
 
   return (
     <div className="sub-product-detail-page">
-      <Form {...layout} form={form} onFinish={onFinish}>
+      <Form
+        {...layout}
+        form={form}
+        onFinish={onFinish}
+        initialValues={{ subProductDependent: -99 }}
+      >
         <Form.Item
           label="子产品名称"
           name="subProductName"
@@ -127,12 +134,12 @@ const SubProductDetail: React.FC = ({}) => {
         <Form.Item
           label="子产品图标"
           name="subProductIcon"
-          // rules={[
-          //   {
-          //     required: true,
-          //     message: '请上传子产品图标',
-          //   },
-          // ]}
+          rules={[
+            {
+              required: true,
+              message: '请上传子产品图标',
+            },
+          ]}
         >
           <UploadTool />
         </Form.Item>
@@ -153,14 +160,17 @@ const SubProductDetail: React.FC = ({}) => {
         <Form.Item
           label="前置模块"
           name="subProductDependent"
-          // rules={[
-          //   {
-          //     required: true,
-          //     message: '请选择前置模块',
-          //   },
-          // ]}
+          rules={[
+            {
+              required: true,
+              message: '请选择前置模块',
+            },
+          ]}
         >
-          <Select placeholder={'无'} allowClear>
+          <Select placeholder={'请选择前置模块'} allowClear>
+            <Select.Option value={-99} key={-99}>
+              无
+            </Select.Option>
             {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
           </Select>
         </Form.Item>
