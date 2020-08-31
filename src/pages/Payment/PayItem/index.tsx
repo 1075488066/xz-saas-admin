@@ -63,9 +63,6 @@ const PayItem = () => {
       title: '付费项类型',
       dataIndex: 'paidItemTypeName',
       key: 'paidItemTypeName',
-      render: (type: number) => {
-        return type === 0 ? '类型0' : '类型1';
-      },
     },
     {
       title: '关联子产品/应用',

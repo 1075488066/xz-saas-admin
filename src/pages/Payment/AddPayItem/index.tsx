@@ -81,7 +81,7 @@ const AddPayItem = ({ location: { state } }) => {
   // 当关联子产品/应用改变
   const onChildSelectChange = (id: any) => {
     if (id !== undefined) {
-      getFrontList(id);
+      // getFrontList(id);
       form.setFieldsValue({ selfId: '' });
       if (paidItemType === 0) {
         const { mainProductId } = childProductList0.filter(
@@ -167,9 +167,13 @@ const AddPayItem = ({ location: { state } }) => {
 
     // 给values加上paidItemDependentType
     const { selfId } = values;
-    const { type, paidItemDependent } = frontList.filter((item: any) => item.selfId === selfId)[0];
-    values.paidItemDependentType = type === undefined ? -1 : type;
-    values.paidItemDependent = paidItemDependent;
+    if (selfId) {
+      const { type, paidItemDependent } = frontList.filter(
+        (item: any) => item.selfId === selfId,
+      )[0];
+      values.paidItemDependentType = type === undefined ? -1 : type;
+      values.paidItemDependent = paidItemDependent;
+    }
 
     // 以后有个upload组件要换掉下面的代码
     values.paidItemIcon = 'http://paidItemIcon';
@@ -380,15 +384,17 @@ const AddPayItem = ({ location: { state } }) => {
             </div>
           </Upload>
         </Form.Item>
-        <Form.Item
-          label="前置项"
-          name="selfId"
-          rules={[{ required: true, message: '请选择前置项' }]}
-        >
-          <Select style={{ width: 240 }} allowClear onChange={onFrontChange}>
-            {renderOptions(frontList, 'selfId', 'paidItemDependentName')}
-          </Select>
-        </Form.Item>
+        {paidItemType === 2 ? (
+          <Form.Item
+            label="前置项"
+            name="selfId"
+            rules={[{ required: true, message: '请选择前置项' }]}
+          >
+            <Select style={{ width: 240 }} allowClear onChange={onFrontChange}>
+              {renderOptions(frontList, 'selfId', 'paidItemDependentName')}
+            </Select>
+          </Form.Item>
+        ) : null}
         <Form.Item label="所属产品" name="mainProductId">
           <Select style={{ width: 240 }} allowClear disabled>
             {renderOptions(
