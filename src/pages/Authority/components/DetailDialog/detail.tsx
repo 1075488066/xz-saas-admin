@@ -130,15 +130,17 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       >
         <Input disabled />
       </Form.Item>
-      <Form.Item
-        name="subProductId"
-        label="关联子产品"
-        rules={[{ required: true, message: '请选择' }]}
-      >
-        <Select placeholder="请选择关联的子产品">
-          {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
-        </Select>
-      </Form.Item>
+      {(currentNode?.authFeaturesType === undefined || isEdit) && (
+        <Form.Item
+          name="subProductId"
+          label="关联子产品"
+          rules={[{ required: true, message: '请选择' }]}
+        >
+          <Select placeholder="请选择关联的子产品">
+            {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+          </Select>
+        </Form.Item>
+      )}
       <Form.Item
         name="belongBy"
         label="应用场所"
