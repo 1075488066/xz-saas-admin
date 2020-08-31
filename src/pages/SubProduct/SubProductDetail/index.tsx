@@ -153,14 +153,14 @@ const SubProductDetail: React.FC = ({}) => {
         <Form.Item
           label="前置模块"
           name="subProductDependent"
-          rules={[
-            {
-              required: true,
-              message: '请选择前置模块',
-            },
-          ]}
+          // rules={[
+          //   {
+          //     required: true,
+          //     message: '请选择前置模块',
+          //   },
+          // ]}
         >
-          <Select placeholder={'请选择前置模块'} allowClear>
+          <Select placeholder={'无'} allowClear>
             {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
           </Select>
         </Form.Item>
