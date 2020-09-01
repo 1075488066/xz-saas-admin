@@ -6,107 +6,7 @@ import { get } from '@/utils/request';
 import api from '../api';
 import { useDebounceFn } from 'ahooks';
 const { Option } = Select;
-const SkuTable = ({ tableInfo, specList, onChange }) => {
-  // 当前已创建的规格名列表
-  const [specNames, setSpecNames] = useState([]);
-  // sku列表
-  const [tableData, setTableData] = useState([]);
-
-  /**
-   * 生成表格可渲染数据
-   */
-  const generateTableData = () => {
-    let newList = [];
-    let names = [];
-    for (let item of specList) {
-      if (item.name && item.child.length > 0) {
-        newList.push(item.child.map((d) => d));
-        names.push(item.name);
-      }
-    }
-    setSpecNames(names);
-    const calcDescartesData = calcDescartes(newList);
-    console.log('calcDescartesData', calcDescartesData);
-
-    calcDescartesData.forEach((item) => {});
-
-    let tableList = [];
-    let basicInfo = {
-      price: '', //标准价
-      isChecked: true, // 是否可用
-    };
-    // 如果没有规格 创建一个默认规格
-    if (calcDescartesData.length > 0) {
-      calcDescartesData.forEach((item, index) => {
-        let other = {};
-        if (Array.isArray(item)) {
-          item.map((d, i) => {
-            other[names[i].label] = d;
-          });
-        } else {
-          other = {
-            [names[0].label]: item,
-          };
-        }
-        const id = getUniqueId('sku_');
-        console.log(7878, tableInfo);
-
-        // if (tableInfo.length) {
-        //   basicInfo.price = tableInfo[index]?.price;
-        // }
-        tableList.push({
-          key: id,
-          id: id,
-          ...basicInfo,
-
-          ...other,
-        });
-      });
-    } else {
-      const id = getUniqueId('sku_');
-      tableList.push({
-        key: id,
-        id: id,
-        ...basicInfo,
-      });
-    }
-    setTableData(tableList);
-  };
-
-  useEffect(() => {
-    console.log(33333);
-    generateTableData();
-  }, [specList]);
-
-  useEffect(() => {
-    onChange(tableData, specNames);
-    console.log(333, tableInfo);
-  }, [onChange, specNames, tableData]);
-  /**
-   * 笛卡尔积
-   * @param {*} array
-   */
-  const calcDescartes = (array) => {
-    if (array.length <= 1) return array[0] || [];
-    return [].reduce.call(array, (col, set) => {
-      let res = [];
-      col.forEach((c) => {
-        if (set.length === 0) {
-          let t = [].concat(Array.isArray(c) ? c : [c]);
-          t.push('');
-          res.push(t);
-        } else {
-          set.forEach((s) => {
-            let t = [].concat(Array.isArray(c) ? c : [c]);
-            t.push(s);
-            res.push(t);
-          });
-        }
-      });
-      return res;
-    });
-  };
-
+const SkuTable = ({ tableData, setTableData, specNames }) => {
   /**
    * 同步所有sku
    * @param {String} e 值
@@ -119,6 +19,7 @@ const SkuTable = ({ tableInfo, specList, onChange }) => {
         item[type] = e;
       }
     }
+
     setTableData(newList);
   }, 300);
   /**
@@ -134,7 +35,6 @@ const SkuTable = ({ tableInfo, specList, onChange }) => {
         item[type] = value;
       }
     }
-
     setTableData(newList);
   };
 
@@ -193,13 +93,12 @@ const SkuTable = ({ tableInfo, specList, onChange }) => {
       },
       {
         title: '是否可用',
-        dataIndex: 'key',
         align: 'center',
-        fixed: 'right',
         width: 150,
         render: (text, record) => {
           return (
             <Checkbox
+              value={record.isChecked}
               checked={record.isChecked}
               onChange={() => handleChangeValue(!record.isChecked, record.id, 'isChecked')}
             />
@@ -207,14 +106,14 @@ const SkuTable = ({ tableInfo, specList, onChange }) => {
         },
       },
     ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [handleSyncChangeValue.run, specNames, handleChangeValue, tableData.length]);
+  }, [handleSyncChangeValue.run, specNames, handleChangeValue]);
   return (
     <Col span={24}>
       {tableData.length > 0 && (
         <Table
-          width={'100%'}
+          width="100%"
           columns={renderColumns}
+          rowKey="id"
           dataSource={tableData}
           bordered
           size="small"

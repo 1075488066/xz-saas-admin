@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Select, Input, Form, Radio, Button, Upload, Row, Space, message } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
+import { Select, Input, Form, Radio, Button, Row, Space, message } from 'antd';
+import UploadTool from '@/components/UploadTool';
 import GoodsSpecs from './components/GoodsSpecs';
 import SkuTable from './components/SkuTable';
 import { get, post } from '@/utils/request';
@@ -96,9 +96,81 @@ const AddPayItem = ({ location: { state } }) => {
       }
     }
   };
-  const handleGoodsSpecsChange = (list: any) => {
-    console.log('付费项规格specList', list);
-    setSpecList(list);
+  /**
+   * 笛卡尔积
+   * @param {*} array
+   */
+  const calcDescartes = (array) => {
+    if (array.length <= 1) return array[0] || [];
+    return [].reduce.call(array, (col, set) => {
+      let res = [];
+      col.forEach((c) => {
+        if (set.length === 0) {
+          let t = [].concat(Array.isArray(c) ? c : [c]);
+          t.push('');
+          res.push(t);
+        } else {
+          set.forEach((s) => {
+            let t = [].concat(Array.isArray(c) ? c : [c]);
+            t.push(s);
+            res.push(t);
+          });
+        }
+      });
+      return res;
+    });
+  };
+
+  const handleGoodsSpecsChange = (specList: any) => {
+    setSpecList(specList);
+
+    let newList = [];
+    let names: any = [];
+    for (let item of specList) {
+      if (item.name && item.child.length > 0) {
+        newList.push(item.child.map((d: any) => d));
+        names.push(item.name);
+      }
+    }
+
+    setSpecNames(names);
+    const calcDescartesData = calcDescartes(newList);
+    let tableList = [];
+    let basicInfo = {
+      price: '', //标准价
+      isChecked: true, // 是否可用
+    };
+    // 如果没有规格 创建一个默认规格
+    if (calcDescartesData.length > 0) {
+      calcDescartesData.forEach((item: any) => {
+        let other = {};
+        if (Array.isArray(item)) {
+          item.map((d, i) => {
+            other[names[i].label] = d;
+          });
+        } else {
+          other = {
+            [names[0].label]: item,
+          };
+        }
+        const id = getUniqueId('sku_');
+        tableList.push({
+          key: id,
+          id: id,
+          ...basicInfo,
+
+          ...other,
+        });
+      });
+    } else {
+      const id = getUniqueId('sku_');
+      tableList.push({
+        key: id,
+        id: id,
+        ...basicInfo,
+      });
+    }
+    setTableData(tableList);
   };
 
   const renderOptions = (list: any, id: any, name: any) => {
@@ -134,6 +206,9 @@ const AddPayItem = ({ location: { state } }) => {
    * @param {*} values
    */
   const onFinish = (values: any): any => {
+    // 格式化付费项图标，array==>string
+    [values.paidItemIcon] = values.paidItemIcon;
+
     if (paidItemType === 0 || paidItemType === 1) {
       // 检查上面的新增规格是否有未填项
       if (!checkSpecNames()) {
@@ -174,9 +249,6 @@ const AddPayItem = ({ location: { state } }) => {
       values.paidItemDependentType = type === undefined ? -1 : type;
       values.paidItemDependent = paidItemDependent;
     }
-
-    // 以后有个upload组件要换掉下面的代码
-    values.paidItemIcon = 'http://paidItemIcon';
     onSubmit(values);
   };
   const onSubmit = async (params: any) => {
@@ -215,20 +287,15 @@ const AddPayItem = ({ location: { state } }) => {
       form.setFieldsValue({ mainProductId: '' });
     }
   };
-  const handleSkuTableChange = (list: any, names: any) => {
-    setTableData(list);
-    setSpecNames(names);
-    // console.log('tableData', list);
-  };
 
   const getInitInfoById = async () => {
     const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
-    const { paidItemType, correlationId, sysPaidItemDetails } = data;
+    data.paidItemIcon = [data.paidItemIcon];
     form.setFieldsValue(data);
+    const { paidItemType, correlationId, sysPaidItemDetails } = data;
     setPaidItemType(paidItemType);
     getFrontList(paidItemType === 2 ? '' : correlationId, data);
-    console.log(123, data);
 
     if (paidItemType === 0 || paidItemType === 1) {
       // setSpecNames
@@ -263,10 +330,9 @@ const AddPayItem = ({ location: { state } }) => {
         });
         return spec;
       });
-      // console.log('specList2', specList2);
       setSpecList(specList2);
 
-      // setTableData
+      // setTableDat
       const arr22: any = [];
       sysPaidItemDetails.forEach((item) => {
         const obj = {
@@ -283,7 +349,7 @@ const AddPayItem = ({ location: { state } }) => {
         });
         arr22.push(obj);
       });
-      // console.log('init tableData', arr22);
+
       setTableData(arr22);
     }
   };
@@ -369,20 +435,8 @@ const AddPayItem = ({ location: { state } }) => {
           label="付费项图标"
           name="paidItemIcon"
           rules={[{ required: true, message: '请上传付费项图标' }]}
-          valuePropName="fileList"
         >
-          <Upload
-            name="avatar"
-            listType="picture-card"
-            className="avatar-uploader"
-            showUploadList={false}
-            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          >
-            <div>
-              <PlusOutlined />
-              <div>Upload</div>
-            </div>
-          </Upload>
+          <UploadTool />
         </Form.Item>
         {paidItemType === 2 ? (
           <Form.Item
@@ -431,11 +485,7 @@ const AddPayItem = ({ location: { state } }) => {
             >
               <Row style={{ width: '100%' }}>
                 <GoodsSpecs onChange={handleGoodsSpecsChange} value={specList} />
-                <SkuTable
-                  specList={specList}
-                  onChange={handleSkuTableChange}
-                  tableInfo={tableData}
-                />
+                <SkuTable tableData={tableData} setTableData={setTableData} specNames={specNames} />
               </Row>
             </Form.Item>
 
