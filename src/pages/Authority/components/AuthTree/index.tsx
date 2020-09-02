@@ -64,7 +64,7 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
     }
     sortAuthTree.run({
       authFeaturesId: startNode.authFeaturesId,
-      authParentFeaturesId: startNode.authParentFeaturesId,
+      authParentFeaturesId: endNode.authParentFeaturesId,
       orderBy: endNode.orderBy,
     });
   };

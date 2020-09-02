@@ -130,7 +130,8 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       >
         <Input disabled />
       </Form.Item>
-      {(currentNode?.authFeaturesType === undefined || isEdit) && (
+      {(currentNode?.authFeaturesType === undefined ||
+        (isEdit && currentNode.authFeaturesType === 0)) && (
         <Form.Item
           name="subProductId"
           label="关联子产品"
