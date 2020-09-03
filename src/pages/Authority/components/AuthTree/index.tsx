@@ -60,12 +60,12 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
     const endNode: any = info.node;
     const dropPos: any = endNode.props.pos;
     const dropPosition = info.dropPosition - Number(dropPos[dropPos.length - 1]) + 1;
+
     // 拖动节点的菜单类型 === 目标节点的菜单类型 或者 拖动节点的菜单类型-1(父节点的类型) === 目标节点的类型 && 目标位置为 1
     if (
-      startNode.authFeaturesType === endNode.authFeaturesType ||
+      (startNode.authFeaturesType === endNode.authFeaturesType && dropPosition !== 1) ||
       (startNode.authFeaturesType - 1 === endNode.authFeaturesType && dropPosition === 1)
     ) {
-      console.log(startNode.title, endNode.title, dropPosition);
       sortAuthTree.run({
         oldAuthFeaturesId: startNode.authFeaturesId,
         newAuthFeaturesId: endNode.authFeaturesId,

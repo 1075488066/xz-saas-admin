@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Form, Input, Select, Radio, Checkbox, Empty } from 'antd';
-import UploadTool from '@/components/UploadTool';
+import MenusIcon from '../DetailDialog/MenusIcon';
 import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
 import {
@@ -60,11 +60,16 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
         mainProductId: currentNode.mainProductId,
-        subProductId: currentNode.subProductId,
+        subProductId: isShowSubProductId ? currentNode.subProductId : null,
         belongBy: currentNode.belongBy,
         usedAfterExpiration: currentNode.usedAfterExpiration,
         isRequired: currentNode.isRequired,
         organizationArray: currentNode.organizationArray,
+        frontLimit: currentNode.frontLimit,
+        pagePath: isShowPagePath ? currentNode.pagePath : null,
+        menusIcon: isShowMenusIcon
+          ? { uncheckIcon: currentNode.uncheckIcon, checkIcon: currentNode.checkIcon }
+          : null,
       };
       form.setFieldsValue(values);
     }
@@ -75,6 +80,15 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
     initialData: [],
     formatResult: (res) => res.data,
   });
+  const isShowMenusIcon = useMemo(() => {
+    return [0, 1, 2].includes(currentNode?.authFeaturesType);
+  }, [currentNode]);
+  const isShowPagePath = useMemo(() => {
+    return currentNode?.authFeaturesType === 3;
+  }, [currentNode]);
+  const isShowSubProductId = useMemo(() => {
+    return currentNode?.authFeaturesType === 0;
+  }, [currentNode]);
   return (
     <div className="auth-detail-scrollView">
       {currentNode?.authParentFeaturesId ? (
@@ -100,14 +114,25 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           >
             <Select disabled>{renderOptions(authTypeList)}</Select>
           </Form.Item>
-          <Form.Item
-            name="name1"
-            label="菜单图标"
-            rules={[{ required: true, message: '请选择' }]}
-          ></Form.Item>
-          <Form.Item name="name2" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
-            <Input placeholder="请输入页面路径" disabled />
-          </Form.Item>
+          {isShowMenusIcon && (
+            <Form.Item
+              name="menusIcon"
+              label="菜单图标"
+              rules={[{ required: true, message: '请选择' }]}
+              wrapperCol={{ span: 12 }}
+            >
+              <MenusIcon disabled={true} />
+            </Form.Item>
+          )}
+          {isShowPagePath && (
+            <Form.Item
+              name="pagePath"
+              label="页面路径"
+              rules={[{ required: true, message: '请输入' }]}
+            >
+              <Input placeholder="请输入页面路径" disabled />
+            </Form.Item>
+          )}
           <Form.Item
             name="authFeaturesWord"
             label="识别码"
@@ -122,7 +147,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           >
             <Input disabled />
           </Form.Item>
-          {currentNode?.authFeaturesType === 0 && (
+          {isShowSubProductId && (
             <Form.Item
               name="subProductId"
               label="关联子产品"
@@ -174,7 +199,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             </Radio.Group>
           </Form.Item>
           <Form.Item
-            name="name3"
+            name="frontLimit"
             label="前端禁止访问"
             rules={[{ required: true, message: '请选择' }]}
             wrapperCol={{ span: 20 }}

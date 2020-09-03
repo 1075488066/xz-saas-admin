@@ -1,4 +1,4 @@
-import React, { useImperativeHandle, useEffect } from 'react';
+import React, { useImperativeHandle, useEffect, useMemo } from 'react';
 import { Form, Input, Select, Radio, Checkbox } from 'antd';
 import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
@@ -74,12 +74,16 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
         mainProductId: currentNode.mainProductId,
-        subProductId: currentNode.subProductId,
+        subProductId: isShowSubProductId ? currentNode.subProductId : null,
         belongBy: currentNode.belongBy,
         usedAfterExpiration: currentNode.usedAfterExpiration,
         isRequired: currentNode.isRequired,
         organizationArray: currentNode.organizationArray,
-        // menusIcon: { icon: currentNode.icon, activeIcon: currentNode.activeIcon },
+        frontLimit: currentNode.frontLimit,
+        pagePath: isShowPagePath ? currentNode.pagePath : null,
+        menusIcon: isShowMenusIcon
+          ? { uncheckIcon: currentNode.uncheckIcon, checkIcon: currentNode.checkIcon }
+          : null,
       };
       form.setFieldsValue(values);
     }
@@ -95,6 +99,22 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     initialData: [],
     formatResult: (res) => res.data,
   });
+  // 是否显示菜单图标选项
+  const isShowMenusIcon = useMemo(() => {
+    let bool1 = [undefined, 0, 1].includes(currentNode?.authFeaturesType);
+    let bool2 = isEdit && [0, 1, 2].includes(currentNode?.authFeaturesType);
+    return bool1 || bool2;
+  }, [currentNode, isEdit]);
+  const isShowPagePath = useMemo(() => {
+    let bool1 = currentNode?.authFeaturesType === 2;
+    let bool2 = isEdit && currentNode?.authFeaturesType === 3;
+    return bool1 || bool2;
+  }, [currentNode, isEdit]);
+  const isShowSubProductId = useMemo(() => {
+    let bool1 = currentNode?.authFeaturesType === undefined;
+    let bool2 = isEdit && currentNode.authFeaturesType === 0;
+    return bool1 || bool2;
+  }, [currentNode, isEdit]);
   return (
     <Form form={form} {...layout}>
       <Form.Item
@@ -118,23 +138,27 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       >
         <Select disabled>{renderOptions(authTypeList)}</Select>
       </Form.Item>
-      <Form.Item
-        name="menusIcon"
-        label="菜单图标"
-        rules={[{ required: true, message: '请选择' }]}
-        wrapperCol={{ span: 12 }}
-      >
-        <MenusIcon />
-      </Form.Item>
-      <Form.Item name="name2" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
-        <Input placeholder="请输入页面路径" />
-      </Form.Item>
+      {isShowMenusIcon && (
+        <Form.Item
+          name="menusIcon"
+          label="菜单图标"
+          rules={[{ required: true, message: '请选择' }]}
+          wrapperCol={{ span: 12 }}
+        >
+          <MenusIcon />
+        </Form.Item>
+      )}
+      {isShowPagePath && (
+        <Form.Item name="pagePath" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
+          <Input placeholder="请输入页面路径" />
+        </Form.Item>
+      )}
       <Form.Item
         name="authFeaturesWord"
         label="识别码"
         rules={[{ required: true, message: '请输入' }]}
       >
-        <Input />
+        <Input placeholder="请输入识别码" />
       </Form.Item>
       <Form.Item
         name="mainProductName"
@@ -143,8 +167,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       >
         <Input disabled />
       </Form.Item>
-      {(currentNode?.authFeaturesType === undefined ||
-        (isEdit && currentNode.authFeaturesType === 0)) && (
+      {isShowSubProductId && (
         <Form.Item
           name="subProductId"
           label="关联子产品"
@@ -196,7 +219,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         </Radio.Group>
       </Form.Item>
       <Form.Item
-        name="name3"
+        name="frontLimit"
         label="前端禁止访问"
         rules={[{ required: true, message: '请选择' }]}
         wrapperCol={{ span: 20 }}

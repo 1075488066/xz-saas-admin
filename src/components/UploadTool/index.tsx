@@ -15,10 +15,11 @@ interface CompParams {
   maxLength: number;
   size: number;
   onChange: (filelist: string[] | string) => void;
-  value?: string[] | string;
+  value: string[] | string;
   children: ReactNode;
   isPreview: boolean;
   style: any;
+  disabled: boolean;
 }
 
 const DefaultWrap = (
@@ -37,6 +38,7 @@ const UploadTool = (
     children = DefaultWrap,
     isPreview = true,
     style = {},
+    disabled = false,
   }: Partial<CompParams>,
   ref: any,
 ) => {
@@ -72,7 +74,13 @@ const UploadTool = (
   return (
     <div className="upload-tool-component" style={style}>
       {isPreview && (
-        <PreviewList maxLength={maxLength} onChange={onChange} value={value} showModal={showModal}>
+        <PreviewList
+          maxLength={maxLength}
+          onChange={onChange}
+          value={value}
+          showModal={showModal}
+          disabled={disabled}
+        >
           {children}
         </PreviewList>
       )}

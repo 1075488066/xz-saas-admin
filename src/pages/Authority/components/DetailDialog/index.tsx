@@ -63,16 +63,30 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
     });
   };
   const add = (values: AddSysAuthFeaturesParams) => {
-    let params = { ...values };
-    // if (values.menusIcon) {
-    // }
+    if (
+      [0, 1, 2].includes(values.authFeaturesType) &&
+      (!values.menusIcon?.uncheckIcon || !values.menusIcon.checkIcon)
+    ) {
+      message.warning('请设置图标');
+      return;
+    }
+    let params = { ...values, ...values.menusIcon };
+    delete params.menusIcon;
     params.mainProductId = currentProduct.mainProductId;
     params.authParentFeaturesId =
       currentNode.authFeaturesId !== undefined ? currentNode.authFeaturesId : -1;
     addAuth.run({ ...params });
   };
   const edit = (values: any) => {
-    let params = { ...values };
+    if (
+      [0, 1, 2].includes(values.authFeaturesType) &&
+      (!values.menusIcon.uncheckIcon || !values.menusIcon.checkIcon)
+    ) {
+      message.warning('请设置图标');
+      return;
+    }
+    let params = { ...values, ...values.menusIcon };
+    delete params.menusIcon;
     let item = getParentItem(authTree, currentNode.authParentFeaturesId);
     params.mainProductId = currentProduct.mainProductId;
     params.authParentFeaturesId =

@@ -18,7 +18,8 @@ export interface AddSysAuthFeaturesParams {
   belongBy: number,
   usedAfterExpiration: number,
   isRequired: number,
-  organizationArray: number[]
+  organizationArray: number[],
+  menusIcon?: { uncheckIcon: string, checkIcon: string }
 }
 
 export interface FindSysAuthApiPageParams {

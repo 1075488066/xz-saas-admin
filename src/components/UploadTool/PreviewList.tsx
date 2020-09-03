@@ -13,6 +13,7 @@ interface CompParams {
   isPreview: boolean;
   style: any;
   showModal: () => void;
+  disabled: boolean;
 }
 
 const PreviewList = ({
@@ -21,6 +22,7 @@ const PreviewList = ({
   value,
   children,
   showModal = () => {},
+  disabled,
 }: Partial<CompParams>) => {
   // 添加唯一Id
   const fileList = useMemo(() => {
@@ -51,17 +53,28 @@ const PreviewList = ({
             <div className="image-box">
               <img className="image" src={ali(item.url, 100)} alt=""></img>
             </div>
-            <div className="mask">
-              <DeleteOutlined
-                onClick={() => {
-                  handleDelectItem(item.uid);
-                }}
-              />
-            </div>
+            {!disabled && (
+              <div className="mask">
+                <DeleteOutlined
+                  onClick={() => {
+                    handleDelectItem(item.uid);
+                  }}
+                />
+              </div>
+            )}
           </div>
         ))}
         {fileList.length < maxLength && (
-          <div className="image-item" key={'-99'} onClick={showModal}>
+          <div
+            className="image-item"
+            key={'-99'}
+            onClick={() => {
+              if (disabled) {
+                return;
+              }
+              showModal();
+            }}
+          >
             {children}
           </div>
         )}
