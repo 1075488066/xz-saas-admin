@@ -1,22 +1,21 @@
 import React, {
-  useMemo,
   useRef,
   useCallback,
   forwardRef,
   useImperativeHandle,
   ReactNode,
+  useMemo,
 } from 'react';
-import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import { getUniqueId } from '@/utils/utils';
+import { PlusOutlined } from '@ant-design/icons';
 import UploadImageListDialog from '@/components/UploadImageListDialog';
-import { ali } from '@/utils/image';
+import PreviewList from './PreviewList';
 import './index.less';
 
 interface CompParams {
   maxLength: number;
   size: number;
-  onChange: (filelist: string[]) => any;
-  value: string[];
+  onChange: (filelist: string[] | string) => void;
+  value?: string[] | string;
   children: ReactNode;
   isPreview: boolean;
   style: any;
@@ -31,7 +30,7 @@ const DefaultWrap = (
 
 const UploadTool = (
   {
-    maxLength = 1,
+    maxLength = 9999,
     size = 10,
     onChange = () => {},
     value = [],
@@ -42,16 +41,6 @@ const UploadTool = (
   ref: any,
 ) => {
   const uploadImageListDialog: any = useRef();
-  // 添加唯一Id
-  const fileList = useMemo(() => {
-    return value.map((url) => {
-      let d = {
-        uid: getUniqueId('file_'),
-        url: url,
-      };
-      return d;
-    });
-  }, [value]);
   useImperativeHandle(ref, () => ({
     showModal: showModal,
     cancelModal: cancelModal,
@@ -68,50 +57,30 @@ const UploadTool = (
   const showModal = useCallback(() => {
     uploadImageListDialog.current.open();
   }, []);
-  /**
-   * 删除图片
-   */
-  const handleDelectItem = useCallback(
-    (uid) => {
-      onChange(fileList.filter((d) => d.uid !== uid).map((d) => d.url));
-    },
-    [fileList, onChange],
-  );
-
+  const uploadImageListDialogChange = (e: any) => {
+    onChange(maxLength > 1 ? value.concat(e) : e[0]);
+  };
+  const calcCurrentMaxLength = useMemo(() => {
+    let num = 0;
+    if (Array.isArray(value)) {
+      num = value.length;
+    } else {
+      num = value ? 1 : 0;
+    }
+    return num;
+  }, [maxLength, value]);
   return (
     <div className="upload-tool-component" style={style}>
       {isPreview && (
-        <div className="upload-tool-wrap">
-          <div className="xz-upload-preview-list">
-            {fileList.map((item) => (
-              <div className="image-item" key={item.uid} onClick={() => {}}>
-                <div className="image-box">
-                  <img className="image" src={ali(item.url, 100)} alt=""></img>
-                </div>
-                <div className="mask">
-                  <DeleteOutlined
-                    onClick={() => {
-                      handleDelectItem(item.uid);
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-            {fileList.length < maxLength && (
-              <div className="image-item" key={'-99'} onClick={showModal}>
-                {children}
-              </div>
-            )}
-          </div>
-        </div>
+        <PreviewList maxLength={maxLength} onChange={onChange} value={value} showModal={showModal}>
+          {children}
+        </PreviewList>
       )}
       <UploadImageListDialog
         ref={uploadImageListDialog}
-        maxLength={maxLength - value.length}
+        maxLength={maxLength - calcCurrentMaxLength}
         size={size}
-        onChange={(e: string[]) => {
-          onChange(value.concat(e));
-        }}
+        onChange={uploadImageListDialogChange}
       ></UploadImageListDialog>
     </div>
   );

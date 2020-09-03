@@ -63,18 +63,22 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
     });
   };
   const add = (values: AddSysAuthFeaturesParams) => {
-    values.mainProductId = currentProduct.mainProductId;
-    values.authParentFeaturesId =
+    let params = { ...values };
+    // if (values.menusIcon) {
+    // }
+    params.mainProductId = currentProduct.mainProductId;
+    params.authParentFeaturesId =
       currentNode.authFeaturesId !== undefined ? currentNode.authFeaturesId : -1;
-    addAuth.run({ ...values });
+    addAuth.run({ ...params });
   };
   const edit = (values: any) => {
+    let params = { ...values };
     let item = getParentItem(authTree, currentNode.authParentFeaturesId);
-    values.mainProductId = currentProduct.mainProductId;
-    values.authParentFeaturesId =
+    params.mainProductId = currentProduct.mainProductId;
+    params.authParentFeaturesId =
       currentNode.authParentFeaturesId !== -1 ? item.authFeaturesId : -1;
-    values.authFeaturesId = currentNode.authFeaturesId;
-    editAuth.run({ ...values });
+    params.authFeaturesId = currentNode.authFeaturesId;
+    editAuth.run({ ...params });
   };
 
   return (
@@ -87,9 +91,6 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
       width={960}
       maskClosable={false}
       destroyOnClose
-      bodyStyle={{
-        height: 624,
-      }}
       confirmLoading={addAuth.loading}
     >
       <Detail ref={detail} state={state} dispatch={dispatch} />

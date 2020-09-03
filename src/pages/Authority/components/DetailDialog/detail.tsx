@@ -2,6 +2,7 @@ import React, { useImperativeHandle, useEffect } from 'react';
 import { Form, Input, Select, Radio, Checkbox } from 'antd';
 import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
+import MenusIcon from './MenusIcon';
 import {
   authTypeList,
   findSysSubProductList,
@@ -78,6 +79,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         usedAfterExpiration: currentNode.usedAfterExpiration,
         isRequired: currentNode.isRequired,
         organizationArray: currentNode.organizationArray,
+        // menusIcon: { icon: currentNode.icon, activeIcon: currentNode.activeIcon },
       };
       form.setFieldsValue(values);
     }
@@ -115,6 +117,17 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         rules={[{ required: true, message: '请选择' }]}
       >
         <Select disabled>{renderOptions(authTypeList)}</Select>
+      </Form.Item>
+      <Form.Item
+        name="menusIcon"
+        label="菜单图标"
+        rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 12 }}
+      >
+        <MenusIcon />
+      </Form.Item>
+      <Form.Item name="name2" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
+        <Input placeholder="请输入页面路径" />
       </Form.Item>
       <Form.Item
         name="authFeaturesWord"
@@ -180,6 +193,17 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         <Radio.Group>
           <Radio value={1}>是</Radio>
           <Radio value={0}>否</Radio>
+        </Radio.Group>
+      </Form.Item>
+      <Form.Item
+        name="name3"
+        label="前端禁止访问"
+        rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 20 }}
+      >
+        <Radio.Group>
+          <Radio value={0}>否</Radio>
+          <Radio value={1}>是</Radio>
         </Radio.Group>
       </Form.Item>
     </Form>

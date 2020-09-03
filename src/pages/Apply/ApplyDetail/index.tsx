@@ -79,17 +79,13 @@ const ApplyDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
-          mainProductAppIcon: [res.data.mainProductAppIcon],
+          mainProductAppIcon: res.data.mainProductAppIcon,
         });
       }
     },
   });
   // 提交
   const onFinish = (values: any) => {
-    values.mainProductAppIcon =
-      values.mainProductAppIcon && values.mainProductAppIcon.length > 0
-        ? values.mainProductAppIcon[0]
-        : null;
     if (mainProductAppId) {
       editApp.run({
         ...values,
@@ -131,7 +127,7 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <UploadTool />
+          <UploadTool maxLength={1} />
         </Form.Item>
         <Form.Item
           label="所属产品"

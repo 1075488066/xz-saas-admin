@@ -33,9 +33,9 @@ export interface AddSysAuthFeaturesApiJoinParams {
 }
 
 export interface OrderBySysAuthFeaturesParams {
-  authFeaturesId: number;
-  authParentFeaturesId: number;
-  orderBy: number;
+  oldAuthFeaturesId: number,
+  newAuthFeaturesId: number,
+  direction: number,
 }
 
 // 查询主产品列表

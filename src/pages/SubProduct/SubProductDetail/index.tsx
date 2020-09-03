@@ -71,7 +71,6 @@ const SubProductDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
-          subProductIcon: [res.data.subProductIcon],
           subProductDependent: res.data.subProductDependent || -99,
         });
       }
@@ -79,8 +78,6 @@ const SubProductDetail: React.FC = ({}) => {
   });
   // 提交
   const onFinish = (values: any) => {
-    values.subProductIcon =
-      values.subProductIcon && values.subProductIcon.length > 0 ? values.subProductIcon[0] : null;
     values.subProductDependent =
       values.subProductDependent === -99 ? null : values.subProductDependent;
     if (subProductId) {
@@ -141,7 +138,7 @@ const SubProductDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <UploadTool />
+          <UploadTool maxLength={1} />
         </Form.Item>
         <Form.Item
           label="所属产品"

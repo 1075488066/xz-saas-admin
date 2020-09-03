@@ -58,15 +58,23 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
   const handleDrop = (info: TreeDrop) => {
     const startNode: any = info.dragNode;
     const endNode: any = info.node;
-    if (startNode.authFeaturesType !== endNode.authFeaturesType) {
+    const dropPos: any = endNode.props.pos;
+    const dropPosition = info.dropPosition - Number(dropPos[dropPos.length - 1]) + 1;
+    // 拖动节点的菜单类型 === 目标节点的菜单类型 或者 拖动节点的菜单类型-1(父节点的类型) === 目标节点的类型 && 目标位置为 1
+    if (
+      startNode.authFeaturesType === endNode.authFeaturesType ||
+      (startNode.authFeaturesType - 1 === endNode.authFeaturesType && dropPosition === 1)
+    ) {
+      console.log(startNode.title, endNode.title, dropPosition);
+      sortAuthTree.run({
+        oldAuthFeaturesId: startNode.authFeaturesId,
+        newAuthFeaturesId: endNode.authFeaturesId,
+        direction: dropPosition,
+      });
+    } else {
       message.warning('请不要跨级拖动');
       return;
     }
-    sortAuthTree.run({
-      authFeaturesId: startNode.authFeaturesId,
-      authParentFeaturesId: endNode.authParentFeaturesId,
-      orderBy: endNode.orderBy,
-    });
   };
   return (
     <div>

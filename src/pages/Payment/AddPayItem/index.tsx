@@ -436,7 +436,7 @@ const AddPayItem = ({ location: { state } }) => {
           name="paidItemIcon"
           rules={[{ required: true, message: '请上传付费项图标' }]}
         >
-          <UploadTool />
+          <UploadTool maxLength={1} />
         </Form.Item>
         {paidItemType === 2 ? (
           <Form.Item

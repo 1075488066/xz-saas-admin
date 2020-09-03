@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Form, Input, Select, Radio, Checkbox, Empty } from 'antd';
+import UploadTool from '@/components/UploadTool';
 import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
 import {
@@ -100,6 +101,14 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             <Select disabled>{renderOptions(authTypeList)}</Select>
           </Form.Item>
           <Form.Item
+            name="name1"
+            label="菜单图标"
+            rules={[{ required: true, message: '请选择' }]}
+          ></Form.Item>
+          <Form.Item name="name2" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
+            <Input placeholder="请输入页面路径" disabled />
+          </Form.Item>
+          <Form.Item
             name="authFeaturesWord"
             label="识别码"
             rules={[{ required: true, message: '请输入' }]}
@@ -162,6 +171,17 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             <Radio.Group disabled>
               <Radio value={1}>是</Radio>
               <Radio value={0}>否</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item
+            name="name3"
+            label="前端禁止访问"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 20 }}
+          >
+            <Radio.Group disabled>
+              <Radio value={0}>否</Radio>
+              <Radio value={1}>是</Radio>
             </Radio.Group>
           </Form.Item>
         </Form>

@@ -66,17 +66,12 @@ const ProductDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
-          mainProductIcon: [res.data.mainProductIcon],
         });
       }
     },
   });
   // 提交
   const onFinish = (values: any) => {
-    values.mainProductIcon =
-      values.mainProductIcon && values.mainProductIcon.length > 0
-        ? values.mainProductIcon[0]
-        : null;
     if (mainProductId) {
       editProduct.run({
         ...values,
@@ -108,7 +103,7 @@ const ProductDetail: React.FC = ({}) => {
           name="mainProductIcon"
           rules={[{ required: true, message: '请上传产品图标' }]}
         >
-          <UploadTool />
+          <UploadTool maxLength={1} />
         </Form.Item>
         <Form.Item
           label="标识词"
