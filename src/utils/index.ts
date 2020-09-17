@@ -9,16 +9,25 @@ export const getTime = (type: string): moment.Moment[] | void => {
     return console.error('type is not string');
   }
   if (type === 'now') {
-    return [moment().startOf('day'), moment()];
+    return [moment().startOf('day'), moment().endOf('day')];
   }
   if (type === 'yester') {
-    return [moment().subtract(1, 'days').startOf('day'), moment().subtract(1, 'days').endOf('day')];
+    return [
+      moment().subtract(1, 'days').startOf('day'),
+      moment().subtract(1, 'days').endOf('day'),
+    ];
   }
   if (type === 'week') {
-    return [moment().subtract(1, 'weeks'), moment()];
+    return [
+      moment().subtract(1, 'weeks').startOf('day'),
+      moment().endOf('day'),
+    ];
   }
   if (type === 'month') {
-    return [moment().subtract(1, 'months'), moment()];
+    return [
+      moment().subtract(1, 'months').startOf('day'),
+      moment().endOf('day'),
+    ];
   }
   return [moment().startOf('day'), moment()];
 };

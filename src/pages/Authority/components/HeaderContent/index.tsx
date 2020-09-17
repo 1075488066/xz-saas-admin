@@ -77,7 +77,7 @@ const HeaderContent = ({ state, dispatch }: any) => {
       return;
     }
     if (currentNode.authFeaturesType === 4) {
-      message.warning('已达到最大层级,不可添加!');
+      message.warning('当前已是功能节点,不可继续添加!');
       return;
     }
     detailDialog.current.open();

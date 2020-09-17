@@ -6,7 +6,7 @@ interface Props {
     checkIcon: string;
   };
   onChange?: (value: { uncheckIcon: string; checkIcon: string }) => void;
-  disabled: boolean;
+  disabled?: boolean;
 }
 const MenusIcon: React.FC<Props> = ({ value, onChange, disabled }) => {
   const handleChange = (e: string | string, type: number) => {

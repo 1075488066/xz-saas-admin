@@ -108,5 +108,12 @@ const interceptors = (url: string, options: any) => {
 
 export const request: RequestConfig = {
   errorHandler,
+  errorConfig: {
+    adaptor: () => {
+      return {
+        success: true,
+      };
+    },
+  },
   requestInterceptors: [interceptors],
 };

@@ -66,10 +66,11 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
         isRequired: currentNode.isRequired,
         organizationArray: currentNode.organizationArray,
         frontLimit: currentNode.frontLimit,
-        pagePath: isShowPagePath ? currentNode.pagePath : null,
+        pagePath: currentNode.isPage === 1 ? currentNode.pagePath : null,
         menusIcon: isShowMenusIcon
           ? { uncheckIcon: currentNode.uncheckIcon, checkIcon: currentNode.checkIcon }
           : null,
+        isPage: currentNode.isPage,
       };
       form.setFieldsValue(values);
     }
@@ -81,10 +82,10 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
     formatResult: (res) => res.data,
   });
   const isShowMenusIcon = useMemo(() => {
-    return [0, 1, 2].includes(currentNode?.authFeaturesType);
+    return [0, 1, 2, 3].includes(currentNode?.authFeaturesType);
   }, [currentNode]);
   const isShowPagePath = useMemo(() => {
-    return currentNode?.authFeaturesType === 3;
+    return currentNode?.isPage === 1;
   }, [currentNode]);
   const isShowSubProductId = useMemo(() => {
     return currentNode?.authFeaturesType === 0;
@@ -124,6 +125,17 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
               <MenusIcon disabled={true} />
             </Form.Item>
           )}
+          <Form.Item
+            name="isPage"
+            label="是否页面"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 20 }}
+          >
+            <Radio.Group disabled>
+              <Radio value={1}>是</Radio>
+              <Radio value={0}>否</Radio>
+            </Radio.Group>
+          </Form.Item>
           {isShowPagePath && (
             <Form.Item
               name="pagePath"

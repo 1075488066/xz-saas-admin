@@ -6,6 +6,7 @@ export interface StoreValue {
   currentApiList: any;
   totalApiList: any;
   isEdit: boolean;
+  isPage: boolean;
 }
 const initState = {
   authTree: [],
@@ -15,6 +16,7 @@ const initState = {
   totalApiList: [],
   currentApiList: [],
   isEdit: false,
+  isPage: false,
 };
 const reducer = (state: StoreValue, action: any) => {
   switch (action.type) {
@@ -54,6 +56,11 @@ const reducer = (state: StoreValue, action: any) => {
       return {
         ...state,
         currentApiList: action.value,
+      };
+    case 'setIsPage':
+      return {
+        ...state,
+        isPage: action.value,
       };
     default:
       return state;

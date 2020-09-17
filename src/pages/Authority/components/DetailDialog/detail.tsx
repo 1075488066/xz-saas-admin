@@ -33,7 +33,7 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
 };
 
 const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
-  const { currentNode, currentProduct, isEdit, authTree } = state;
+  const { currentNode, currentProduct, isEdit, authTree, isPage } = state;
   const [form] = Form.useForm();
   // 选择产品后先获取子产品
   useEffect(() => {
@@ -55,9 +55,12 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     let parentId = currentNode.authFeaturesType === undefined ? -1 : currentNode.authFeaturesType;
     let values = {
       authParentFeaturesId: currentNode.authFeaturesName || currentNode.mainProductName,
-      authFeaturesType: parentId + 1,
+      // 当前菜单类型 如果上级是页面 则当前只能是功能节点 如果不是页面 那就上级 +1
+      authFeaturesType: currentNode.isPage === 1 ? 4 : parentId + 1,
       mainProductName: currentProduct.mainProductName || null,
+      isPage: 0,
     };
+    handleSetIsPage(false);
     form.setFieldsValue(values);
   };
   // 修改走这里
@@ -80,11 +83,13 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         isRequired: currentNode.isRequired,
         organizationArray: currentNode.organizationArray,
         frontLimit: currentNode.frontLimit,
-        pagePath: isShowPagePath ? currentNode.pagePath : null,
+        pagePath: currentNode.isPage === 1 ? currentNode.pagePath : null,
         menusIcon: isShowMenusIcon
           ? { uncheckIcon: currentNode.uncheckIcon, checkIcon: currentNode.checkIcon }
           : null,
+        isPage: currentNode.isPage,
       };
+      handleSetIsPage(currentNode.isPage === 1);
       form.setFieldsValue(values);
     }
   };
@@ -101,20 +106,30 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   });
   // 是否显示菜单图标选项
   const isShowMenusIcon = useMemo(() => {
-    let bool1 = [undefined, 0, 1].includes(currentNode?.authFeaturesType);
-    let bool2 = isEdit && [0, 1, 2].includes(currentNode?.authFeaturesType);
+    let bool1 =
+      [undefined, 0, 1, 2].includes(currentNode?.authFeaturesType) && currentNode?.isPage !== 1;
+    let bool2 = isEdit && [0, 1, 2, 3].includes(currentNode?.authFeaturesType);
     return bool1 || bool2;
   }, [currentNode, isEdit]);
+  // 当前节点如果是功能或者是修改  禁止修改层级
+  const isDisabledIsPage = useMemo(() => {
+    return currentNode?.isPage === 1 || isEdit;
+  }, [currentNode, isEdit]);
+  // 是否显示页面路径选项
   const isShowPagePath = useMemo(() => {
-    let bool1 = currentNode?.authFeaturesType === 2;
-    let bool2 = isEdit && currentNode?.authFeaturesType === 3;
-    return bool1 || bool2;
-  }, [currentNode, isEdit]);
+    // let bool1 = currentNode?.authFeaturesType === 2 && isPage;
+    // let bool2 = isEdit && currentNode?.authFeaturesType === 3 && isPage;
+    return isPage;
+  }, [isPage]);
+  // 是否显示子关联产品
   const isShowSubProductId = useMemo(() => {
     let bool1 = currentNode?.authFeaturesType === undefined;
     let bool2 = isEdit && currentNode.authFeaturesType === 0;
     return bool1 || bool2;
   }, [currentNode, isEdit]);
+  const handleSetIsPage = (value: boolean) => {
+    dispatch({ type: 'setIsPage', value: value });
+  };
   return (
     <Form form={form} {...layout}>
       <Form.Item
@@ -148,6 +163,22 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           <MenusIcon />
         </Form.Item>
       )}
+      {/* {isShowIsPage && ( */}
+      <Form.Item
+        name="isPage"
+        label="是否页面"
+        rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 20 }}
+      >
+        <Radio.Group
+          onChange={(e) => handleSetIsPage(!!e.target.value)}
+          disabled={isDisabledIsPage}
+        >
+          <Radio value={1}>是</Radio>
+          <Radio value={0}>否</Radio>
+        </Radio.Group>
+      </Form.Item>
+      {/* )} */}
       {isShowPagePath && (
         <Form.Item name="pagePath" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
           <Input placeholder="请输入页面路径" />
