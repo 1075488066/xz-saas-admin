@@ -68,6 +68,7 @@ export default {
   'menu.apply.list': '应用列表',
   'menu.payment': '付费管理',
   'menu.payment.orderManage': '订购单管理',
+  'menu.payment.orderDetail': '订购单详情',
   'menu.payment.payItem': '付费项管理',
   'menu.payment.addPayItem': '添加付费项',
   'menu.payment.payItemRules': '付费项规格',

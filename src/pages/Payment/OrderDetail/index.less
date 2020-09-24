@@ -1,0 +1,153 @@
+.order-detail-page {
+  padding-bottom: 100px;
+  position: relative;
+  .order-detail-page-top {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 2px;
+    border: 1px solid #ebeef5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .top-left {
+      display: flex;
+      font-size: 16px;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: 500;
+      color: #303133;
+
+      .status-tag {
+        margin-right: 8px;
+        width: 56px;
+        height: 24px;
+        background: @primary-color;
+        border-radius: 0px 2px 2px 0px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-family: PingFangSC-Semibold, PingFang SC;
+        font-weight: 600;
+        color: #ffffff;
+      }
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #606266;
+
+      .money-box {
+        text-align: right;
+        span {
+          color: @primary-color;
+        }
+      }
+      .order-code-box {
+        margin: 20px 70px 20px 24px;
+        padding-left: 24px;
+        border-left: 1px solid #e9e9e9;
+        div {
+          margin: 8px 0;
+        }
+      }
+    }
+  }
+  .order-detail-page-middle {
+    background: #ffffff;
+    border-radius: 2px;
+    border: 1px solid #ebeef5;
+    margin: 16px 0;
+    padding: 16px 92px 10px 32px;
+    .user-box {
+      display: flex;
+      align-items: center;
+      img {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(223deg, #ffbf92 0%, #ff6a00 100%);
+        border-radius: 4px;
+        flex: 0 0 60px;
+        margin-right: 8px;
+      }
+      .right-content {
+        font-size: 12px;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #303133;
+      }
+    }
+    .middle-title {
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #303133;
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      & :nth-child(1) {
+        margin-right: 20%;
+      }
+    }
+    .table-total-price-box {
+      text-align: right;
+      padding-top: 10px;
+      font-size: 14px;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #606266;
+      span {
+        font-size: 18px;
+      }
+      .primary-price {
+        font-size: 24px;
+        font-family: PingFangSC-Semibold, PingFang SC;
+        font-weight: 600;
+        color: @primary-color;
+      }
+    }
+  }
+  .order-detail-page-bottom {
+    background: #ffffff;
+    border-radius: 2px;
+    border: 1px solid #ebeef5;
+
+    .bottom-title-box {
+      font-size: 16px;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: 500;
+      color: #303133;
+      padding: 18px 0 16px 27px;
+      border-bottom: 1px solid #ebeef5;
+    }
+  }
+  .footer-btns {
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    height: 72px;
+    background: #ffffff;
+    box-shadow: 0px -1px 4px 0px rgba(0, 21, 41, 0.12);
+    padding-left: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .cancel-btn {
+      background: #ffffff;
+      border: 1px solid #ff6a00;
+      color: #ff6a00;
+    }
+    .refuse-btn {
+      background: #f24e1f;
+      color: #ffffff;
+    }
+    .agree-btn {
+      color: #ffffff;
+      background: #ff6a00;
+    }
+  }
+}
