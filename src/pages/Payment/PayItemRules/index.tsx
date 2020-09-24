@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Table, Space, Form, Popconfirm, message, Button } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-layout';
@@ -91,7 +91,6 @@ const PayItem = () => {
     },
   ] as any;
 
-  useEffect(() => {}, []);
   return (
     <PageContainer>
       <Button

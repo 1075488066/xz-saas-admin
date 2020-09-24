@@ -110,6 +110,12 @@ export default defineConfig({
           component: './Payment/OrderManage',
         },
         {
+          hideInMenu: true,
+          name: 'orderDetail',
+          path: '/payment/orderDetail',
+          component: './Payment/OrderDetail',
+        },
+        {
           name: 'payItem',
           path: '/payment/payItem',
           component: './Payment/PayItem',
@@ -137,7 +143,7 @@ export default defineConfig({
           path: '/userManage/userInfo',
           component: './UserManage/UserList',
         },
-      ]
+      ],
     },
     {
       path: '/product',

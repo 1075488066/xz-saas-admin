@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Table, Form, Input, Select, Space, Button } from 'antd';
 import './index.less';
 import { useAntdTable } from 'ahooks';
@@ -7,6 +7,8 @@ import { PaginatedParams } from 'ahooks/lib/useAntdTable';
 import { SearchOutlined } from '@ant-design/icons';
 import moment from 'moment';
 import { getUniqueId } from '@/utils/utils';
+import { PageContainer } from '@ant-design/pro-layout';
+import { history } from 'umi';
 
 interface PayItemTS {
   mobile: string;
@@ -121,6 +123,7 @@ const OrderManage: React.FC = () => {
       {
         title: `下单用户：${record.phoneAreaCode + record.mobile}`,
         width: 300,
+        render: () => '-',
       },
       {
         title: `下单时间：${moment(record.createDate).format('YYYY-MM-DD HH:mm:ss')}`,
@@ -128,10 +131,10 @@ const OrderManage: React.FC = () => {
         width: 300,
         render: (text: any, record1: VosItem) => {
           return (
-            <>
-              <span>{record1.orderDetailPrice} </span>
-              <span>X{record1.orderDetailCount} </span>
-            </>
+            <div className="public-class money-cell">
+              <span>￥{record1.orderDetailPrice.toFixed(2)} </span>
+              <span>x {record1.orderDetailCount} </span>
+            </div>
           );
         },
       },
@@ -143,22 +146,24 @@ const OrderManage: React.FC = () => {
         render: (text: any, record1: VosItem, _index: number) => {
           const obj = {
             children: (
-              <>
+              <div className="public-class opreat">
                 <div>
                   {record.orderPayType === -1 ? '尚未支付' : payType[record.orderPayType].name}
                 </div>
                 <div>￥{record.orderTotalAmount}</div>
                 <div>{orderStatusList[record.orderStatus].name}</div>
                 {record.orderStatus === 1 && (
-                  <div
+                  <Button
+                    type="link"
+                    style={{ fontSize: 12 }}
                     onClick={() => {
-                      console.log('还没写');
+                      history.push({ pathname: '/payment/orderDetail', state: record.orderId });
                     }}
                   >
                     去审核
-                  </div>
+                  </Button>
                 )}
-              </>
+              </div>
             ),
             props: {
               rowSpan: _index === 0 ? record.sysOrderDetailQueryVos.length : 0,
@@ -171,6 +176,7 @@ const OrderManage: React.FC = () => {
     ] as any;
     return (
       <Table
+        className="expanded-rowRender-table"
         columns={columns}
         dataSource={record.sysOrderDetailQueryVos}
         pagination={false}
@@ -209,7 +215,7 @@ const OrderManage: React.FC = () => {
     },
   ] as any;
   return (
-    <>
+    <PageContainer>
       <div className="query-form-container">
         <Form layout="inline" form={form}>
           <Form.Item label="订单编号" name="orderId">
@@ -251,7 +257,7 @@ const OrderManage: React.FC = () => {
           }}
         />
       </div>
-    </>
+    </PageContainer>
   );
 };
 
