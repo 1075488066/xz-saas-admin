@@ -20,6 +20,9 @@ export const auditSysWithdrawApplyPass = (params: WithdrawApplyOuterId) => post(
 // 提现拒绝
 export const auditSysWithdrawApplyDefeated = (params: WithdrawApplyOuterId) => post('/saasoperation/sysWithdrawApply/auditSysWithdrawApplyDefeated', params)
 
+// 提现回退
+export const rollbackFund = (params: WithdrawApplyOuterId) => post('saasoperation/sysWithdrawApply/rollbackFund', params)
+
 // 提现列表
 export const findWithdrawalList = ({ current, pageSize }: PaginatedParams[0],
   formData: WithdrawalList) => {
@@ -43,19 +46,35 @@ export const findWithdrawalList = ({ current, pageSize }: PaginatedParams[0],
 
 export const reviewStatusList: { name: string, id: number }[] = [
   {
-    id: 0,
+    id: 1,
     name: '待审核'
   },
   {
-    id: 1,
-    name: '审核通过'
-  },
-  {
     id: 2,
-    name: '审核失败'
+    name: '已审核'
   },
   {
     id: 3,
+    name: '已拒绝'
+  },
+  {
+    id: 4,
+    name: '银联处理中'
+  },
+  {
+    id: 5,
+    name: '提现成功'
+  },
+  {
+    id: 6,
+    name: '银联处理失败'
+  },
+  {
+    id: 7,
+    name: '已退回'
+  },
+  {
+    id: 0,
     name: '已取消'
-  }
+  },
 ]

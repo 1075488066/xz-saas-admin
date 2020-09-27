@@ -22,7 +22,7 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
 
 const HeaderContent = ({ state, dispatch }: any) => {
   const { currentNode, currentProduct } = state;
-  const detailDialog = useRef<any>(null);
+  const detailDialog: any = useRef(null);
   const mainProductList = useRequest(findSysMainProductList, {
     initialData: [],
     formatResult: (res) => res.data,

@@ -9,6 +9,7 @@ import {
   auditSysWithdrawApplyPass,
   auditSysWithdrawApplyDefeated,
   reviewStatusList,
+  rollbackFund,
 } from '@/services/withdrawalAudit';
 
 const TableList = () => {
@@ -34,7 +35,14 @@ const TableList = () => {
       refresh();
     },
   });
-
+  // 回退
+  const handleRollbackFund = useRequest(rollbackFund, {
+    manual: true,
+    onSuccess: () => {
+      message.success('回退成功!');
+      refresh();
+    },
+  });
   const columns = useMemo(() => {
     return [
       {
@@ -66,7 +74,7 @@ const TableList = () => {
       },
       {
         title: '附加信息',
-        dataIndex: 'withdrawApplyFailReason',
+        dataIndex: 'remark',
       },
       {
         title: '申请商家',
@@ -95,7 +103,7 @@ const TableList = () => {
         align: 'center',
         width: 200,
         dataIndex: 'withdrawApplyOuterId',
-        render: (text: string) => {
+        render: (text: string, record: any) => {
           return (
             <Space size={16}>
               <Popconfirm
@@ -110,7 +118,16 @@ const TableList = () => {
               >
                 <a>拒绝</a>
               </Popconfirm>
-              <span>已退回</span>
+              {[3, 6].includes(record.withdrawApplyStatus) && (
+                <Popconfirm
+                  title="确定要退回该资金吗?"
+                  onConfirm={() => {
+                    handleRollbackFund.run({ withdrawApplyOuterId: text });
+                  }}
+                >
+                  <a>退回</a>
+                </Popconfirm>
+              )}
             </Space>
           );
         },
