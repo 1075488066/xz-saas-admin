@@ -9,13 +9,13 @@ import { getUrl } from './config/url';
 
 // 如果不在登录页, 并且没有token  跳转登录页
 const checkRouter = () => {
-  // const token = localStorage.getItem('token') || '';
-  // const tokenTime = localStorage.getItem('tokenTime') || '';
-  // if (history.location.pathname !== '/user/login' && (!token || !tokenTime)) {
-  //   message.warning('请先登录!');
-  //   history.replace('/user/login');
-  //   return false;
-  // }
+  const token = localStorage.getItem('token') || '';
+  const tokenTime = localStorage.getItem('tokenTime') || '';
+  if (history.location.pathname !== '/user/login' && (!token || !tokenTime)) {
+    message.warning('请先登录!');
+    history.replace('/user/login');
+    return false;
+  }
   return true;
 };
 

@@ -70,9 +70,7 @@ const Login: React.FC<{}> = () => {
         history.replace(from);
         return;
       }
-    } catch (error) {
-      message.error('登录失败，请重试！');
-    }
+    } catch (error) {}
     setSubmitting(false);
   };
 
