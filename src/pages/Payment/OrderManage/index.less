@@ -7,13 +7,47 @@
     padding: 0;
   }
 }
+.expanded-rowRender-table {
+  padding-top: 9px;
+  background: #fff;
+
+  .ant-table-thead .ant-table-cell {
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #606266;
+    height: 46px;
+  }
+  .public-class {
+    font-size: 12px;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #606266;
+    &.money-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 37%;
+    }
+    &.opreat {
+      div {
+        margin: 6px 0;
+      }
+    }
+  }
+}
+
 .add-table-order-id-box {
   display: flex;
   align-items: center;
+  font-size: 12px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #303133;
 
   .order-id-img {
-    width: 28px;
-    height: 28px;
+    width: 60px;
+    height: 60px;
     margin-right: 12px;
   }
 }

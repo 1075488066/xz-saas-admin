@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Select, Input, Form, Radio, Button, Row, Space, message } from 'antd';
+import { Select, Input, Form, Radio, Button, Row, Space, message, Cascader } from 'antd';
 import UploadTool from '@/components/UploadTool';
 import GoodsSpecs from './components/GoodsSpecs';
 import SkuTable from './components/SkuTable';
@@ -24,6 +24,7 @@ const AddPayItem = ({ location: { state } }) => {
   const [paidItemType, setPaidItemType] = useState(0);
   // 获取子产品列表
   const [childProductList0, setChildProductList0] = useState([]);
+  //获取应用列表
   const [childProductList1, setChildProductList1] = useState([]);
   // 设置前置项数据源
   const [frontList, setFrontList] = useState<any>([]);
@@ -33,29 +34,33 @@ const AddPayItem = ({ location: { state } }) => {
   const [tableData, setTableData] = useState<any>([]);
   // 当前已创建的规格名列表
   const [specNames, setSpecNames] = useState<any>([]);
+  // 前置项级联数据
+  const [cascader, setCascader] = useState<any>([]);
 
   // 当选择关联子产品/应用后，前置项要重新选择
   /**
-   *
-   * @param mainProductId 类型id
    * @param initData  当类型id为2、来编辑时，要对前置项做赋值处理
    */
-  const getFrontList = async (mainProductId: number | string, initData?: any) => {
+  const getFrontList = async (initData?: any) => {
     const api = '/saasoperation/sysPaidItem/findPaidItemDependentList';
-    let { data } = await get(api, { mainProductId });
-    data = [
-      {
-        type: -1,
-        paidItemDependent: -1,
-        paidItemDependentName: '无前置项',
-      },
-      ...data,
-    ];
+    let { data } = await get(api);
     data.forEach((item: any) => {
       item.selfId = getUniqueId();
     });
     setFrontList(data);
-    // 说明是编辑
+    setCascader([
+      {
+        paidItemDependentName: '子产品',
+        selfId: 0,
+        children: data.filter((i) => i.type === 1),
+      },
+      {
+        paidItemDependentName: '应用',
+        selfId: 1,
+        children: data.filter((i) => i.type === 2),
+      },
+    ]);
+    // 有第二个参数,说明是编辑
     if (initData) {
       const { paidItemDependent, paidItemDependentType } = initData;
       const targetItem = data.filter(
@@ -63,7 +68,7 @@ const AddPayItem = ({ location: { state } }) => {
           item.paidItemDependent === paidItemDependent && item.type === paidItemDependentType,
       );
       const { selfId } = targetItem[0];
-      form.setFieldsValue({ selfId });
+      form.setFieldsValue({ selfId: [paidItemDependentType, selfId] });
     }
   };
 
@@ -71,29 +76,30 @@ const AddPayItem = ({ location: { state } }) => {
   const onRadioChange = (e: any) => {
     const paidItemType = e.target.value;
     setPaidItemType(paidItemType);
-    form.setFieldsValue({ correlationId: '', selfId: '', mainProductId: '' });
+    form.setFieldsValue({ correlationId: '', selfId: [], mainProductId: '', paidItemIcon: '' });
     if (paidItemType === 2) {
-      getFrontList('');
-      form.setFieldsValue({ mainProductId: '' });
+      getFrontList();
     }
   };
 
   // 当关联子产品/应用改变
   const onChildSelectChange = (id: any) => {
     if (id !== undefined) {
-      // getFrontList(id);
-      form.setFieldsValue({ selfId: '' });
+      // form.setFieldsValue({ selfId: [] });
       if (paidItemType === 0) {
-        const { mainProductId } = childProductList0.filter(
+        var { mainProductId, mainProductName, subProductIcon } = childProductList0.filter(
           (item: any) => item.subProductId === id,
         )[0];
-        form.setFieldsValue({ mainProductId });
       } else {
-        const { mainProductId } = childProductList1.filter(
+        var { mainProductId, mainProductName, subProductIcon } = childProductList1.filter(
           (item: any) => item.mainProductAppId === id,
         )[0];
-        form.setFieldsValue({ mainProductId });
       }
+      form.setFieldsValue({
+        mainProductId,
+        paidItemName: mainProductName,
+        paidItemIcon: subProductIcon,
+      });
     }
   };
   /**
@@ -206,9 +212,6 @@ const AddPayItem = ({ location: { state } }) => {
    * @param {*} values
    */
   const onFinish = (values: any): any => {
-    // 格式化付费项图标，array==>string
-    [values.paidItemIcon] = values.paidItemIcon;
-
     if (paidItemType === 0 || paidItemType === 1) {
       // 检查上面的新增规格是否有未填项
       if (!checkSpecNames()) {
@@ -225,7 +228,7 @@ const AddPayItem = ({ location: { state } }) => {
       // 检查表格内容是否正确
       let sysPaidItemDetails = [];
       for (let item of tableData) {
-        if (!item.price) {
+        if (!item.price && item.isChecked) {
           message.warning('有未填写的价格!');
           return false;
         }
@@ -242,11 +245,9 @@ const AddPayItem = ({ location: { state } }) => {
 
     // 给values加上paidItemDependentType
     const { selfId } = values;
-    if (selfId) {
-      const { type, paidItemDependent } = frontList.filter(
-        (item: any) => item.selfId === selfId,
-      )[0];
-      values.paidItemDependentType = type === undefined ? -1 : type;
+    if (selfId && selfId.length) {
+      const { paidItemDependent } = frontList.filter((item: any) => item.selfId === selfId[1])[0];
+      values.paidItemDependentType = selfId[0];
       values.paidItemDependent = paidItemDependent;
     }
     onSubmit(values);
@@ -280,10 +281,10 @@ const AddPayItem = ({ location: { state } }) => {
   };
   // wlz当前置项改变时
   const onFrontChange = (value: any) => {
-    if (paidItemType === 2 && value !== undefined) {
-      const { mainProductId } = frontList.filter((item: any) => item.selfId === value)[0];
+    if (value.length == 2) {
+      const { mainProductId } = frontList.filter((item: any) => item.selfId === value[1])[0];
       form.setFieldsValue({ mainProductId });
-    } else if (paidItemType === 2 && value === undefined) {
+    } else {
       form.setFieldsValue({ mainProductId: '' });
     }
   };
@@ -291,11 +292,9 @@ const AddPayItem = ({ location: { state } }) => {
   const getInitInfoById = async () => {
     const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
-    data.paidItemIcon = [data.paidItemIcon];
     form.setFieldsValue(data);
-    const { paidItemType, correlationId, sysPaidItemDetails } = data;
+    const { paidItemType, sysPaidItemDetails } = data;
     setPaidItemType(paidItemType);
-    getFrontList(paidItemType === 2 ? '' : correlationId, data);
 
     if (paidItemType === 0 || paidItemType === 1) {
       // setSpecNames
@@ -351,6 +350,8 @@ const AddPayItem = ({ location: { state } }) => {
       });
 
       setTableData(arr22);
+    } else {
+      getFrontList(data);
     }
   };
 
@@ -444,9 +445,15 @@ const AddPayItem = ({ location: { state } }) => {
             name="selfId"
             rules={[{ required: true, message: '请选择前置项' }]}
           >
-            <Select style={{ width: 240 }} allowClear onChange={onFrontChange}>
-              {renderOptions(frontList, 'selfId', 'paidItemDependentName')}
-            </Select>
+            <Cascader
+              allowClear
+              changeOnSelect
+              style={{ width: 240 }}
+              fieldNames={{ label: 'paidItemDependentName', value: 'selfId', children: 'children' }}
+              options={cascader}
+              onChange={onFrontChange}
+              placeholder="请选择"
+            />
           </Form.Item>
         ) : null}
         <Form.Item label="所属产品" name="mainProductId">
