@@ -229,11 +229,11 @@ const AddPayItem = ({ location: { state } }) => {
       }
 
       // 检查用户是否添加了规格
-      const objKeys = Object.keys(tableData[0]);
-      if (tableData.length === 1 && objKeys.length === 4) {
-        message.warning('请添加规格');
-        return;
-      }
+      // const objKeys = Object.keys(tableData[0]);
+      // if (tableData.length === 1 && objKeys.length === 4) {
+      //   message.warning('请添加规格');
+      //   return;
+      // }
 
       // 检查表格内容是否正确
       let sysPaidItemDetails = [];
