@@ -18,6 +18,16 @@ const layout = {
     span: 3,
   },
 };
+
+const renderOptions = (list: any, id: any, name: any) => {
+  return list.map((item: any, index: number) => {
+    return (
+      <Select.Option key={index} value={item[id]}>
+        {item[name]}
+      </Select.Option>
+    );
+  });
+};
 const AddPayItem = ({ location: { state } }) => {
   const [form] = Form.useForm();
   // 付费项类型
@@ -36,6 +46,8 @@ const AddPayItem = ({ location: { state } }) => {
   const [specNames, setSpecNames] = useState<any>([]);
   // 前置项级联数据
   const [cascader, setCascader] = useState<any>([]);
+  // 前置项级联数据
+  const [unitIndex, setUnitIndex] = useState<number>(0);
 
   // 当选择关联子产品/应用后，前置项要重新选择
   /**
@@ -52,23 +64,31 @@ const AddPayItem = ({ location: { state } }) => {
       {
         paidItemDependentName: '子产品',
         selfId: 0,
-        children: data.filter((i) => i.type === 1),
+        children: data.filter((i) => i.type === 0),
       },
       {
         paidItemDependentName: '应用',
         selfId: 1,
-        children: data.filter((i) => i.type === 2),
+        children: data.filter((i) => i.type === 1),
       },
     ]);
     // 有第二个参数,说明是编辑
     if (initData) {
+      console.log(222, initData);
+
       const { paidItemDependent, paidItemDependentType } = initData;
+      console.log(333, data);
       const targetItem = data.filter(
         (item: any) =>
           item.paidItemDependent === paidItemDependent && item.type === paidItemDependentType,
       );
-      const { selfId } = targetItem[0];
-      form.setFieldsValue({ selfId: [paidItemDependentType, selfId] });
+      console.log(targetItem);
+      if (targetItem.length) {
+        const { selfId } = targetItem[0];
+        form.setFieldsValue({ selfId: [paidItemDependentType, selfId] });
+      } else {
+        form.setFieldsValue({ selfId: [paidItemDependentType] });
+      }
     }
   };
 
@@ -179,16 +199,6 @@ const AddPayItem = ({ location: { state } }) => {
     setTableData(tableList);
   };
 
-  const renderOptions = (list: any, id: any, name: any) => {
-    return list.map((item: any, index: number) => {
-      return (
-        <Select.Option key={index} value={item[id]}>
-          {item[name]}
-        </Select.Option>
-      );
-    });
-  };
-
   /**
    * 校验数据
    * @param {*} item
@@ -228,7 +238,9 @@ const AddPayItem = ({ location: { state } }) => {
       // 检查表格内容是否正确
       let sysPaidItemDetails = [];
       for (let item of tableData) {
-        if (!item.price && item.isChecked) {
+        if ((item.price === null || item.price === undefined) && item.isChecked) {
+          console.log(item.price);
+
           message.warning('有未填写的价格!');
           return false;
         }
@@ -289,12 +301,16 @@ const AddPayItem = ({ location: { state } }) => {
     }
   };
 
+  /**
+   * 编辑初始
+   */
   const getInitInfoById = async () => {
     const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
     form.setFieldsValue(data);
-    const { paidItemType, sysPaidItemDetails } = data;
+    const { paidItemType, sysPaidItemDetails, paidItemCountUnit } = data;
     setPaidItemType(paidItemType);
+    setUnitIndex(paidItemCountUnit);
 
     if (paidItemType === 0 || paidItemType === 1) {
       // setSpecNames
@@ -351,8 +367,14 @@ const AddPayItem = ({ location: { state } }) => {
 
       setTableData(arr22);
     } else {
+      console.log(111, data);
+
       getFrontList(data);
     }
+  };
+
+  const handleUnitChange = (value: number) => {
+    setUnitIndex(value);
   };
 
   useEffect(() => {
@@ -507,7 +529,12 @@ const AddPayItem = ({ location: { state } }) => {
               name="paidItemCountUnit"
               rules={[{ required: true, message: '请选择' }]}
             >
-              <Select style={{ width: 240 }} allowClear placeholder="请选择">
+              <Select
+                style={{ width: 240 }}
+                allowClear
+                placeholder="请选择"
+                onChange={handleUnitChange}
+              >
                 <Select.Option value={0} key="0">
                   个
                 </Select.Option>
@@ -521,7 +548,11 @@ const AddPayItem = ({ location: { state } }) => {
               name="paidItemCountUnitPirce"
               rules={[{ required: true, message: '请选择' }]}
             >
-              <Input type="number" addonAfter={'/个'} style={{ width: 240 }} />
+              <Input
+                type="number"
+                addonAfter={`/${['个', '家'][unitIndex]}`}
+                style={{ width: 240 }}
+              />
             </Form.Item>
           </>
         )}
