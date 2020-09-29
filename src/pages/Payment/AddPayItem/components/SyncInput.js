@@ -45,7 +45,7 @@ const SyncInput = ({
               onBlur={syncInputOnBlur}
               maxLength={maxLength}
               style={{ width }}
-              min={precision === 2 ? 0.01 : 0.001}
+              min={precision === 2 ? 0 : 0.001}
               max={999999}
             />
           </Tooltip>
