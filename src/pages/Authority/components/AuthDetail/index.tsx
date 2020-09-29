@@ -82,7 +82,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
     formatResult: (res) => res.data,
   });
   const isShowMenusIcon = useMemo(() => {
-    return [0, 1, 2, 3].includes(currentNode?.authFeaturesType);
+    return [0, 2].includes(currentNode?.authFeaturesType);
   }, [currentNode]);
   const isShowPagePath = useMemo(() => {
     return currentNode?.isPage === 1;

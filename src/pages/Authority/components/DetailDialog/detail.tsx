@@ -107,8 +107,10 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   // 是否显示菜单图标选项
   const isShowMenusIcon = useMemo(() => {
     let bool1 =
-      [undefined, 0, 1, 2].includes(currentNode?.authFeaturesType) && currentNode?.isPage !== 1;
-    let bool2 = isEdit && [0, 1, 2, 3].includes(currentNode?.authFeaturesType);
+      !isEdit &&
+      [undefined, 1].includes(currentNode?.authFeaturesType) &&
+      currentNode?.isPage !== 1;
+    let bool2 = isEdit && [0, 2].includes(currentNode?.authFeaturesType);
     return bool1 || bool2;
   }, [currentNode, isEdit]);
   // 当前节点如果是功能或者是修改  禁止修改层级
