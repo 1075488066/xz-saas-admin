@@ -436,13 +436,10 @@ const AddPayItem = ({ location: { state } }) => {
           >
             <Select style={{ width: 240 }} allowClear placeholder="请选择">
               <Select.Option value={0} key="0">
-                网店
+                门店
               </Select.Option>
               <Select.Option value={1} key="1">
-                POS
-              </Select.Option>
-              <Select.Option value={2} key="2">
-                SCRM
+                网店
               </Select.Option>
             </Select>
           </Form.Item>
