@@ -85,7 +85,6 @@ const SkuTable = ({ tableData, setTableData, specNames }) => {
               style={{ width: 100 }}
               precision={2}
               min={0}
-              max={999999}
               disabled={!record.isChecked}
             />
           );
