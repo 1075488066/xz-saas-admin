@@ -402,7 +402,7 @@ const AddPayItem = ({ location: { state } }) => {
           label="付费项类型"
           rules={[{ required: true, message: '请输入应用名称' }]}
         >
-          <Radio.Group onChange={onRadioChange}>
+          <Radio.Group onChange={onRadioChange} disabled={Boolean(state)}>
             <Radio style={radioStyle} value={0}>
               子产品
             </Radio>
@@ -411,6 +411,9 @@ const AddPayItem = ({ location: { state } }) => {
             </Radio>
             <Radio style={radioStyle} value={2}>
               数量付费类型
+            </Radio>
+            <Radio style={radioStyle} value={3}>
+              服务
             </Radio>
           </Radio.Group>
         </Form.Item>
@@ -428,7 +431,8 @@ const AddPayItem = ({ location: { state } }) => {
               )}
             </Select>
           </Form.Item>
-        ) : (
+        ) : null}
+        {paidItemType === 2 ? (
           <Form.Item
             label="类型选择"
             name="paidItemCountType"
@@ -443,7 +447,7 @@ const AddPayItem = ({ location: { state } }) => {
               </Select.Option>
             </Select>
           </Form.Item>
-        )}
+        ) : null}
         <Form.Item
           label="付费项名称"
           name="paidItemName"
@@ -475,15 +479,17 @@ const AddPayItem = ({ location: { state } }) => {
             />
           </Form.Item>
         ) : null}
-        <Form.Item label="所属产品" name="mainProductId">
-          <Select style={{ width: 240 }} allowClear disabled>
-            {renderOptions(
-              [childProductList0, childProductList1, frontList][paidItemType],
-              'mainProductId',
-              'mainProductName',
-            )}
-          </Select>
-        </Form.Item>
+        {[0, 1, 2].indexOf(paidItemType) > -1 ? (
+          <Form.Item label="所属产品" name="mainProductId">
+            <Select style={{ width: 240 }} allowClear disabled>
+              {renderOptions(
+                [childProductList0, childProductList1, frontList][paidItemType],
+                'mainProductId',
+                'mainProductName',
+              )}
+            </Select>
+          </Form.Item>
+        ) : null}
         {paidItemType === 0 || paidItemType === 1 ? (
           <>
             <Form.Item
@@ -524,7 +530,7 @@ const AddPayItem = ({ location: { state } }) => {
             <Form.Item
               label="数量单位"
               name="paidItemCountUnit"
-              rules={[{ required: true, message: '请选择' }]}
+              rules={[{ required: paidItemType === 2, message: '请选择' }]}
             >
               <Select
                 style={{ width: 240 }}
@@ -543,7 +549,7 @@ const AddPayItem = ({ location: { state } }) => {
             <Form.Item
               label="单价"
               name="paidItemCountUnitPirce"
-              rules={[{ required: true, message: '请选择' }]}
+              rules={[{ required: paidItemType === 2, message: '请选择' }]}
             >
               <Input
                 type="number"

@@ -166,7 +166,7 @@ const Content: any = forwardRef(({ id, search }: { id: number | undefined; searc
         <Radio.Group onChange={onRadioChange} disabled={Boolean(id)}>
           <Radio value={0}>多选</Radio>
           <Radio value={1}>自定义</Radio>
-          <Radio value={2}>时间</Radio>
+          {id ? <Radio value={2}>时间</Radio> : null}
         </Radio.Group>
       </Form.Item>
 

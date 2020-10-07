@@ -117,6 +117,18 @@ const SubProductDetail: React.FC = ({}) => {
           <Input placeholder="请输入子产品名称" />
         </Form.Item>
         <Form.Item
+          label="识别码"
+          name="subProductWord"
+          rules={[
+            {
+              required: true,
+              message: '请输入识别码',
+            },
+          ]}
+        >
+          <Input placeholder="请输入识别码" />
+        </Form.Item>
+        <Form.Item
           label="简称"
           name="subProductAbbr"
           rules={[
