@@ -1,6 +1,6 @@
 const ApiInfos = [
   { key: '/store/', service: '/api/store', dev: 'http://192.168.100.108:8082' },
-  { key: '/oss/', service: '/api/oss', dev: 'http://192.168.100.108:8081' },
+  { key: '/oss/', service: '/api/oss', dev: 'http://192.168.100.115:8081' },
   {
     key: '/client/',
     service: '/api/client',
@@ -147,7 +147,8 @@ const CONFIG = {
   },
 };
 
-const config = CONFIG[REACT_APP_API_ENV];
+let config = CONFIG[REACT_APP_API_ENV];
+config = CONFIG['beta'];
 
 if (!config) {
   throw new Error(`请检查环境配置，当前环境：[${REACT_APP_API_ENV}]`);
