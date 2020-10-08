@@ -79,7 +79,7 @@ const PayItem = () => {
       dataIndex: 'paidItemChooseType',
       key: 'paidItemChooseType',
       render: (type: number) => {
-        return type === 0 ? '可选' : '必选';
+        return type === 0 ? '可选' : type === 1 ? '必选' : ' ';
       },
     },
     {
