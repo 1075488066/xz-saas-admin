@@ -64,8 +64,8 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
   };
   const add = (values: AddSysAuthFeaturesParams) => {
     if (
-      [0, 1, 2].includes(values.authFeaturesType) &&
-      (!values.menusIcon?.uncheckIcon || !values.menusIcon.checkIcon)
+      [0, 2].includes(values.authFeaturesType) &&
+      (!values.menusIcon?.uncheckIcon || !values.menusIcon?.checkIcon)
     ) {
       message.warning('请设置图标');
       return;
@@ -79,8 +79,8 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
   };
   const edit = (values: any) => {
     if (
-      [0, 1, 2].includes(values.authFeaturesType) &&
-      (!values.menusIcon.uncheckIcon || !values.menusIcon.checkIcon)
+      [0, 2].includes(values.authFeaturesType) &&
+      (!values.menusIcon?.uncheckIcon || !values.menusIcon?.checkIcon)
     ) {
       message.warning('请设置图标');
       return;
