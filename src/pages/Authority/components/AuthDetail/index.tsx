@@ -8,6 +8,7 @@ import {
   findSysSubProductList,
   organizationList,
   getParentItem,
+  findSysMainProductAppList,
 } from '@/services/authority';
 interface PorpsValue {
   state: StoreValue;
@@ -39,6 +40,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   useEffect(() => {
     if (currentProduct) {
       subProductList.run({ mainProductId: currentProduct.mainProductId });
+      productAppList.run({ mainProductId: currentProduct.mainProductId });
     }
   }, [currentProduct]);
   useEffect(() => {
@@ -71,12 +73,18 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           ? { uncheckIcon: currentNode.uncheckIcon, checkIcon: currentNode.checkIcon }
           : null,
         isPage: currentNode.isPage,
+        productAppId: currentNode.productAppId,
       };
       form.setFieldsValue(values);
     }
   };
 
   const subProductList = useRequest(findSysSubProductList, {
+    manual: true,
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
+  const productAppList = useRequest(findSysMainProductAppList, {
     manual: true,
     initialData: [],
     formatResult: (res) => res.data,
@@ -89,6 +97,10 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   }, [currentNode]);
   const isShowSubProductId = useMemo(() => {
     return currentNode?.authFeaturesType === 0;
+  }, [currentNode]);
+  // 是否关联应用
+  const isShowAppList = useMemo(() => {
+    return currentNode?.authFeaturesType === 6;
   }, [currentNode]);
   return (
     <div className="auth-detail-scrollView">
@@ -167,6 +179,17 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             >
               <Select placeholder="请选择关联的子产品" disabled>
                 {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+              </Select>
+            </Form.Item>
+          )}
+          {isShowAppList && (
+            <Form.Item
+              name="productAppId"
+              label="关联应用"
+              rules={[{ required: true, message: '请选择' }]}
+            >
+              <Select placeholder="请选择关联的应用" disabled>
+                {renderOptions(productAppList.data, 'mainProductAppId', 'mainProductAppName')}
               </Select>
             </Form.Item>
           )}
