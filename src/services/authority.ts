@@ -58,7 +58,10 @@ export const orderBySysAuthFeatures = (params: OrderBySysAuthFeaturesParams) => 
 export const findSysSubProductList = (params: MainProductIdParams) => {
   return get('/saasoperation/sysSubProduct/findSysSubProductList', params);
 }
-
+//查询应用列表
+export const findSysMainProductAppList = (params: MainProductIdParams) => {
+  return get('/saasoperation/sysMainProductApp/findSysMainProductAppList', params);
+}
 // 添加权限
 export const addSysAuthFeatures = (params: AddSysAuthFeaturesParams) => {
   return post('/saasoperation/sysAuthFeatures/addSysAuthFeatures', params);
@@ -154,11 +157,19 @@ export const authTypeList: { id: number, name: string }[] = [
   },
   {
     id: 3,
-    name: '页面'
+    name: '四级菜单'
   },
   {
     id: 4,
     name: '功能'
+  },
+  {
+    id: 5,
+    name: '五级菜单'
+  },
+  {
+    id: 6,
+    name: '应用'
   }
 ]
 

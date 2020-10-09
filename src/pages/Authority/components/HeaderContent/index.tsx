@@ -10,7 +10,7 @@ import {
 } from '@/services/authority';
 import DetailDialog from '../DetailDialog';
 
-const renderOptions = (list: any, id = 'id', name = 'name') => {
+const renderOptions = (list: any = [], id = 'id', name = 'name') => {
   return list.map((d: any, i: number) => {
     return (
       <Select.Option value={d[id]} key={i}>
@@ -78,6 +78,10 @@ const HeaderContent = ({ state, dispatch }: any) => {
     }
     if (currentNode.authFeaturesType === 4) {
       message.warning('当前已是功能节点,不可继续添加!');
+      return;
+    }
+    if (currentNode.authFeaturesType === 5 && currentNode.isPage === 0) {
+      message.warning('当前已是五级菜单,不可继续添加!');
       return;
     }
     detailDialog.current.open();
