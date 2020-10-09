@@ -60,7 +60,7 @@ export const findSysSubProductList = (params: MainProductIdParams) => {
 }
 //查询应用列表
 export const findSysMainProductAppList = (params: MainProductIdParams) => {
-  return get('/saasoperation/sysMainProductApp/findSysMainProductAppList', params);
+  return get('/saasoperation/sysMainProductApp/findProductAppListByMainProductId', params);
 }
 // 添加权限
 export const addSysAuthFeatures = (params: AddSysAuthFeaturesParams) => {
