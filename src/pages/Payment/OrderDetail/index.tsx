@@ -162,7 +162,7 @@ const OrderDetail: React.FC<{}> = ({}) => {
         </div>
         <div className="order-detail-page-bottom">
           <div className="bottom-title-box">汇款信息</div>
-          <Form {...layout} style={{ marginTop: 24 }} form={form}>
+          <Form {...layout} style={{ marginTop: 24 }} form={form} scrollToFirstError>
             <Form.Item label="付款户名" style={{ marginBottom: 10 }}>
               {info.payName}
             </Form.Item>

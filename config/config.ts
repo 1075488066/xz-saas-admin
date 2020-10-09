@@ -33,12 +33,6 @@ export default defineConfig({
   // umi routes: https://umijs.org/docs/routing
   routes: [
     {
-      name: 'home',
-      icon: 'home',
-      path: '/home',
-      component: './Home',
-    },
-    {
       path: '/user',
       layout: false,
       routes: [

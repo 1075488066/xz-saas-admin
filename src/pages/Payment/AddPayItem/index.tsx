@@ -3,6 +3,7 @@ import { Select, Input, Form, Radio, Button, Row, Space, message, Cascader } fro
 import UploadTool from '@/components/UploadTool';
 import GoodsSpecs from './components/GoodsSpecs';
 import SkuTable from './components/SkuTable';
+import RichText from './components/RichText';
 import { get, post } from '@/utils/request';
 import { getUniqueId } from '@/utils/utils';
 import './index.less';
@@ -521,8 +522,11 @@ const AddPayItem = ({ location: { state } }) => {
               </Row>
             </Form.Item>
 
-            <Form.Item label="付费项详情" name="paidItemDetail">
+            <Form.Item label="付费项描述" name="paidItemIntro">
               <Input.TextArea />
+            </Form.Item>
+            <Form.Item label="付费项详情" name="paidItemDetail">
+              <RichText />
             </Form.Item>
           </>
         ) : (
