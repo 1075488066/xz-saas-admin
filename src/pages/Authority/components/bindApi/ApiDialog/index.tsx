@@ -1,6 +1,6 @@
 import React, { useImperativeHandle, useState, useEffect } from 'react';
 import { Modal, Button } from 'antd';
-import { StoreValue } from '../../store';
+import { StoreValue } from '../../../store';
 import Detail from './detail';
 interface PorpsValue {
   state: StoreValue;

@@ -1,32 +1,32 @@
 import React, { useRef } from 'react';
 import { Button, message } from 'antd';
-import { StoreValue } from '../../store';
-import ApiDialog from '../ApiDialog';
-import CurrentApiList from '../CurrentApiList';
+import { StoreValue } from '../../../store';
+import PageDialog from '../PageDialog';
+import CurrentPageList from '../CurrentPageList';
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
 }
-const ApiList = ({ state, dispatch }: PorpsValue) => {
+const PageList = ({ state, dispatch }: PorpsValue) => {
   const { currentNode } = state;
-  const apiDialog: any = useRef();
+  const pageDialog: any = useRef();
   const handleShowModal = () => {
     if (!currentNode || !currentNode.authFeaturesId) {
       message.warning('请先选择权限!');
       return;
     }
-    apiDialog.current.open();
+    pageDialog.current.open();
   };
   return (
     <div style={{ padding: 16 }}>
       <div style={{ marginBottom: 16 }}>
         <Button type="primary" onClick={handleShowModal}>
-          绑定接口
+          绑定页面
         </Button>
       </div>
-      <CurrentApiList state={state} dispatch={dispatch} />
-      <ApiDialog ref={apiDialog} state={state} dispatch={dispatch}></ApiDialog>
+      <CurrentPageList state={state} dispatch={dispatch} />
+      <PageDialog ref={pageDialog} state={state} dispatch={dispatch}></PageDialog>
     </div>
   );
 };
-export default ApiList;
+export default PageList;

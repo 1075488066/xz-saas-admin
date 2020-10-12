@@ -5,6 +5,8 @@ export interface StoreValue {
   currentNode: any;
   currentApiList: any;
   totalApiList: any;
+  totalPageList: any;
+  currentPageList: any;
   isEdit: boolean;
   isPage: boolean;
   isApp: boolean;
@@ -16,6 +18,8 @@ const initState = {
   currentNode: null,
   totalApiList: [],
   currentApiList: [],
+  totalPageList: [],
+  currentPageList: [],
   isEdit: false,
   isPage: false,
   isApp: false,
@@ -58,6 +62,16 @@ const reducer = (state: StoreValue, action: any) => {
       return {
         ...state,
         currentApiList: action.value,
+      };
+    case 'setTotalPageList':
+      return {
+        ...state,
+        totalPageList: action.value,
+      };
+    case 'setCurrentPageList':
+      return {
+        ...state,
+        currentPageList: action.value,
       };
     case 'setIsPage':
       return {
