@@ -1,31 +1,30 @@
 import React, { useEffect, useMemo } from 'react';
 import { Form, Input, Row, Col, Button, Table, Space } from 'antd';
 import { useRequest, useAntdTable } from 'ahooks';
-import { StoreValue } from '../../store';
+import { StoreValue } from '../../../store';
 import {
-  findSysAuthApiPage,
-  addSysAuthFeaturesApiJoin,
-  findSysAuthFeaturesApiJoinPage,
+  findSysFrontPagePage,
+  addSysAuthFeaturesPage,
+  findSysAuthFeaturesPagePage,
 } from '@/services/authority';
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
 }
 
-const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
-  const { currentNode, currentProduct, currentApiList } = state;
+const TotalPageList = ({ state, dispatch }: PorpsValue, ref: any) => {
+  const { currentNode, currentProduct, currentPageList } = state;
   const [form] = Form.useForm();
   // 表格
-  const { tableProps, search, run, refresh } = useAntdTable(findSysAuthApiPage, {
+  const { tableProps, search, run, refresh } = useAntdTable(findSysFrontPagePage, {
     manual: true,
     defaultPageSize: 10,
     form,
     formatResult: (res) => {
       for (let item of res.list) {
-        if (currentApiList.find((d: any) => d.authApiId === item.authApiId)) {
-          if (item.isDiscard === 0) {
-            item.isDiscard = 2;
-          }
+        item.isDiscard = 0;
+        if (currentPageList.find((d: any) => d.pageId === item.pageId)) {
+          item.isDiscard = 2;
         }
       }
       return res;
@@ -35,13 +34,13 @@ const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
     if (tableProps.dataSource.length > 0) {
       refresh();
     }
-  }, [currentApiList]);
-  const apiList = useRequest(findSysAuthFeaturesApiJoinPage, {
+  }, [currentPageList]);
+  const pageList = useRequest(findSysAuthFeaturesPagePage, {
     manual: true,
     initialData: [],
     formatResult: (res) => res.data.records,
     onSuccess: (res) => {
-      dispatch({ type: 'setCurrentApiList', value: res });
+      dispatch({ type: 'setCurrentPageList', value: res });
     },
   });
   useEffect(() => {
@@ -50,35 +49,31 @@ const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
     }
   }, [currentProduct]);
 
-  const addApi = useRequest(addSysAuthFeaturesApiJoin, {
+  const addPage = useRequest(addSysAuthFeaturesPage, {
     manual: true,
     onSuccess: () => {
-      apiList.run({ authFeaturesId: currentNode.authFeaturesId });
+      pageList.run({ authFeaturesId: currentNode.authFeaturesId });
     },
   });
   const columns = useMemo(() => {
     return [
       {
-        title: '接口名称',
-        dataIndex: 'authApiName',
+        title: '页面ID',
+        dataIndex: 'pageId',
       },
       {
-        title: '接口路径',
-        dataIndex: 'authApiPath',
+        title: '页面名称',
+        dataIndex: 'pageName',
       },
       {
-        title: '接口版本',
-        dataIndex: 'authApiVer',
-      },
-      {
-        title: '接口描述',
-        dataIndex: 'remark',
+        title: '页面路径',
+        dataIndex: 'pagePath',
       },
       {
         title: '操作',
         fixed: 'right',
         align: 'center',
-        dataIndex: 'authApiId',
+        dataIndex: 'pageId',
         render: (text: number, record: any) => {
           return (
             <div className="">
@@ -101,16 +96,16 @@ const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
     ] as any;
   }, []);
   const handleAdd = (id: number) => {
-    addApi.run({ authApiId: id, authFeaturesId: currentNode.authFeaturesId });
+    addPage.run({ pageId: id, authFeaturesId: currentNode.authFeaturesId });
   };
   return (
     <div>
       <Row className="api-dialog-header">
-        <Col span={8}>待选接口列表</Col>
+        <Col span={8}>待选页面列表</Col>
         <Col span={16} className="api-dialog-header-form-wrap">
           <Form layout="inline" form={form}>
-            <Form.Item name="authApiName">
-              <Input placeholder="请输入接口名称或路径" />
+            <Form.Item name="pageKey">
+              <Input placeholder="请输入页面名称或路径" />
             </Form.Item>
             <Form.Item style={{ margin: `0 0 0 16px` }}>
               <Space size={16}>
@@ -127,7 +122,7 @@ const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
         size="small"
         bordered
         columns={columns}
-        rowKey="authApiId"
+        rowKey="pageId"
         {...tableProps}
         pagination={{
           ...tableProps.pagination,
@@ -142,4 +137,4 @@ const TotalApiList = ({ state, dispatch }: PorpsValue, ref: any) => {
   );
 };
 
-export default TotalApiList;
+export default TotalPageList;

@@ -82,6 +82,11 @@ export const findSysAuthFeaturesApiJoinPage = (params: AuthFeaturesIdParams) => 
   return get('/saasoperation/sysAuthFeaturesApiJoin/findSysAuthFeaturesApiJoinPage', { ...params, currentPage: 1, pageSize: 999 });
 }
 
+// 页面列表 权限下的
+export const findSysAuthFeaturesPagePage = (params: AuthFeaturesIdParams) => {
+  return get('/saasoperation/sysAuthFeaturesPage/findSysAuthFeaturesPagePage', { ...params, currentPage: 1, pageSize: 999 });
+}
+
 // 接口全列表分页
 export const findSysAuthApiPage = ({ current, pageSize }: PaginatedParams[0],
   formData: FindSysAuthApiPageParams) => {
@@ -97,16 +102,38 @@ export const findSysAuthApiPage = ({ current, pageSize }: PaginatedParams[0],
   });
 }
 
+// 页面列表
+export const findSysFrontPagePage = ({ current, pageSize }: PaginatedParams[0],
+  formData: { authFeaturesId: string }) => {
+  return get('/saasoperation/sysFrontPage/findSysFrontPagePage', {
+    currentPage: current,
+    pageSize,
+    ...formData,
+  }).then(res => {
+    return {
+      total: res.data.total,
+      list: res.data.records,
+    }
+  });
+}
 // 添加api
 export const addSysAuthFeaturesApiJoin = (params: AddSysAuthFeaturesApiJoinParams) => {
   return post('/saasoperation/sysAuthFeaturesApiJoin/addSysAuthFeaturesApiJoin', params);
 }
 
+// 添加页面
+export const addSysAuthFeaturesPage = (params: { authFeaturesId: number, pageId: number }) => {
+  return post('/saasoperation/sysAuthFeaturesPage/addSysAuthFeaturesPage', params);
+}
 // 删除api
 export const deleteSysAuthFeaturesApiJoin = (params: { authFeaturesApiJoinId: number }) => {
   return post('/saasoperation/sysAuthFeaturesApiJoin/deleteSysAuthFeaturesApiJoin', params);
 }
 
+// 删除页面
+export const deleteSysAuthFeaturesPage = (params: { authFeaturesPageId: number }) => {
+  return post('/saasoperation/sysAuthFeaturesPage/deleteSysAuthFeaturesPage', params);
+}
 // 递归添加字段 用于Tree组件使用
 export const mapTree = (data: any) => {
   data.map((items: any) => {

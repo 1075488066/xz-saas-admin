@@ -1,51 +1,51 @@
 import React, { useMemo, useEffect } from 'react';
 import { Table } from 'antd';
-import { StoreValue } from '../../store';
+import { StoreValue } from '../../../store';
 import { useRequest } from 'ahooks';
-import { findSysAuthFeaturesApiJoinPage, deleteSysAuthFeaturesApiJoin } from '@/services/authority';
+import { findSysAuthFeaturesPagePage, deleteSysAuthFeaturesPage } from '@/services/authority';
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
   hidePagination?: boolean;
 }
-const CurrentApiList = ({ state, dispatch, hidePagination = true }: PorpsValue) => {
-  const { currentNode, currentApiList } = state;
-  const apiList = useRequest(findSysAuthFeaturesApiJoinPage, {
+const CurrentPageList = ({ state, dispatch, hidePagination = true }: PorpsValue) => {
+  const { currentNode, currentPageList } = state;
+  const pageList = useRequest(findSysAuthFeaturesPagePage, {
     manual: true,
     initialData: [],
     formatResult: (res) => res.data.records,
     onSuccess: (res) => {
-      dispatch({ type: 'setCurrentApiList', value: res });
+      dispatch({ type: 'setCurrentPageList', value: res });
     },
   });
-  const deleteApi = useRequest(deleteSysAuthFeaturesApiJoin, {
+  const deletePage = useRequest(deleteSysAuthFeaturesPage, {
     manual: true,
     onSuccess: (res) => {
-      apiList.refresh();
+      pageList.refresh();
     },
   });
   useEffect(() => {
     if (currentNode && currentNode.authFeaturesId) {
-      apiList.run({ authFeaturesId: currentNode.authFeaturesId });
+      pageList.run({ authFeaturesId: currentNode.authFeaturesId });
     }
   }, [currentNode]);
   const columns = useMemo(() => {
     return [
       {
-        title: '接口ID',
-        dataIndex: 'authApiId',
+        title: '页面ID',
+        dataIndex: 'pageId',
       },
       {
-        title: '接口名称',
-        dataIndex: 'authApiName',
+        title: '页面名称',
+        dataIndex: 'pageName',
       },
       {
-        title: '接口路径',
-        dataIndex: 'authApiPath',
+        title: '页面路径',
+        dataIndex: 'pagePath',
       },
       {
         title: '操作',
-        dataIndex: 'authFeaturesApiJoinId',
+        dataIndex: 'authFeaturesPageId',
         align: 'center',
         render: (text: any) => {
           return (
@@ -62,7 +62,7 @@ const CurrentApiList = ({ state, dispatch, hidePagination = true }: PorpsValue) 
     ] as any;
   }, []);
   const handleDelete = (id: number) => {
-    deleteApi.run({ authFeaturesApiJoinId: id });
+    deletePage.run({ authFeaturesPageId: id });
   };
   const outerParams = useMemo(() => {
     if (hidePagination) {
@@ -81,12 +81,12 @@ const CurrentApiList = ({ state, dispatch, hidePagination = true }: PorpsValue) 
     <Table
       bordered
       size="small"
-      rowKey="authApiId"
+      rowKey="authFeaturesPageId"
       columns={columns}
-      dataSource={currentApiList}
-      loading={apiList.loading}
+      dataSource={currentPageList}
+      loading={pageList.loading}
       {...outerParams}
     ></Table>
   );
 };
-export default CurrentApiList;
+export default CurrentPageList;

@@ -53,8 +53,12 @@ export default {
   'menu.withdrawalAudit': '提现审核',
   'menu.notice': '公告管理',
   'menu.notice.list': '公告列表',
-  'menu.userManage': '用户',
+
+  'menu.userManage': '用户管理',
   'menu.userManage.userInfo': '用户信息',
+
+  'menu.pageManage': '页面管理',
+  'menu.pageManage.PageList': '页面列表',
 
   'menu.product': '产品',
   'menu.product.list': '产品信息',

@@ -146,6 +146,18 @@ export default defineConfig({
       ],
     },
     {
+      name: 'pageManage',
+      icon: 'table',
+      path: '/pageManage',
+      routes: [
+        {
+          name: 'PageList',
+          path: '/pageManage/pageList',
+          component: './PageManage/PageList',
+        },
+      ],
+    },
+    {
       path: '/product',
       name: 'product',
       icon: 'SnippetsOutlined',
