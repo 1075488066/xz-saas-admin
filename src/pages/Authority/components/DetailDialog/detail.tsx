@@ -155,8 +155,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       !isEdit &&
       [undefined, 1, 6].includes(currentNode?.authFeaturesType) &&
       currentNode.isPage !== 1;
-    let bool2 =
-      isEdit && [0, 2].includes(currentNode?.authFeaturesType) && currentNode.isPage !== 1;
+    let bool2 = isEdit && [0, 2].includes(currentNode?.authFeaturesType);
     return bool1 || bool2;
   }, [currentNode, isEdit]);
 
