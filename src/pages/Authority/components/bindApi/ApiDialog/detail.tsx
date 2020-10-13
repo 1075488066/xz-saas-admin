@@ -1,5 +1,5 @@
 import React from 'react';
-import { StoreValue } from '../../store';
+import { StoreValue } from '../../../store';
 import CurrentApiList from '../CurrentApiList';
 import TotalApiList from '../TotalApiList';
 interface PorpsValue {
