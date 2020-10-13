@@ -521,13 +521,6 @@ const AddPayItem = ({ location: { state } }) => {
                 <SkuTable tableData={tableData} setTableData={setTableData} specNames={specNames} />
               </Row>
             </Form.Item>
-
-            <Form.Item label="付费项描述" name="paidItemIntro">
-              <Input.TextArea />
-            </Form.Item>
-            <Form.Item label="付费项详情" name="paidItemDetail">
-              <RichText />
-            </Form.Item>
           </>
         ) : (
           <>
@@ -563,6 +556,17 @@ const AddPayItem = ({ location: { state } }) => {
             </Form.Item>
           </>
         )}
+
+        {paidItemType !== 2 ? (
+          <>
+            <Form.Item label="付费项描述" name="paidItemIntro">
+              <Input.TextArea />
+            </Form.Item>
+            <Form.Item label="付费项详情" name="paidItemDetail">
+              <RichText />
+            </Form.Item>
+          </>
+        ) : null}
       </Form>
       <div className="btn-wrap">
         <Space size={24}>
