@@ -61,7 +61,10 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       authFeaturesType: calcAuthFeaturesType[0],
       mainProductName: currentProduct.mainProductName || null,
       isPage: 0,
+      belongBy: currentNode.belongBy || null,
+      organizationArray: currentNode.organizationArray || null,
     };
+    console.log(values, currentNode);
     handleSetIsPage(false);
     handleSetIsApp(values.authFeaturesType === 6);
     form.setFieldsValue(values);
