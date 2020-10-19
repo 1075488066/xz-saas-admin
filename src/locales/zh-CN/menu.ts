@@ -69,6 +69,8 @@ export default {
 
   'menu.apply': '应用',
   'menu.apply.list': '应用列表',
+  'menu.numberApply': '数字应用',
+  'menu.numberApply.list': '数字应用列表',
   'menu.payment': '付费管理',
   'menu.payment.orderManage': '订购单管理',
   'menu.payment.orderDetail': '订购单详情',

@@ -218,6 +218,24 @@ export default defineConfig({
       ],
     },
     {
+      path: '/numberApply',
+      name: 'numberApply',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/numberApply/list',
+          component: './NumberApply/ApplyList',
+        },
+        {
+          path: '/numberApply/detail',
+          component: './NumberApply/ApplyDetail',
+          hideInMenu: true,
+        },
+      ],
+    },
+    {
       path: '/classify',
       name: 'classify',
       icon: 'SnippetsOutlined',

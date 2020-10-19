@@ -7,7 +7,9 @@ import RichText from './components/RichText';
 import { get, post } from '@/utils/request';
 import { getUniqueId } from '@/utils/utils';
 import './index.less';
+import { useRequest } from 'ahooks';
 import { history } from 'umi';
+import { getSysMultiProduct } from './api';
 
 const radioStyle = {
   display: 'block',
@@ -75,15 +77,11 @@ const AddPayItem = ({ location: { state } }) => {
     ]);
     // 有第二个参数,说明是编辑
     if (initData) {
-      console.log(222, initData);
-
       const { paidItemDependent, paidItemDependentType } = initData;
-      console.log(333, data);
       const targetItem = data.filter(
         (item: any) =>
           item.paidItemDependent === paidItemDependent && item.type === paidItemDependentType,
       );
-      console.log(targetItem);
       if (targetItem.length) {
         const { selfId } = targetItem[0];
         form.setFieldsValue({ selfId: [paidItemDependentType, selfId] });
@@ -97,7 +95,13 @@ const AddPayItem = ({ location: { state } }) => {
   const onRadioChange = (e: any) => {
     const paidItemType = e.target.value;
     setPaidItemType(paidItemType);
-    form.setFieldsValue({ correlationId: '', selfId: [], mainProductId: '', paidItemIcon: '' });
+    form.setFieldsValue({
+      correlationId: '',
+      selfId: [],
+      mainProductId: '',
+      paidItemName: '',
+      paidItemIcon: '',
+    });
     if (paidItemType === 2) {
       getFrontList();
     }
@@ -108,17 +112,23 @@ const AddPayItem = ({ location: { state } }) => {
     if (id !== undefined) {
       // form.setFieldsValue({ selfId: [] });
       if (paidItemType === 0) {
-        var { mainProductId, mainProductName, subProductIcon } = childProductList0.filter(
+        var { mainProductId, subProductIcon, subProductName } = childProductList0.filter(
           (item: any) => item.subProductId === id,
         )[0];
-      } else {
-        var { mainProductId, mainProductName, subProductIcon } = childProductList1.filter(
+      } else if (paidItemType === 1) {
+        var { mainProductId, subProductIcon, mainProductAppName } = childProductList1.filter(
           (item: any) => item.mainProductAppId === id,
         )[0];
+      } else {
+        var {
+          mainProductId,
+          multiProductIcon: subProductIcon,
+          multiProductName,
+        } = sysMultiProduct.data.filter((item: any) => item.multiProductId === id)[0];
       }
       form.setFieldsValue({
         mainProductId,
-        paidItemName: mainProductName,
+        paidItemName: [subProductName, mainProductAppName, multiProductName][paidItemType],
         paidItemIcon: subProductIcon,
       });
     }
@@ -127,7 +137,7 @@ const AddPayItem = ({ location: { state } }) => {
    * 笛卡尔积
    * @param {*} array
    */
-  const calcDescartes = (array) => {
+  const calcDescartes = (array: any) => {
     if (array.length <= 1) return array[0] || [];
     return [].reduce.call(array, (col, set) => {
       let res = [];
@@ -240,8 +250,6 @@ const AddPayItem = ({ location: { state } }) => {
       let sysPaidItemDetails = [];
       for (let item of tableData) {
         if ((item.price === null || item.price === undefined) && item.isChecked) {
-          console.log(item.price);
-
           message.warning('有未填写的价格!');
           return false;
         }
@@ -292,15 +300,18 @@ const AddPayItem = ({ location: { state } }) => {
     const { data } = await get(api);
     setChildProductList1(data);
   };
+  // wlz付费项类型为2
+  const sysMultiProduct = useRequest(getSysMultiProduct);
+
   // wlz当前置项改变时
-  const onFrontChange = (value: any) => {
-    if (value.length == 2) {
-      const { mainProductId } = frontList.filter((item: any) => item.selfId === value[1])[0];
-      form.setFieldsValue({ mainProductId });
-    } else {
-      form.setFieldsValue({ mainProductId: '' });
-    }
-  };
+  // const onFrontChange = (value: any) => {
+  //   if (value.length == 2) {
+  //     const { mainProductId } = frontList.filter((item: any) => item.selfId === value[1])[0];
+  //     form.setFieldsValue({ mainProductId });
+  //   } else {
+  //     form.setFieldsValue({ mainProductId: '' });
+  //   }
+  // };
 
   /**
    * 编辑初始
@@ -326,16 +337,18 @@ const AddPayItem = ({ location: { state } }) => {
       setSpecNames(specNames2);
 
       //setSpecList
-      const specList2 = specNames2.map((item) => {
+      const specList2 = specNames2.map((item: any) => {
         const { value } = item;
-        const spec = {};
+        const spec: any = {};
         spec.name = item;
         spec.key = getUniqueId('spec');
         spec.id = spec.key;
         spec.child = [];
-        sysPaidItemDetails.forEach((i) => {
-          const obj = i.sysPaidItemDetailAttrJoins.filter((d) => d.paidItemAttrId === value)[0];
-          const isExist = spec.child.find((s) => s.value === obj.attrValueId);
+        sysPaidItemDetails.forEach((i: any) => {
+          const obj = i.sysPaidItemDetailAttrJoins.filter(
+            (d: any) => d.paidItemAttrId === value,
+          )[0];
+          const isExist = spec.child.find((s: any) => s.value === obj.attrValueId);
           if (!isExist) {
             spec.child.push({
               key: obj.attrValueId,
@@ -350,13 +363,13 @@ const AddPayItem = ({ location: { state } }) => {
 
       // setTableDat
       const arr22: any = [];
-      sysPaidItemDetails.forEach((item) => {
+      sysPaidItemDetails.forEach((item: any) => {
         const obj = {
           id: getUniqueId('sku_'),
           isChecked: item.isEnable,
           price: item.paidItemDetailPirce,
         };
-        item.sysPaidItemDetailAttrJoins.forEach((i) => {
+        item.sysPaidItemDetailAttrJoins.forEach((i: any) => {
           obj[i.paidItemAttrName] = {
             key: i.attrValueId,
             label: i.attrValue,
@@ -368,8 +381,6 @@ const AddPayItem = ({ location: { state } }) => {
 
       setTableData(arr22);
     } else {
-      console.log(111, data);
-
       getFrontList(data);
     }
   };
@@ -418,37 +429,22 @@ const AddPayItem = ({ location: { state } }) => {
             </Radio>
           </Radio.Group>
         </Form.Item>
-        {paidItemType === 0 || paidItemType === 1 ? (
+        {[0, 1, 2].indexOf(paidItemType) > -1 ? (
           <Form.Item
-            label="关联子产品/应用"
+            label={['关联子产品', '关联应用', '数字产品'][paidItemType]}
             name="correlationId"
             rules={[{ required: true, message: '请选择' }]}
           >
             <Select style={{ width: 240 }} allowClear onChange={onChildSelectChange}>
               {renderOptions(
-                [childProductList0, childProductList1][paidItemType],
-                ['subProductId', 'mainProductAppId'][paidItemType],
-                ['subProductName', 'mainProductAppName'][paidItemType],
+                [childProductList0, childProductList1, sysMultiProduct.data][paidItemType],
+                ['subProductId', 'mainProductAppId', 'multiProductId'][paidItemType],
+                ['subProductName', 'mainProductAppName', 'multiProductName'][paidItemType],
               )}
             </Select>
           </Form.Item>
         ) : null}
-        {paidItemType === 2 ? (
-          <Form.Item
-            label="类型选择"
-            name="paidItemCountType"
-            rules={[{ required: true, message: '请选择' }]}
-          >
-            <Select style={{ width: 240 }} allowClear placeholder="请选择">
-              <Select.Option value={0} key="0">
-                门店
-              </Select.Option>
-              <Select.Option value={1} key="1">
-                网店
-              </Select.Option>
-            </Select>
-          </Form.Item>
-        ) : null}
+
         <Form.Item
           label="付费项名称"
           name="paidItemName"
@@ -463,7 +459,7 @@ const AddPayItem = ({ location: { state } }) => {
         >
           <UploadTool maxLength={1} />
         </Form.Item>
-        {paidItemType === 2 ? (
+        {/* {paidItemType === 2 ? (
           <Form.Item
             label="前置项"
             name="selfId"
@@ -479,7 +475,7 @@ const AddPayItem = ({ location: { state } }) => {
               placeholder="请选择"
             />
           </Form.Item>
-        ) : null}
+        ) : null} */}
         {[0, 1, 2].indexOf(paidItemType) > -1 ? (
           <Form.Item label="所属产品" name="mainProductId">
             <Select style={{ width: 240 }} allowClear disabled>
@@ -550,7 +546,7 @@ const AddPayItem = ({ location: { state } }) => {
             >
               <Input
                 type="number"
-                addonAfter={`/${['个', '家'][unitIndex]}`}
+                addonAfter={`/${['个', '家'][unitIndex || 0]}`}
                 style={{ width: 240 }}
               />
             </Form.Item>
