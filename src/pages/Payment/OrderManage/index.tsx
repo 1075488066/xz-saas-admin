@@ -50,6 +50,10 @@ const orderStatusList = [
     id: 3,
     name: '订单关闭',
   },
+  {
+    id: 4,
+    name: '审核失败',
+  },
 ];
 
 const payType = [

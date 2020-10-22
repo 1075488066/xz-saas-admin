@@ -9,6 +9,7 @@ import {
   findSysMainProductAppById,
   findSysMainProductList,
   findSysMainProductAppTypeList,
+  findSysSubProductList,
 } from '@/services/applyList';
 import './index.less';
 const layout = {
@@ -50,6 +51,11 @@ const ApplyDetail: React.FC = ({}) => {
     initialData: [],
     formatResult: (res) => res.data,
   });
+  // 前置项列表
+  const subProductList = useRequest((mainProductId) => findSysSubProductList(mainProductId), {
+    manual: true,
+  });
+
   // 应用分类
   const productTypeList = useRequest(findSysMainProductAppTypeList, {
     initialData: [],
@@ -81,6 +87,7 @@ const ApplyDetail: React.FC = ({}) => {
           ...res.data,
           mainProductAppIcon: res.data.mainProductAppIcon,
         });
+        subProductList.run(res.data.mainProductId);
       }
     },
   });
@@ -95,10 +102,16 @@ const ApplyDetail: React.FC = ({}) => {
       addApp.run(values);
     }
   };
+
+  // 当所属产品选项改变时
+  const onMainChange = (value: number) => {
+    form.setFieldsValue({ subProductIds: [] });
+    subProductList.run(value);
+  };
   // 如果有id 获取数据
   useEffect(() => {
     if (mainProductAppId) {
-      getApp.run({ mainProductAppId: mainProductAppId });
+      getApp.run({ mainProductAppId });
     }
   }, []);
 
@@ -139,8 +152,22 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Select placeholder={'请选择所属产品'} allowClear>
+          <Select placeholder={'请选择所属产品'} allowClear onChange={onMainChange}>
             {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
+          </Select>
+        </Form.Item>
+        <Form.Item
+          label="前置项"
+          name="subProductIds"
+          rules={[
+            {
+              required: true,
+              message: '请选择',
+            },
+          ]}
+        >
+          <Select placeholder={'请选择'} allowClear mode="multiple">
+            {renderOptions(subProductList.data || [], 'subProductId', 'subProductName')}
           </Select>
         </Form.Item>
         <Form.Item
