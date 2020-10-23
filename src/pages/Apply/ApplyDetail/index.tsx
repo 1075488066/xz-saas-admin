@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useHistory, useLocation, Link } from 'umi';
 import { Form, Input, Button, message, Select, Radio } from 'antd';
 import { useRequest } from 'ahooks';
@@ -46,6 +46,8 @@ const ApplyDetail: React.FC = ({}) => {
   const {
     state: { mainProductAppId },
   } = useLocation();
+
+  const [mainHasValue, setMainHasValue] = useState(false);
   // 主产品列表
   const mainProductList = useRequest(findSysMainProductList, {
     initialData: [],
@@ -107,6 +109,7 @@ const ApplyDetail: React.FC = ({}) => {
   const onMainChange = (value: number) => {
     form.setFieldsValue({ subProductIds: [] });
     subProductList.run(value);
+    setMainHasValue(!!value);
   };
   // 如果有id 获取数据
   useEffect(() => {
@@ -166,7 +169,7 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Select placeholder={'请选择'} allowClear mode="multiple">
+          <Select placeholder={'请选择'} allowClear mode="multiple" disabled={!mainHasValue}>
             {renderOptions(subProductList.data || [], 'subProductId', 'subProductName')}
           </Select>
         </Form.Item>
