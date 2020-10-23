@@ -115,6 +115,7 @@ const ApplyDetail: React.FC = ({}) => {
   useEffect(() => {
     if (mainProductAppId) {
       getApp.run({ mainProductAppId });
+      setMainHasValue(true);
     }
   }, []);
 
