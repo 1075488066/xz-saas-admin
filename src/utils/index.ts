@@ -49,3 +49,13 @@ export const isPlainObject = (obj: object) => {
   Ctor = hasOwn.call(proto, 'constructor') && proto.constructor;
   return typeof Ctor === 'function' && fnToString.call(Ctor) === ObjectFunctionString;
 };
+
+export const getIdentifier = (length: number = 8): string => {
+  let len: number = length / 2;
+  // 取 36进制随机数
+  let str: string = Math.random().toString(36).substring(2);
+  // 取 36进制时间戳
+  let timestamp: string = new Date().getTime().toString(36);
+  // 输出 后一半随机数 + 后一半时间戳
+  return str.substring(str.length - len) + timestamp.substring(timestamp.length - len);
+}

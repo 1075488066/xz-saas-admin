@@ -10,6 +10,7 @@ import {
   getParentItem,
   findSysMainProductAppList,
 } from '@/services/authority';
+import { getIdentifier } from '@/utils/index';
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
@@ -195,6 +196,10 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   const handleSetIsApp = (value: boolean) => {
     dispatch({ type: 'setIsApp', value: value });
   };
+  // 随机识别码
+  const formatAuthFeaturesWord = () => {
+    form.setFieldsValue({ authFeaturesWord: getIdentifier() });
+  };
   return (
     <Form form={form} {...layout}>
       <Form.Item
@@ -252,11 +257,25 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         </Form.Item>
       )}
       <Form.Item
-        name="authFeaturesWord"
-        label="识别码"
-        rules={[{ required: true, message: '请输入' }]}
+        label={<span className="form-item-required">识别码</span>}
+        wrapperCol={{ span: 16 }}
       >
-        <Input placeholder="请输入识别码" />
+        <Form.Item
+          name="authFeaturesWord"
+          label="识别码"
+          rules={[{ required: true, message: '请输入' }]}
+          noStyle
+        >
+          <Input placeholder="请输入识别码" style={{ width: 228 }} />
+        </Form.Item>
+        <span
+          style={{ color: '#ff6a00', marginLeft: 16, cursor: 'pointer' }}
+          onClick={() => {
+            formatAuthFeaturesWord();
+          }}
+        >
+          生成识别码
+        </span>
       </Form.Item>
       <Form.Item
         name="mainProductName"
