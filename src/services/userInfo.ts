@@ -42,7 +42,7 @@ export interface UpdateAccoutParams {
   userStatus: number;
 }
 
-export const addAccountUser = (params: AddAccountUserParams) => post('/saasoperation/sysOperUser/addOpenUser', params)
+export const addAccountUser = (params: AddAccountUserParams) => post('/saasoperation/sysOperUser/addAccountUser', params)
 export const updateSysAccountById = (params: UpdateAccoutParams) => post('/saasoperation/sysAccount/updateSysAccountById', params);
 export const findSysAccountPage = ({ current, pageSize }: TableListPagination,
   formData: FindAccoutParams) => {
