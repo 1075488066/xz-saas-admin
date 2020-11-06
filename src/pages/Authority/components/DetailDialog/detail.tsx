@@ -81,9 +81,9 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     if (isEdit) {
       return [authFeaturesType];
     }
-    // 如果是页面的话 如果是二级菜单 则可选 功能 | 应用 否则就功能
+    // 如果是页面的话 如果是三级菜单 则可选 功能 | 应用 否则就功能
     if (isPage) {
-      if (authFeaturesType === 1) {
+      if (authFeaturesType === 2) {
         return [4, 6];
       } else {
         return [4];

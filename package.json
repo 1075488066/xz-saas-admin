@@ -6,7 +6,6 @@
   "scripts": {
     "analyze": "cross-env ANALYZE=1 umi build",
     "build:beta": "cross-env REACT_APP_API_ENV=beta umi build",
-    "deploy:beta": "scp -r ./dist/* root@47.114.32.74:/front/admintest",
     "build:prod": "cross-env REACT_APP_API_ENV=prod umi build",
     "deploy": "npm run site && npm run gh-pages",
     "dev": "npm run start:dev",
