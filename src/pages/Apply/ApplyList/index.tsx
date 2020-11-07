@@ -57,6 +57,10 @@ const TableList = () => {
         dataIndex: 'mainProductName',
       },
       {
+        title: '前置模块',
+        dataIndex: 'dependentName',
+      },
+      {
         title: '应用路径',
         dataIndex: 'mainProductAppPath',
       },
