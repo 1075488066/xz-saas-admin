@@ -135,6 +135,18 @@ const ApplyDetail: React.FC = ({}) => {
           <Input placeholder="请输入应用名称" />
         </Form.Item>
         <Form.Item
+          label="识别码"
+          name="mainProductAppWord"
+          rules={[
+            {
+              required: true,
+              message: '请输入识别码',
+            },
+          ]}
+        >
+          <Input placeholder="请输入识别码" />
+        </Form.Item>
+        <Form.Item
           label="应用图标"
           name="mainProductAppIcon"
           rules={[

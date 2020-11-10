@@ -120,6 +120,18 @@ const ApplyDetail: React.FC = ({}) => {
           <Input placeholder="请输入数字应用名称" />
         </Form.Item>
         <Form.Item
+          label="识别码"
+          name="multiProductWord"
+          rules={[
+            {
+              required: true,
+              message: '请输入识别码',
+            },
+          ]}
+        >
+          <Input placeholder="请输入识别码" />
+        </Form.Item>
+        <Form.Item
           label="数字应用图标"
           name="multiProductIcon"
           rules={[
