@@ -124,6 +124,11 @@ const ApiInfos = [
     service: '/api/operation',
     dev: 'http://192.168.100.115:8091',
   },
+  {
+    key: '/sysMerchantInfo/',
+    service: '/api/system',
+    dev: 'http://192.168.100.108:8088',
+  },
 ];
 
 const genMap = ({ origin = 'https://saas.xzintl.com', isDev = false } = {}) => {

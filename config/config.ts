@@ -254,6 +254,12 @@ export default defineConfig({
       ],
     },
     {
+      path: '/inputVerify',
+      name: 'inputVerify',
+      icon: 'SnippetsOutlined',
+      component: './InputVerify',
+    },
+    {
       path: '/',
       redirect: '/welcome',
     },
