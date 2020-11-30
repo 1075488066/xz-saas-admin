@@ -113,21 +113,17 @@ const NoticeDetail: React.FC = () => {
   const history = useHistory();
   const [dataIsLoad, setDataIsLoad] = useState(false);
 
-  const loadData = () => {
-    request('/saasoperation/sysStoresysNotice/queryNoticeInfoById', {
-      method: 'GET',
-      data: {
-        sysStoresysNoticeId: Number(sysStoresysNoticeId),
-        scene: 0,
-      },
-    }).then((res) => {
-      if (res.data) {
-        form.setFieldsValue({
-          ...res.data,
-        });
-      }
-      setDataIsLoad(true);
+  const loadData = async () => {
+    const { data } = await get('/saasoperation/sysStoresysNotice/queryNoticeInfoById', {
+      sysStoresysNoticeId: Number(sysStoresysNoticeId),
+      scene: 0,
     });
+    if (data) {
+      form.setFieldsValue({
+        ...data,
+      });
+    }
+    setDataIsLoad(true);
   };
 
   useEffect(() => {

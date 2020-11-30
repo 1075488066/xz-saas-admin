@@ -44,14 +44,8 @@ const TableList = () => {
   const columns = [
     {
       title: '产品线',
-      dataIndex: 'sysProductId',
-      key: 'sysProductId',
-      render: (sysProductId: number) => {
-        const item = sysProductIds.find(({ value }) => {
-          return value === sysProductId * 1;
-        });
-        return item ? item.label : '-';
-      },
+      dataIndex: 'mainProductName',
+      key: 'mainProductName',
     },
     {
       title: '公告标题',

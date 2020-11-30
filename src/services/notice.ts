@@ -15,6 +15,10 @@ export interface Result {
   total: number;
   list: Notice[];
 }
+export interface MainProductList {
+  mainProductName: string;
+  mainProductId: number;
+}
 
 export const sysProductIds = [
   { label: '智慧零售saas', value: 1 },

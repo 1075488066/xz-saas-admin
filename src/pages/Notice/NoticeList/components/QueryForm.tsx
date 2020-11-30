@@ -1,11 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Form, Input, Select, Button } from 'antd';
 import { FormInstance } from 'antd/lib/form';
-import { history } from 'umi';
+import { history, useRequest } from 'umi';
 import { SearchOutlined, PlusOutlined } from '@ant-design/icons';
-import { sysProductIds, storesysNoticeTypes } from '@/services/notice';
+import { sysProductIds, storesysNoticeTypes, MainProductList } from '@/services/notice';
+import { get, post } from '@/utils/request';
 
 const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search }) => {
+  const { data } = useRequest(() => get('/saasoperation/sysMainProduct/findSysMainProductList'), {
+    initialData: [],
+  });
+
   return (
     <div className="query-form-container">
       <Form layout="inline" form={form}>
@@ -14,10 +19,10 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
         </Form.Item>
         <Form.Item label="产品线" name="sysProductId">
           <Select onChange={() => search.submit()} allowClear placeholder="全部">
-            {sysProductIds.map(({ label, value }) => {
+            {data.map(({ mainProductName, mainProductId }: MainProductList) => {
               return (
-                <Select.Option value={value} key={value}>
-                  {label}
+                <Select.Option value={mainProductId} key={mainProductId}>
+                  {mainProductName}
                 </Select.Option>
               );
             })}
