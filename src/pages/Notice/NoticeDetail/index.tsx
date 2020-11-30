@@ -1,9 +1,9 @@
 import React, { useEffect, useCallback, useRef, useState } from 'react';
-import { request, useHistory } from 'umi';
+import { useRequest, useHistory } from 'umi';
 import { Form, Input, Select, Button, message } from 'antd';
 import { Editor } from '@tinymce/tinymce-react';
 import FormSwitch from '@/components/FormSwitch/index';
-import { sysProductIds, storesysNoticeTypes } from '@/services/notice';
+import { sysProductIds, storesysNoticeTypes, MainProductList } from '@/services/notice';
 import Cfg from '@/config';
 import { getSuffix, getHashids, getImageSize, getPageQuery } from '@/utils/utils';
 import { get, post } from '@/utils/request';
@@ -112,6 +112,12 @@ const NoticeDetail: React.FC = () => {
   const [form] = Form.useForm();
   const history = useHistory();
   const [dataIsLoad, setDataIsLoad] = useState(false);
+  const { data: mainProductList } = useRequest(
+    () => get('/saasoperation/sysMainProduct/findSysMainProductList'),
+    {
+      initialData: [],
+    },
+  );
 
   const loadData = async () => {
     const { data } = await get('/saasoperation/sysStoresysNotice/queryNoticeInfoById', {
@@ -135,22 +141,18 @@ const NoticeDetail: React.FC = () => {
   }, []);
 
   // 保存
-  const onFinish = (values: {}) => {
-    request(
+  const onFinish = async (values: {}) => {
+    await post(
       sysStoresysNoticeId
         ? '/saasoperation/sysStoresysNotice/upNoticeInfo'
         : '/saasoperation/sysStoresysNotice/addNoticeInfo',
       {
-        method: 'POST',
-        data: {
-          ...values,
-          sysStoresysNoticeId: Number(sysStoresysNoticeId),
-        },
+        ...values,
+        sysStoresysNoticeId: Number(sysStoresysNoticeId),
       },
-    ).then(() => {
-      message.success('保存成功');
-      history.goBack();
-    });
+    );
+    message.success('保存成功');
+    history.goBack();
   };
 
   return (
@@ -170,10 +172,10 @@ const NoticeDetail: React.FC = () => {
         rules={[{ required: true, message: '请选择产品线' }]}
       >
         <Select>
-          {sysProductIds.map(({ label, value }) => {
+          {mainProductList.map(({ mainProductName, mainProductId }: MainProductList) => {
             return (
-              <Select.Option value={value} key={value}>
-                {label}
+              <Select.Option value={mainProductId} key={mainProductId}>
+                {mainProductName}
               </Select.Option>
             );
           })}
