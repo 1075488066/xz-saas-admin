@@ -173,7 +173,7 @@ const OrderDetail: React.FC<{}> = ({}) => {
               {moment(info.payTime).format('YYYY-MM-DD HH:mm:ss')}
             </Form.Item>
             <Form.Item label="备注" name="remark" rules={[{ required: true, message: '请请输入' }]}>
-              <Input.TextArea placeholder="请输入" style={{ width: 400 }} />
+              <Input.TextArea placeholder="请输入" style={{ width: 400 }} maxLength={255} />
             </Form.Item>
           </Form>
         </div>

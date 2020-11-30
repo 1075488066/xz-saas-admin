@@ -114,8 +114,8 @@ const NoticeDetail: React.FC = () => {
   const [dataIsLoad, setDataIsLoad] = useState(false);
 
   const loadData = () => {
-    request('/notice/queryNoticeInfoById', {
-      method: 'POST',
+    request('/saasoperation/sysStoresysNotice/queryNoticeInfoById', {
+      method: 'GET',
       data: {
         sysStoresysNoticeId: Number(sysStoresysNoticeId),
         scene: 0,
@@ -140,13 +140,18 @@ const NoticeDetail: React.FC = () => {
 
   // 保存
   const onFinish = (values: {}) => {
-    request(sysStoresysNoticeId ? '/notice/upNoticeInfo' : '/notice/addNoticeInfo', {
-      method: 'POST',
-      data: {
-        ...values,
-        sysStoresysNoticeId: Number(sysStoresysNoticeId),
+    request(
+      sysStoresysNoticeId
+        ? '/saasoperation/sysStoresysNotice/upNoticeInfo'
+        : '/saasoperation/sysStoresysNotice/addNoticeInfo',
+      {
+        method: 'POST',
+        data: {
+          ...values,
+          sysStoresysNoticeId: Number(sysStoresysNoticeId),
+        },
       },
-    }).then(() => {
+    ).then(() => {
       message.success('保存成功');
       history.goBack();
     });

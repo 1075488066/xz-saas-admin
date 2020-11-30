@@ -80,5 +80,7 @@ export default {
   'menu.空白页面': 'ff',
   'menu.classify': '分类',
   'menu.classify.list': '分类列表',
+
   'menu.inputVerify': '进件审核',
+  'menu.inputVerify.list': '进件列表',
 };

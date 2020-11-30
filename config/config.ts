@@ -257,7 +257,19 @@ export default defineConfig({
       path: '/inputVerify',
       name: 'inputVerify',
       icon: 'SnippetsOutlined',
-      component: './InputVerify',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/inputVerify/list',
+          component: './InputVerify/List',
+        },
+        {
+          path: '/inputVerify/detail',
+          component: './InputVerify/Detail',
+          hideInMenu: true,
+        },
+      ],
     },
     {
       path: '/',

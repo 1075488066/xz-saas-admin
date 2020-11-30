@@ -7,13 +7,13 @@ import { useHistory } from 'umi';
 import moment from 'moment';
 import { Result, sysProductIds, storesysNoticeTypes, Notice } from '@/services/notice';
 import QueryFrom from './components/QueryForm';
-import { post } from '@/utils/request';
+import { post, get } from '@/utils/request';
 
 const getTableData = (
   { current, pageSize }: PaginatedParams[0],
   formData: Object,
 ): Promise<Result> => {
-  return post('/notice/queryPageNoticeInfoList', {
+  return get('/saasoperation/sysStoresysNotice/queryPageNoticeInfoList', {
     currentPage: current,
     pageSize,
     ...formData,
@@ -33,7 +33,7 @@ const TableList = () => {
   });
 
   const handleDel = ({ sysStoresysNoticeId }: { sysStoresysNoticeId: number }) => {
-    post('/notice/delNoticeInfo', {
+    post('/saasoperation/sysStoresysNotice/delNoticeInfo', {
       sysStoresysNoticeId,
     }).then(() => {
       message.success('删除成功!');
@@ -101,7 +101,14 @@ const TableList = () => {
       render: (item: Notice) => {
         return (
           <span>
-            <a style={{ marginRight: 16 }}>查看</a>
+            <a
+              style={{ marginRight: 16 }}
+              onClick={() =>
+                history.push(`/notice/detail?sysStoresysNoticeId=${item.sysStoresysNoticeId}`)
+              }
+            >
+              查看
+            </a>
             <a
               style={{ marginRight: 16 }}
               onClick={() =>

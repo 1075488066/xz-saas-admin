@@ -110,11 +110,6 @@ const ApiInfos = [
     dev: 'http://192.168.100.115:8080',
   },
   {
-    key: '/notice/',
-    service: '/api/system',
-    dev: 'http://192.168.100.115:8088',
-  },
-  {
     key: '/system/',
     service: '/api/system',
     dev: 'http://192.168.100.115:8088',
@@ -123,11 +118,6 @@ const ApiInfos = [
     key: '/saasoperation/',
     service: '/api/operation',
     dev: 'http://192.168.100.115:8091',
-  },
-  {
-    key: '/sysMerchantInfo/',
-    service: '/api/system',
-    dev: 'http://192.168.100.108:8088',
   },
 ];
 

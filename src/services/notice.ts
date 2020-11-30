@@ -22,6 +22,6 @@ export const sysProductIds = [
 ];
 
 export const storesysNoticeTypes = [
-  { label: '产品动态', value: 1 },
-  { label: '系统公告', value: 2 },
+  { label: '产品动态', value: 0 },
+  { label: '系统公告', value: 1 },
 ];

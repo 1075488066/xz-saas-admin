@@ -1,11 +1,9 @@
-import React, { PureComponent } from 'react';
-import { getName } from '@/utils/address';
-// import Tips from './components/Tips';
-import './index.less';
-import { get } from '@/utils/request';
+import React, { PureComponent, createRef } from 'react';
+import { post, get } from '@/utils/request';
 import { ali } from '@/utils/image';
-import { Button, Space, message } from 'antd';
+import { Button, Space, Input, message } from 'antd';
 import { history } from 'umi';
+import './index.less';
 
 class ViewAuth extends PureComponent {
   constructor(props: any) {
@@ -14,35 +12,23 @@ class ViewAuth extends PureComponent {
       tipStatus: 1,
       data: {},
     };
-    this.handleClickName = this.handleClickName.bind(this);
+    this.inputRef = createRef();
     this.formatPhone = this.formatPhone.bind(this);
     this.formatEmail = this.formatEmail.bind(this);
     this.handleVerify = this.handleVerify.bind(this);
   }
 
   componentDidMount() {
-    console.log('componentDidMount');
     this.getInitData();
   }
-  componentDidUpdate() {
-    console.log('componentDidUpdate');
-  }
-  handleClickName = (num: number) => {
-    const tipStatus = this.state.tipStatus === 1 ? 2 : 1;
-    this.setState({ tipStatus });
-  };
-  // shouldComponentUpdate(nextProps, nextState) {
-  //   console.log('shouldComponentUpdate', nextProps, nextState);
-  //   return true;
-  // }
+
   async getInitData() {
-    const { data } = await get('/sysMerchantInfo/selectMerchantInfo', {
-      id: 4,
+    const { data } = await post('/saasoperation/sysMerchantInfo/selectMerchantInfo', {
+      id: this.props.location?.state?.merchantInfoId,
     });
     this.setState({
       data,
     });
-    console.log(123, data);
   }
   formatPhone(phone: string) {
     if (phone) {
@@ -59,14 +45,23 @@ class ViewAuth extends PureComponent {
     }
     return '';
   }
-  async handleVerify(type: number) {
-    await get('/sysMerchantInfo/registryMerchant', { id: 4, type });
+  async handleVerify(checkType: number) {
+    const failReason = this.inputRef.current.state?.value?.trim();
+    if (checkType === 0 && !failReason) {
+      message.info('请输入拒绝原因');
+      return;
+    }
+
+    await post('/saasoperation/sysMerchantInfo/checkMerInfo', {
+      failReason,
+      merInfoId: this.props.location?.state?.merchantInfoId,
+      checkType,
+    });
     message.success('操作成功');
     history.goBack();
   }
   render() {
     const {
-      tipStatus,
       data: {
         merchantAccountType,
         contactName,
@@ -78,13 +73,13 @@ class ViewAuth extends PureComponent {
         merchantDoorPic,
         merchantInnerPic,
       },
-    } = this.state;
+    } = this.state as any;
+
     return (
       <div className="view-auth-wrap">
-        {/* <Tips tipStatus={tipStatus} /> */}
         <div className="group-box">
           <div className="title">联系人信息</div>
-          <div className="public" onClick={() => this.handleClickName(33)}>
+          <div className="public">
             <div className="label">联系人姓名：</div>
             <div className="value">{contactName}</div>
           </div>
@@ -115,7 +110,7 @@ class ViewAuth extends PureComponent {
             <div className="public">
               <div className="label">经营地址：</div>
               <div className="value">
-                {merchantPcdCode ? getName(merchantPcdCode) + companyRegAddress : ''}
+                {merchantPcdCode ? merchantPcdCode[0] + companyRegAddress : ''}
               </div>
             </div>
             <div className="public">
@@ -130,13 +125,18 @@ class ViewAuth extends PureComponent {
                 <img src={ali(merchantInnerPic, 90)} alt="" />
               </div>
             </div>
+            <div className="public">
+              <div className="label">请输入备注：</div>
+              <Input.TextArea placeholder="请输入" style={{ width: 240 }} ref={this.inputRef} />
+            </div>
           </div>
         )}
+
         <div className="btns-box">
           <Space size={16}>
-            <Button onClick={history.goBack()}>取消</Button>
+            <Button onClick={() => history.goBack()}>取消</Button>
             <Button onClick={() => this.handleVerify(0)}>初审拒绝</Button>
-            <Button onClick={() => this.handleVerify(0)} type="primary">
+            <Button onClick={() => this.handleVerify(1)} type="primary">
               初审通过
             </Button>
           </Space>
