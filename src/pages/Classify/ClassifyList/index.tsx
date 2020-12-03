@@ -43,10 +43,10 @@ const TableList = () => {
           return text === 0 ? '产品分类' : '营销玩法';
         },
       },
-      {
-        title: '所属产品',
-        dataIndex: 'productAppTypeName',
-      },
+      // {
+      //   title: '所属产品',
+      //   dataIndex: 'productAppTypeName',
+      // },
       {
         title: '操作',
         fixed: 'right',

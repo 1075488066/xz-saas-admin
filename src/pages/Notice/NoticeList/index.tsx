@@ -78,8 +78,8 @@ const TableList = () => {
     },
     {
       title: '发布人',
-      dataIndex: 'openUser',
-      key: 'openUser',
+      dataIndex: 'openUserName',
+      key: 'openUserName',
     },
     {
       title: '发布时间',
