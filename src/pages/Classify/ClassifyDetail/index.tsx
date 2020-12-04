@@ -85,7 +85,7 @@ const ClassifyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入分类名称" />
+          <Input placeholder="请输入分类名称" maxLength={10} />
         </Form.Item>
         <Form.Item
           label="分类描述"
@@ -97,7 +97,7 @@ const ClassifyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input.TextArea placeholder="请输入分类描述" />
+          <Input.TextArea placeholder="请输入分类描述" maxLength={255} />
         </Form.Item>
         <Form.Item
           label="分类类型"

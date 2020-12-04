@@ -207,7 +207,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         label="权限名称"
         rules={[{ required: true, message: '请输入权限名称' }]}
       >
-        <Input placeholder="请输入权限名称" />
+        <Input placeholder="请输入权限名称" maxLength={40} />
       </Form.Item>
       <Form.Item
         name="authParentFeaturesId"
@@ -266,7 +266,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           rules={[{ required: true, message: '请输入' }]}
           noStyle
         >
-          <Input placeholder="请输入识别码" style={{ width: 228 }} />
+          <Input placeholder="请输入识别码" style={{ width: 228 }} maxLength={40} />
         </Form.Item>
         <span
           style={{ color: '#ff6a00', marginLeft: 16, cursor: 'pointer' }}

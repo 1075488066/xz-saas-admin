@@ -54,7 +54,7 @@ const FormContent: any = forwardRef(
             name="authApiName"
             rules={[{ required: true, message: '请输入接口名称' }]}
           >
-            <Input placeholder="请输入接口名称" style={{ width: 240 }} />
+            <Input placeholder="请输入接口名称" style={{ width: 240 }} maxLength={40} />
           </Form.Item>
           <Form.Item
             label="接口类型"
@@ -71,7 +71,7 @@ const FormContent: any = forwardRef(
             name="authApiPath"
             rules={[{ required: true, message: '请输入接口路径' }]}
           >
-            <Input placeholder="请输入接口路径" style={{ width: 240 }} />
+            <Input placeholder="请输入接口路径" style={{ width: 240 }} maxLength={200} />
           </Form.Item>
           <Form.Item
             label="所属产品"
@@ -87,7 +87,7 @@ const FormContent: any = forwardRef(
             name="remark"
             rules={[{ required: true, message: '请输入接口备注' }]}
           >
-            <Input.TextArea placeholder="请输入接口备注" style={{ width: 240 }} />
+            <Input.TextArea placeholder="请输入接口备注" style={{ width: 240 }} maxLength={255} />
           </Form.Item>
         </Form>
       </div>

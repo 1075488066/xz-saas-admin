@@ -114,7 +114,7 @@ const SubProductDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入子产品名称" />
+          <Input placeholder="请输入子产品名称" maxLength={40} />
         </Form.Item>
         <Form.Item
           label="识别码"
@@ -126,7 +126,7 @@ const SubProductDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入识别码" />
+          <Input placeholder="请输入识别码" maxLength={40} />
         </Form.Item>
         <Form.Item
           label="简称"
@@ -138,7 +138,7 @@ const SubProductDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入子产品简称" />
+          <Input placeholder="请输入子产品简称" maxLength={6} />
         </Form.Item>
         <Form.Item
           label="子产品图标"
@@ -203,7 +203,7 @@ const SubProductDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input.TextArea placeholder="请输入子产品描述" />
+          <Input.TextArea placeholder="请输入子产品描述" maxLength={255} />
         </Form.Item>
         <Form.Item {...tailLayout}>
           <Button>

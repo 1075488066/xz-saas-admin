@@ -117,7 +117,7 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入数字应用名称" />
+          <Input placeholder="请输入数字应用名称" maxLength={20} />
         </Form.Item>
         <Form.Item
           label="识别码"
@@ -129,7 +129,7 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <Input placeholder="请输入识别码" />
+          <Input placeholder="请输入识别码" maxLength={40} />
         </Form.Item>
         <Form.Item
           label="数字应用图标"
@@ -185,7 +185,7 @@ const ApplyDetail: React.FC = ({}) => {
         </Form.Item>
 
         <Form.Item label="数字应用描述" name="multiProductIntro">
-          <Input.TextArea placeholder="请输入数字应用描述" />
+          <Input.TextArea placeholder="请输入数字应用描述" maxLength={255} />
         </Form.Item>
 
         <Form.Item {...tailLayout}>

@@ -111,7 +111,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             label="权限名称"
             rules={[{ required: true, message: '请输入权限名称' }]}
           >
-            <Input placeholder="请输入权限名称" disabled />
+            <Input placeholder="请输入权限名称" disabled maxLength={40} />
           </Form.Item>
           <Form.Item
             name="authParentFeaturesId"
@@ -162,7 +162,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             label="识别码"
             rules={[{ required: true, message: '请输入' }]}
           >
-            <Input disabled />
+            <Input disabled maxLength={40} />
           </Form.Item>
           <Form.Item
             name="mainProductName"
