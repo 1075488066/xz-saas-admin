@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Select, Input, Form, Radio, Button, Row, Space, message, Cascader } from 'antd';
 import UploadTool from '@/components/UploadTool';
-import GoodsSpecs from './components/GoodsSpecs';
 import SkuTable from './components/SkuTable';
 import RichText from './components/RichText';
 import { get, post } from '@/utils/request';
@@ -9,6 +8,7 @@ import { getUniqueId } from '@/utils/utils';
 import './index.less';
 import { useRequest } from 'ahooks';
 import { history } from 'umi';
+import GoodsSpecs from './components/GoodsSpecs';
 import { getSysMultiProduct } from './api';
 
 const radioStyle = {
@@ -37,7 +37,7 @@ const AddPayItem = ({ location: { state } }) => {
   const [paidItemType, setPaidItemType] = useState(0);
   // 获取子产品列表
   const [childProductList0, setChildProductList0] = useState([]);
-  //获取应用列表
+  // 获取应用列表
   const [childProductList1, setChildProductList1] = useState([]);
   // 设置前置项数据源
   const [frontList, setFrontList] = useState<any>([]);
@@ -51,6 +51,7 @@ const AddPayItem = ({ location: { state } }) => {
   const [cascader, setCascader] = useState<any>([]);
   // 前置项级联数据
   const [unitIndex, setUnitIndex] = useState<number>(0);
+  const [dataIsLoad, setDataIsLoad] = useState<boolean>(false);
 
   // 当选择关联子产品/应用后，前置项要重新选择
   /**
@@ -58,7 +59,7 @@ const AddPayItem = ({ location: { state } }) => {
    */
   const getFrontList = async (initData?: any) => {
     const api = '/saasoperation/sysPaidItem/findPaidItemDependentList';
-    let { data } = await get(api);
+    const { data } = await get(api);
     data.forEach((item: any) => {
       item.selfId = getUniqueId();
     });
@@ -91,7 +92,7 @@ const AddPayItem = ({ location: { state } }) => {
     }
   };
 
-  //付费项类型改变
+  // 付费项类型改变
   const onRadioChange = (e: any) => {
     const paidItemType = e.target.value;
     setPaidItemType(paidItemType);
@@ -140,15 +141,15 @@ const AddPayItem = ({ location: { state } }) => {
   const calcDescartes = (array: any) => {
     if (array.length <= 1) return array[0] || [];
     return [].reduce.call(array, (col, set) => {
-      let res = [];
+      const res = [];
       col.forEach((c) => {
         if (set.length === 0) {
-          let t = [].concat(Array.isArray(c) ? c : [c]);
+          const t = [].concat(Array.isArray(c) ? c : [c]);
           t.push('');
           res.push(t);
         } else {
           set.forEach((s) => {
-            let t = [].concat(Array.isArray(c) ? c : [c]);
+            const t = [].concat(Array.isArray(c) ? c : [c]);
             t.push(s);
             res.push(t);
           });
@@ -161,9 +162,9 @@ const AddPayItem = ({ location: { state } }) => {
   const handleGoodsSpecsChange = (specList: any) => {
     setSpecList(specList);
 
-    let newList = [];
-    let names: any = [];
-    for (let item of specList) {
+    const newList = [];
+    const names: any = [];
+    for (const item of specList) {
       if (item.name && item.child.length > 0) {
         newList.push(item.child.map((d: any) => d));
         names.push(item.name);
@@ -172,9 +173,9 @@ const AddPayItem = ({ location: { state } }) => {
 
     setSpecNames(names);
     const calcDescartesData = calcDescartes(newList);
-    let tableList = [];
-    let basicInfo = {
-      price: '', //标准价
+    const tableList = [];
+    const basicInfo = {
+      price: '', // 标准价
       isChecked: true, // 是否可用
     };
     // 如果没有规格 创建一个默认规格
@@ -193,7 +194,7 @@ const AddPayItem = ({ location: { state } }) => {
         const id = getUniqueId('sku_');
         tableList.push({
           key: id,
-          id: id,
+          id,
           ...basicInfo,
 
           ...other,
@@ -203,7 +204,7 @@ const AddPayItem = ({ location: { state } }) => {
       const id = getUniqueId('sku_');
       tableList.push({
         key: id,
-        id: id,
+        id,
         ...basicInfo,
       });
     }
@@ -215,7 +216,7 @@ const AddPayItem = ({ location: { state } }) => {
    * @param {*} item
    */
   const checkSpecNames = () => {
-    for (let item of specList) {
+    for (const item of specList) {
       if (!item.name.value) {
         message.warning('有未填写的规格名!');
         return false;
@@ -247,8 +248,8 @@ const AddPayItem = ({ location: { state } }) => {
       // }
 
       // 检查表格内容是否正确
-      let sysPaidItemDetails = [];
-      for (let item of tableData) {
+      const sysPaidItemDetails = [];
+      for (const item of tableData) {
         if ((item.price === null || item.price === undefined) && item.isChecked) {
           message.warning('有未填写的价格!');
           return false;
@@ -319,6 +320,7 @@ const AddPayItem = ({ location: { state } }) => {
   const getInitInfoById = async () => {
     const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
+    setDataIsLoad(true);
     form.setFieldsValue(data);
     const { paidItemType, sysPaidItemDetails, paidItemCountUnit } = data;
     setPaidItemType(paidItemType);
@@ -336,7 +338,7 @@ const AddPayItem = ({ location: { state } }) => {
 
       setSpecNames(specNames2);
 
-      //setSpecList
+      // setSpecList
       const specList2 = specNames2.map((item: any) => {
         const { value } = item;
         const spec: any = {};
@@ -559,7 +561,7 @@ const AddPayItem = ({ location: { state } }) => {
               <Input.TextArea />
             </Form.Item>
             <Form.Item label="付费项详情" name="paidItemDetail">
-              <RichText />
+              {dataIsLoad && <RichText />}
             </Form.Item>
           </>
         ) : null}
