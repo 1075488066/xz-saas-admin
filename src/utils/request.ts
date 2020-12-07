@@ -10,7 +10,7 @@ const callback = <T>({
   resolve: (value?: T | PromiseLike<T>) => void;
   reject: (reason?: any) => void;
 }) => {
-  if (res.code === 200) {
+  if (res.code == 200) {
     resolve(res);
   } else if (
     res.code === 500001 ||
@@ -32,8 +32,6 @@ const callback = <T>({
 interface RequestMethod {
   <T = any>(url: string, data?: {}, config?: {}): Promise<T>;
 }
-
-
 
 // 单请求
 export const get: RequestMethod = <T>(url: string, params = {}, config = {}) => {
