@@ -21,7 +21,7 @@ const Detail: React.FC<{
   // 获取上传凭证
   const genPolicy = useCallback((fileName) => {
     return get(
-      '/oss/direct/getPolicy',
+      '/oss/operation/direct/getPolicy',
       {
         fileName,
       },
