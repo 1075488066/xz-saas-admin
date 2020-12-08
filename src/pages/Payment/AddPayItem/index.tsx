@@ -400,6 +400,8 @@ const AddPayItem = ({ location: { state } }) => {
     if (state) {
       // 编辑
       getInitInfoById();
+    } else {
+      setDataIsLoad(true);
     }
   }, [state]);
   return (
