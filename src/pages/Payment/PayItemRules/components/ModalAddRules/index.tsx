@@ -150,7 +150,7 @@ const Content: any = forwardRef(({ id, search }: { id: number | undefined; searc
           },
         ]}
       >
-        <Input placeholder="请输入" style={{ width: 250 }} disabled={Boolean(id)} />
+        <Input placeholder="请输入" style={{ width: 250 }} disabled={Boolean(id)} maxLength={20} />
       </Form.Item>
 
       <Form.Item
@@ -171,14 +171,19 @@ const Content: any = forwardRef(({ id, search }: { id: number | undefined; searc
       </Form.Item>
 
       <Form.Item label="排序" name="orderBy">
-        <InputNumber placeholder="请输入" style={{ width: 250 }} />
+        <InputNumber placeholder="请输入" style={{ width: 250 }} maxLength={11} precision={0} />
       </Form.Item>
       {radioValue === 0 && (
         <div>
           <Form.Item label="规格值" style={{ marginBottom: 0 }}>
             <Row>
               <Form.Item name="ruleInput">
-                <Input placeholder="请输入规格值" style={{ width: 250 }} onPressEnter={addTags} />
+                <Input
+                  placeholder="请输入规格值"
+                  style={{ width: 250 }}
+                  onPressEnter={addTags}
+                  maxLength={10}
+                />
               </Form.Item>
               <Form.Item>
                 <Button onClick={addTags} type="link">

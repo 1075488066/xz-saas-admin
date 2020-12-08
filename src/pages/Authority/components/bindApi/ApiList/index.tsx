@@ -20,7 +20,11 @@ const ApiList = ({ state, dispatch }: PorpsValue) => {
   return (
     <div style={{ padding: 16 }}>
       <div style={{ marginBottom: 16 }}>
-        <Button type="primary" onClick={handleShowModal}>
+        <Button
+          type="primary"
+          onClick={handleShowModal}
+          disabled={currentNode?.authFeaturesType !== 4}
+        >
           绑定接口
         </Button>
       </div>

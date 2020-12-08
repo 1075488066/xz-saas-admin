@@ -130,7 +130,7 @@ const OrderManage: React.FC = () => {
         render: () => '-',
       },
       {
-        title: `下单时间：${moment(record.createDate).format('YYYY-MM-DD HH:mm:ss')}`,
+        title: `创建时间${moment(record.createDate).format('YYYY-MM-DD HH:mm:ss')}`,
         dataIndex: 'createDate',
         width: 300,
         render: (text: any, record1: VosItem) => {

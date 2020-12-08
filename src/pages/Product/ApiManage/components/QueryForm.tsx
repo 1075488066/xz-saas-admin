@@ -18,10 +18,10 @@ const QueryFrom: React.FC<{ handleAdd: any; form: FormInstance; search: any }> =
         <Form.Item label="类型" name="authApiType">
           <Select allowClear placeholder="全部">
             <Select.Option value={0} key={0}>
-              saas鉴权接口
+              内部鉴权
             </Select.Option>
             <Select.Option value={1} key={1}>
-              开放平台接口
+              开放API
             </Select.Option>
           </Select>
         </Form.Item>

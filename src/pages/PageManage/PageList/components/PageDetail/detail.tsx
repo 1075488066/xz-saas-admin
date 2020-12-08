@@ -48,10 +48,10 @@ const Detail = ({ editInfo }: { editInfo: TableListItem }, ref: any) => {
         initialValues={{ inWhiteList: 0 }}
       >
         <Form.Item label="页面名称" name="pageName">
-          <Input placeholder="请输入页面名称" style={{ width: 240 }} />
+          <Input placeholder="请输入页面名称" style={{ width: 240 }} maxLength={20} />
         </Form.Item>
         <Form.Item label="页面路径" name="pagePath">
-          <Input placeholder="请输入页面名称" style={{ width: 240 }} />
+          <Input placeholder="请输入页面名称" style={{ width: 240 }} maxLength={255} />
         </Form.Item>
         <Form.Item label="所属产品" name="mainProductId">
           <Select placeholder="请选择所属产品" style={{ width: 240 }}>

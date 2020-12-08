@@ -35,6 +35,8 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
 
 const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   const { currentNode, currentProduct, authTree } = state;
+  console.log(33, state);
+
   const [form] = Form.useForm();
   // 选择产品后先获取子产品
   useEffect(() => {

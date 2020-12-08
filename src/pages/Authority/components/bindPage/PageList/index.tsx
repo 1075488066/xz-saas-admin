@@ -20,7 +20,11 @@ const PageList = ({ state, dispatch }: PorpsValue) => {
   return (
     <div style={{ padding: 16 }}>
       <div style={{ marginBottom: 16 }}>
-        <Button type="primary" onClick={handleShowModal}>
+        <Button
+          type="primary"
+          onClick={handleShowModal}
+          disabled={currentNode?.authFeaturesType !== 4}
+        >
           绑定页面
         </Button>
       </div>

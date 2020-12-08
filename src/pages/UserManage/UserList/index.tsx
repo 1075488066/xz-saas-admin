@@ -101,7 +101,7 @@ const TableList = () => {
                 编辑
               </Link> */}
               <Popconfirm
-                title={`确定要${record.userStatus === 0 ? '解冻' : '冻结'}该用户吗?`}
+                title={`确定要${record.userStatus === 1 ? '解冻' : '冻结'}该用户吗?`}
                 onConfirm={() => {
                   handleUpdateAccout.run({
                     saasUserOuterId: text,
@@ -109,7 +109,7 @@ const TableList = () => {
                   });
                 }}
               >
-                <a>冻结</a>
+                <a>{record.userStatus === 1 ? '解冻' : '冻结'}</a>
               </Popconfirm>
             </Space>
           );

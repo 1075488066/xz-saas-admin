@@ -96,7 +96,7 @@ const ProductDetail: React.FC = ({}) => {
           name="mainProductName"
           rules={[{ required: true, message: '请输入产品名称' }]}
         >
-          <Input placeholder="请输入产品名称" />
+          <Input placeholder="请输入产品名称" maxLength={20} />
         </Form.Item>
         <Form.Item
           label="产品图标"
@@ -110,7 +110,7 @@ const ProductDetail: React.FC = ({}) => {
           name="mainProductWord"
           rules={[{ required: true, message: '请输入标识词' }]}
         >
-          <Input placeholder="请输入标识词" />
+          <Input placeholder="请输入标识词" maxLength={40} />
         </Form.Item>
         <Form.Item
           label="产品分类"
@@ -126,7 +126,7 @@ const ProductDetail: React.FC = ({}) => {
           name="mainProductIntro"
           rules={[{ required: true, message: '请输入产品描述' }]}
         >
-          <Input.TextArea placeholder="请输入产品描述" />
+          <Input.TextArea placeholder="请输入产品描述" maxLength={255} />
         </Form.Item>
         <Form.Item {...tailLayout}>
           <Button>

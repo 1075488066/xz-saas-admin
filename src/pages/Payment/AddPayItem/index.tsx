@@ -454,7 +454,7 @@ const AddPayItem = ({ location: { state } }) => {
           name="paidItemName"
           rules={[{ required: true, message: '请输入付费项名称' }]}
         >
-          <Input style={{ width: 240 }} />
+          <Input style={{ width: 240 }} maxLength={20} />
         </Form.Item>
         <Form.Item
           label="付费项图标"
@@ -560,7 +560,7 @@ const AddPayItem = ({ location: { state } }) => {
         {paidItemType !== 2 ? (
           <>
             <Form.Item label="付费项描述" name="paidItemIntro">
-              <Input.TextArea />
+              <Input.TextArea maxLength={255} />
             </Form.Item>
             <Form.Item label="付费项详情" name="paidItemDetail">
               {dataIsLoad && <RichText />}
