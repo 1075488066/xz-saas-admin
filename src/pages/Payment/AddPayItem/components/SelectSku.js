@@ -87,6 +87,7 @@ const SelectSku = ({ onChange, value, paidItemAttrId }, ref) => {
                 size="middle"
                 onSearch={addSpecValue}
                 onKeyDown={(e) => e.stopPropagation()}
+                maxLength={10}
               />
             </div>
           </div>

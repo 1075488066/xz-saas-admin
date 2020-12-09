@@ -85,6 +85,7 @@ const SelectSpec = ({ onChange, value }, ref) => {
                 enterButton="添加"
                 size="middle"
                 onSearch={addSpec}
+                maxLength={20}
               />
             </div>
           </div>
