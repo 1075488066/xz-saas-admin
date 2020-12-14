@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef, useImperativeHandle } from 'react';
 import { Select, Space, Button, message, Popconfirm } from 'antd';
 import { useRequest } from 'ahooks';
 import {
@@ -20,25 +20,23 @@ const renderOptions = (list: any = [], id = 'id', name = 'name') => {
   });
 };
 
-const HeaderContent = ({ state, dispatch }: any) => {
+export interface HeaderContentRef {
+  openAddDialog: () => void;
+}
+
+const HeaderContent: React.ForwardRefRenderFunction<HeaderContentRef, any> = (
+  { state, dispatch },
+  ref,
+) => {
   const { currentNode, currentProduct } = state;
   const detailDialog: any = useRef(null);
+
+  // 加载主产品下拉列表
   const mainProductList = useRequest(findSysMainProductList, {
     initialData: [],
     formatResult: (res) => res.data,
   });
-  // 删除
-  const deleteAuth = useRequest(deleteSysAuthFeatures, {
-    manual: true,
-    onSuccess: () => {
-      message.success('删除成功!');
-      dispatch({
-        type: 'setCurrentNode',
-        value: currentProduct,
-      });
-      authFeaturesTree.refresh();
-    },
-  });
+
   // 获取树状列表,  如果有currentNode 则取一下最近的数据
   const authFeaturesTree = useRequest(findSysAuthFeaturesTree, {
     manual: true,
@@ -58,6 +56,20 @@ const HeaderContent = ({ state, dispatch }: any) => {
       }
     },
   });
+
+  // 删除
+  const deleteAuth = useRequest(deleteSysAuthFeatures, {
+    manual: true,
+    onSuccess: () => {
+      message.success('删除成功!');
+      dispatch({
+        type: 'setCurrentNode',
+        value: currentProduct,
+      });
+      authFeaturesTree.refresh();
+    },
+  });
+
   // 选择节点
   const handleSelect = (id: any) => {
     const item = mainProductList.data.filter((d: any) => d.mainProductId === id)[0];
@@ -71,6 +83,21 @@ const HeaderContent = ({ state, dispatch }: any) => {
     });
     authFeaturesTree.run({ mainProductId: id });
   };
+
+  const disabledAdd = useMemo(() => {
+    // currentNode： 下拉框 或者 数
+    if (!currentNode) return true;
+    // 当前已是功能节点,不可继续添加
+    if (currentNode.authFeaturesType === 4) return true;
+    // 当前已是五级非页面的菜单,不可继续添加
+    if (currentNode.isPage === 0 && currentNode.authFeaturesType === 5) return true;
+    // 如果是页面的情况下，只有在3级菜单的情况下才展示新增按钮
+    if (currentNode.isPage === 1 && currentNode.authFeaturesType !== 2) return true;
+    // 如果是链接类型就不展示
+    if (currentNode.isPage === 2) return true;
+    return false;
+  }, [currentNode]);
+
   const handleAdd = () => {
     if (!currentNode) {
       message.warning('请先选择系统或权限!');
@@ -101,6 +128,16 @@ const HeaderContent = ({ state, dispatch }: any) => {
       authFeaturesId: currentNode.authFeaturesId,
     });
   };
+
+  // 对外提供打开新增弹窗的功能
+  useImperativeHandle(ref, () => {
+    return {
+      openAddDialog: () => {
+        detailDialog.current.open();
+      },
+    };
+  });
+
   return (
     <div className="">
       <Space size={16}>
@@ -112,7 +149,7 @@ const HeaderContent = ({ state, dispatch }: any) => {
         >
           {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
         </Select>
-        <Button type="primary" onClick={handleAdd}>
+        <Button disabled={disabledAdd} type="primary" onClick={handleAdd}>
           新增
         </Button>
         {currentNode?.authFeaturesId && (
@@ -132,4 +169,4 @@ const HeaderContent = ({ state, dispatch }: any) => {
   );
 };
 
-export default HeaderContent;
+export default React.forwardRef(HeaderContent);

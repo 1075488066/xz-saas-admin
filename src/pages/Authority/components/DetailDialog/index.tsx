@@ -15,7 +15,7 @@ interface PorpsValue {
   onChange: () => void;
 }
 const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
-  const { currentProduct, currentNode, isEdit, authTree } = state;
+  const { currentProduct, currentNode, isEdit, authTree, isNoSet, noSetNode } = state;
   const [visible, setVisible] = useState(false);
   const detail: any = useRef(null);
   const addAuth = useRequest(addSysAuthFeatures, {
@@ -70,11 +70,14 @@ const DetailDialog = ({ state, dispatch, onChange }: PorpsValue, ref: any) => {
       message.warning('请设置图标');
       return;
     }
-    let params = { ...values, ...values.menusIcon };
+    const params: any = { ...values, ...values.menusIcon };
     delete params.menusIcon;
     params.mainProductId = currentProduct.mainProductId;
     params.authParentFeaturesId =
       currentNode.authFeaturesId !== undefined ? currentNode.authFeaturesId : -1;
+    if (isNoSet) {
+      params.pageconfigFuncId = noSetNode.pageconfigFuncId;
+    }
     addAuth.run({ ...params });
   };
   const edit = (values: any) => {

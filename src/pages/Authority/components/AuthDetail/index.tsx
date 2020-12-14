@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { Form, Input, Select, Radio, Checkbox, Empty } from 'antd';
-import MenusIcon from '../DetailDialog/MenusIcon';
 import { useRequest } from 'ahooks';
-import { StoreValue } from '../../store';
+import MenusIcon from '../DetailDialog/MenusIcon';
 import {
   authTypeList,
   findSysSubProductList,
@@ -10,6 +9,10 @@ import {
   getParentItem,
   findSysMainProductAppList,
 } from '@/services/authority';
+import { StoreValue } from '../../store';
+import SelectPageButton from '../DetailDialog/components/SelectPageButton';
+import SelectJumpPageButton from '../DetailDialog/components/SelectJumpPageButton';
+
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
@@ -38,18 +41,21 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   console.log(33, state);
 
   const [form] = Form.useForm();
-  // 选择产品后先获取子产品
-  useEffect(() => {
-    if (currentProduct) {
-      subProductList.run({ mainProductId: currentProduct.mainProductId });
-      productAppList.run({ mainProductId: currentProduct.mainProductId });
-    }
-  }, [currentProduct]);
-  useEffect(() => {
-    if (currentNode?.authParentFeaturesId) {
-      setEditParams();
-    }
+
+  const isShowMenusIcon = useMemo(() => {
+    return [0, 2].includes(currentNode?.authFeaturesType);
   }, [currentNode]);
+  const isShowPagePath = useMemo(() => {
+    return currentNode?.isPage === 1;
+  }, [currentNode]);
+  const isShowSubProductId = useMemo(() => {
+    return currentNode?.authFeaturesType === 0;
+  }, [currentNode]);
+  // 是否关联应用
+  const isShowAppList = useMemo(() => {
+    return currentNode?.productAppId;
+  }, [currentNode]);
+
   // 修改走这里
   const setEditParams = () => {
     if (currentNode) {
@@ -64,7 +70,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
         mainProductId: currentNode.mainProductId,
-        subProductId: isShowSubProductId ? currentNode.subProductId : null,
+        subProductId: currentNode.subProductId,
         belongBy: currentNode.belongBy,
         usedAfterExpiration: currentNode.usedAfterExpiration,
         isRequired: currentNode.isRequired,
@@ -76,6 +82,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           : null,
         isPage: currentNode.isPage,
         productAppId: currentNode.productAppId,
+        pathSubProductId: currentNode.pathSubProductId,
       };
       form.setFieldsValue(values);
     }
@@ -91,19 +98,21 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
     initialData: [],
     formatResult: (res) => res.data,
   });
-  const isShowMenusIcon = useMemo(() => {
-    return [0, 2].includes(currentNode?.authFeaturesType);
+
+  // 选择产品后先获取子产品
+  useEffect(() => {
+    if (currentProduct) {
+      subProductList.run({ mainProductId: currentProduct.mainProductId });
+      productAppList.run({ mainProductId: currentProduct.mainProductId });
+    }
+  }, [currentProduct]);
+
+  useEffect(() => {
+    if (currentNode?.authParentFeaturesId) {
+      setEditParams();
+    }
   }, [currentNode]);
-  const isShowPagePath = useMemo(() => {
-    return currentNode?.isPage === 1;
-  }, [currentNode]);
-  const isShowSubProductId = useMemo(() => {
-    return currentNode?.authFeaturesType === 0;
-  }, [currentNode]);
-  // 是否关联应用
-  const isShowAppList = useMemo(() => {
-    return currentNode?.authFeaturesType === 6;
-  }, [currentNode]);
+
   return (
     <div className="auth-detail-scrollView">
       {currentNode?.authParentFeaturesId ? (
@@ -146,10 +155,46 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             wrapperCol={{ span: 20 }}
           >
             <Radio.Group disabled>
-              <Radio value={1}>是</Radio>
               <Radio value={0}>否</Radio>
+              <Radio value={1}>是</Radio>
+              <Radio value={2}>跳转页面</Radio>
             </Radio.Group>
           </Form.Item>
+          {currentNode.isPage === 1 && (
+            <Form.Item label="选择页面" required wrapperCol={{ span: 20 }}>
+              <Input.Group compact>
+                {!!currentNode.pathSubProductId && (
+                  <Form.Item name="pathSubProductId" noStyle valuePropName="checked">
+                    <Checkbox value={currentNode.pathSubProductId} disabled>
+                      {currentNode.subProductWord}
+                    </Checkbox>
+                  </Form.Item>
+                )}
+                <Form.Item
+                  label="选择页面"
+                  name="pageconfigDataId"
+                  noStyle
+                  rules={[{ required: true, message: '请选择' }]}
+                >
+                  <SelectPageButton disabled pageconfigDataName={currentNode.pageconfigDataName} />
+                </Form.Item>
+              </Input.Group>
+            </Form.Item>
+          )}
+          {currentNode.isPage === 2 && (
+            <Form.Item
+              name="linkFeaturesId"
+              label="选择跳转"
+              rules={[{ required: true, message: '请选择' }]}
+              wrapperCol={{ span: 20 }}
+            >
+              <SelectJumpPageButton
+                disabled
+                jumpPageName={currentNode.jumpPageName}
+                mainProductId={currentProduct.mainProductId}
+              />
+            </Form.Item>
+          )}
           {isShowPagePath && (
             <Form.Item
               name="pagePath"
@@ -173,17 +218,15 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           >
             <Input disabled />
           </Form.Item>
-          {isShowSubProductId && (
-            <Form.Item
-              name="subProductId"
-              label="关联子产品"
-              rules={[{ required: true, message: '请选择' }]}
-            >
-              <Select placeholder="请选择关联的子产品" disabled>
-                {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
-              </Select>
-            </Form.Item>
-          )}
+          <Form.Item
+            name="subProductId"
+            label="关联子产品"
+            rules={[{ required: true, message: '请选择' }]}
+          >
+            <Select placeholder="请选择关联的子产品" disabled>
+              {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+            </Select>
+          </Form.Item>
           {isShowAppList && (
             <Form.Item
               name="productAppId"
@@ -237,13 +280,13 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
           </Form.Item>
           <Form.Item
             name="frontLimit"
-            label="前端禁止访问"
+            label="前端控制"
             rules={[{ required: true, message: '请选择' }]}
             wrapperCol={{ span: 20 }}
           >
             <Radio.Group disabled>
-              <Radio value={0}>否</Radio>
-              <Radio value={1}>是</Radio>
+              <Radio value={1}>禁止访问</Radio>
+              <Radio value={0}>无</Radio>
             </Radio.Group>
           </Form.Item>
         </Form>

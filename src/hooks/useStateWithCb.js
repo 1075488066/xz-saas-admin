@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 
-const useStateWithCb = initialVal => {
+const useStateWithCb = (initialVal) => {
   const [state, _setState] = useState(() => initialVal);
   const [random, setRandom] = useState(() => Math.random());
   const cbs = useRef([]);
@@ -22,7 +22,7 @@ const useStateWithCb = initialVal => {
     if (cbs.current) {
       let _cbs = cbs.current;
       cbs.current = [];
-      _cbs.forEach(_cb => _cb());
+      _cbs.forEach((_cb) => _cb());
     }
   }, [state, random]);
 

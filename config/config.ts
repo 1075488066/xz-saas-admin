@@ -145,9 +145,24 @@ export default defineConfig({
       path: '/pageManage',
       routes: [
         {
+          hideInMenu: true,
+          path: '/pageManage/configDataDetail',
+          component: './PageManage/ConfigDataDetail',
+        },
+        {
+          name: 'ConfigDataList',
+          path: '/pageManage/configDataList',
+          component: './PageManage/ConfigDataList',
+        },
+        {
           name: 'PageList',
           path: '/pageManage/pageList',
           component: './PageManage/PageList',
+        },
+        {
+          name: 'FunctionList',
+          path: '/pageManage/functionList',
+          component: './PageManage/FunctionList',
         },
       ],
     },

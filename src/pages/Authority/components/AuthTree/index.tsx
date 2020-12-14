@@ -2,8 +2,10 @@ import React from 'react';
 import { Tree, Empty, Spin, message } from 'antd';
 import { useRequest } from 'ahooks';
 import { StoreValue } from '../../store';
-import { Key, EventDataNode, DataNode } from 'node_modules/rc-tree/lib/interface';
+import { Key, EventDataNode, DataNode } from 'rc-tree/lib/interface';
 import { orderBySysAuthFeatures, findSysAuthFeaturesTree, mapTree } from '@/services/authority';
+import { HeaderContentRef } from '../HeaderContent/index';
+
 interface TreeSelect {
   event: 'select';
   selected: boolean;
@@ -22,8 +24,9 @@ interface TreeDrop {
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
+  headerContentRef: React.RefObject<HeaderContentRef>;
 }
-const AuthTree = ({ state, dispatch }: PorpsValue) => {
+const AuthTree: React.FC<PorpsValue> = ({ state, dispatch, headerContentRef }) => {
   const { authTree, treeLoading, currentProduct } = state;
   const sortAuthTree = useRequest(orderBySysAuthFeatures, {
     manual: true,
@@ -43,16 +46,35 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
       });
     },
   });
-  const handleSelect = (selectedKeys: Key[], e: TreeSelect) => {
+  const handleSelect = (selectedKeys: Key[], e: any) => {
+    let isNoSet = false;
+    let currentNode: any;
+    if (e.node.selected) {
+      currentNode = currentProduct;
+    } else if (e.node.authFeaturesId) {
+      currentNode = e.node;
+    } else {
+      console.log(e.node);
+      currentNode = e.node.$parentNode;
+      isNoSet = true;
+    }
     dispatch({
       type: 'setCurrentNode',
-      value: e.node.selected ? currentProduct : e.node,
+      value: currentNode,
+    });
+    dispatch({
+      type: 'setIsNoSet',
+      value: { isNoSet, noSetNode: isNoSet ? e.node : null },
     });
     if (e.node.selected) {
       dispatch({
         type: 'setCurrentApiList',
         value: [],
       });
+    }
+    // 如果选中了未编辑的功能则直接弹出编辑框
+    if (isNoSet) {
+      headerContentRef.current?.openAddDialog();
     }
   };
   const handleDrop = (info: TreeDrop) => {
@@ -73,7 +95,6 @@ const AuthTree = ({ state, dispatch }: PorpsValue) => {
       });
     } else {
       message.warning('请不要跨级拖动');
-      return;
     }
   };
   return (

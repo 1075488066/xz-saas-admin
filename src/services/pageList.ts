@@ -1,4 +1,6 @@
-import { get, post } from '@/utils/request';
+import { fetchGet, get, post } from '@/utils/request';
+import { PaginatedParams } from 'ahooks/lib/useAntdTable';
+import { PageParams, PageRes } from './public';
 
 export interface TableListItem {
   pageId: number;
@@ -45,40 +47,43 @@ export interface UpdatePageParams extends AddPageParams {
   pageId: number;
 }
 
-
 // 表格
-export const findSysFrontPagePage = ({ current, pageSize }: TableListPagination,
-  formData: FindPageListParams) => {
+export const findSysFrontPagePage = (
+  { current, pageSize }: TableListPagination,
+  formData: FindPageListParams,
+) => {
   return get('/saasoperation/sysFrontPage/findSysFrontPagePage', {
     currentPage: current,
     pageSize,
     ...formData,
-  }).then(res => {
+  }).then((res) => {
     return {
       total: res.data.total,
       list: res.data.records,
-    }
+    };
   });
-}
+};
 
 // 删除
-export const deletePage = (params: PageIdParams) => post('/saasoperation/sysFrontPage/deleteSysFrontPage', params)
+export const deletePage = (params: PageIdParams) =>
+  post('/saasoperation/sysFrontPage/deleteSysFrontPage', params);
 
 // 设置白名单
-export const updatePageStatus = (params: UpdatePageStatusParams) => post('/saasoperation/sysFrontPage/updateSysFrontPageWhite', params)
+export const updatePageStatus = (params: UpdatePageStatusParams) =>
+  post('/saasoperation/sysFrontPage/updateSysFrontPageWhite', params);
 
 // 添加
-export const addPage = (params: AddPageParams) => post('/saasoperation/sysFrontPage/addSysFrontPage', params)
+export const addPage = (params: AddPageParams) =>
+  post('/saasoperation/sysFrontPage/addSysFrontPage', params);
 
 // 修改
-export const updatePage = (params: UpdatePageParams) => post('/saasoperation/sysFrontPage/updateSysFrontPage', params)
-
+export const updatePage = (params: UpdatePageParams) =>
+  post('/saasoperation/sysFrontPage/updateSysFrontPage', params);
 
 // 查询主产品列表
 export const findSysMainProductList = () => {
   return get('/saasoperation/sysMainProduct/findSysMainProductList');
-}
-
+};
 
 export const pageStatusList = [
   {
@@ -87,6 +92,72 @@ export const pageStatusList = [
   },
   {
     id: 1,
-    name: '是'
-  }
-]
+    name: '是',
+  },
+];
+
+export const showSelectedList = [
+  {
+    id: 0,
+    name: '否',
+  },
+  {
+    id: 1,
+    name: '是',
+  },
+];
+
+export interface FindSysPageconfigDataPageParams {
+  /** 搜索关键字 */
+  key?: string;
+  /** 主产品id */
+  mainProductId?: number;
+  /** 是否白名单 0否 1是 */
+  inWritelist?: 0 | 1;
+  /** 是否展示已选择 0否 1是（默认值0） */
+  isShowSelected?: 0 | 1;
+}
+
+export interface FindSysPageconfigDataPageParamsWithPageParams
+  extends FindSysPageconfigDataPageParams,
+    PageParams {}
+
+export interface FindSysPageconfigDataPageRes {
+  /** id */
+  pageconfigDataId: number;
+  /** 主产品id */
+  mainProductId: number;
+  /** 主产品名称 */
+  mainProductName: string;
+  /** 页面名称 */
+  pageconfigDataName: string;
+  /** 页面识别码 */
+  pageconfigDataWord: string;
+  /** 页面路径 */
+  pageconfigPath: string;
+  /** 是否白名单 */
+  inWritelist: number;
+  /** 创建时间 */
+  createDate: number;
+  /** 修改时间 */
+  updateDate: number;
+}
+
+// 查询页面列表
+export const findSysPageconfigDataPage = (params: FindSysPageconfigDataPageParamsWithPageParams) =>
+  fetchGet<PageRes<FindSysPageconfigDataPageRes>>(
+    '/saasoperation/sysPageconfigData/findSysPageconfigDataPage',
+    params,
+  );
+
+export const findSysPageconfigDataPageForTable = (
+  { current, pageSize }: PaginatedParams[0],
+  formData: FindSysPageconfigDataPageParams,
+) => {
+  return findSysPageconfigDataPage({ currentPage: current, pageSize, ...formData }).then((res) => {
+    return {
+      total: res.data.total,
+      list: res.data.records,
+    };
+  });
+};

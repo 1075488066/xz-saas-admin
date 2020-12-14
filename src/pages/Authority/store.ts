@@ -8,8 +8,10 @@ export interface StoreValue {
   totalPageList: any;
   currentPageList: any;
   isEdit: boolean;
-  isPage: boolean;
+  isPage: number;
   isApp: boolean;
+  isNoSet: boolean;
+  noSetNode: any;
 }
 const initState = {
   authTree: [],
@@ -21,8 +23,10 @@ const initState = {
   totalPageList: [],
   currentPageList: [],
   isEdit: false,
-  isPage: false,
+  isPage: 0,
   isApp: false,
+  isNoSet: false,
+  noSetNode: null,
 };
 const reducer = (state: StoreValue, action: any) => {
   switch (action.type) {
@@ -83,8 +87,12 @@ const reducer = (state: StoreValue, action: any) => {
         ...state,
         isApp: action.value,
       };
+    case 'setIsNoSet':
+      return {
+        ...state,
+        ...action.value,
+      };
     case 'resetStore':
-      console.log('reset')
       return initState;
     default:
       return state;

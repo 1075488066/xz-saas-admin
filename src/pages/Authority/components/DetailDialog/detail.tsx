@@ -1,8 +1,13 @@
-import React, { useImperativeHandle, useEffect, useMemo, useState } from 'react';
+import React, {
+  useImperativeHandle,
+  useEffect,
+  useMemo,
+  useCallback,
+  useState,
+  useRef,
+} from 'react';
 import { Form, Input, Select, Radio, Checkbox } from 'antd';
 import { useRequest } from 'ahooks';
-import { StoreValue } from '../../store';
-import MenusIcon from './MenusIcon';
 import {
   authTypeList,
   findSysSubProductList,
@@ -11,10 +16,18 @@ import {
   findSysMainProductAppList,
 } from '@/services/authority';
 import { getIdentifier } from '@/utils/index';
+import { FindSysPageconfigDataPageRes } from '@/services/pageList';
+import { StoreValue } from '../../store';
+import MenusIcon from './MenusIcon';
+import SelectPageButton from './components/SelectPageButton';
+import SelectJumpPageButton from './components/SelectJumpPageButton';
+import useCurrentIsMainProduct from '../../hooks/useCurrentIsMainProduct';
+
 interface PorpsValue {
   state: StoreValue;
   dispatch: React.Dispatch<any>;
 }
+
 const layout = {
   labelCol: {
     span: 4,
@@ -34,46 +47,118 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
   });
 };
 
+interface SubProductInfo {
+  subProductId: number;
+  subProductWord: string;
+}
+
 const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
-  const { currentNode, currentProduct, isEdit, authTree, isPage, isApp } = state;
+  const {
+    currentNode,
+    currentProduct,
+    isEdit,
+    authTree,
+    isPage,
+    isApp,
+    isNoSet,
+    noSetNode,
+  } = state;
   const [form] = Form.useForm();
-  const [isShowMenuIcon, setIsShowMenuIcon] = useState(false);
-  // 选择产品后先获取子产品
-  useEffect(() => {
-    if (currentProduct) {
-      subProductList.run({ mainProductId: currentProduct.mainProductId });
-      productAppList.run({ mainProductId: currentProduct.mainProductId });
+  const [subProductInfo, setSubProductInfo] = useState<SubProductInfo>({} as SubProductInfo);
+  // 当前选中的是主产品
+  const currentIsMainProduct = useCurrentIsMainProduct({ state, dispatch });
+  const pageInfo = useRef<FindSysPageconfigDataPageRes>();
+
+  const subProductList = useRequest(findSysSubProductList, {
+    manual: true,
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
+
+  const productAppList = useRequest(findSysMainProductAppList, {
+    manual: true,
+    initialData: [],
+    formatResult: (res) => res.data,
+  });
+
+  // 页面前缀
+  const pathInfo = useMemo(() => {
+    // 一级菜单，需要等选择完关联子产品才能获取到
+    if (currentIsMainProduct) {
+      return {
+        pathSubProductId: subProductInfo.subProductId,
+        subProductWord: subProductInfo.subProductWord,
+      };
     }
-  }, [currentProduct]);
-  useEffect(() => {
-    if (currentNode) {
-      if (!isEdit) {
-        setAddParams();
-      } else {
-        setEditParams();
-      }
+    // 修改
+    if (isEdit) {
+      return {
+        pathSubProductId: currentNode.subProductId,
+        subProductWord: currentNode.subProductWord,
+      };
     }
-  }, [currentNode, isEdit]);
-  // 添加走这里
-  const setAddParams = () => {
-    let values = {
-      authParentFeaturesId: currentNode.authFeaturesName || currentNode.mainProductName,
-      // 当前菜单类型
-      authFeaturesType: calcAuthFeaturesType[0],
-      mainProductName: currentProduct.mainProductName || null,
-      isPage: 0,
-      belongBy: currentNode.belongBy || null,
-      organizationArray: currentNode.organizationArray || null,
+    // 新增
+    // 1、复用父级的pathSubProductId;
+    return {
+      pathSubProductId: currentNode.$parentNode?.subProductId,
+      subProductWord: currentNode.$parentNode?.subProductWord,
     };
-    console.log(values, currentNode);
-    handleSetIsPage(false);
-    handleSetIsApp(values.authFeaturesType === 6);
-    form.setFieldsValue(values);
+  }, [isEdit, currentNode, subProductInfo, currentIsMainProduct]);
+
+  const handleSelectPage = useCallback(
+    (value: number, _pageInfo: FindSysPageconfigDataPageRes) => {
+      pageInfo.current = _pageInfo;
+      form.setFields([
+        {
+          name: 'pagePath',
+          value: `${
+            pathInfo.subProductWord ? `/${pathInfo.subProductWord.toLocaleLowerCase()}` : ''
+          }${_pageInfo.pageconfigPath}`,
+        },
+      ]);
+    },
+    [form, pathInfo],
+  );
+
+  const handleSelectSubProduct = useCallback(
+    (value) => {
+      const subProduct = subProductList.data.find((it: any) => {
+        return value === it.subProductId;
+      });
+      setSubProductInfo({
+        subProductId: subProduct.subProductId,
+        subProductWord: subProduct.subProductWord,
+      });
+      form.setFields([{ name: 'pathSubProductId', value: subProduct.subProductId }]);
+      if (pageInfo.current) {
+        handleSelectPage(pageInfo.current?.pageconfigDataId, pageInfo.current);
+      }
+    },
+    [subProductList.data, form, handleSelectPage],
+  );
+
+  console.log(currentNode, currentProduct);
+
+  const handleSetIsPage = (value: number) => {
+    dispatch({ type: 'setIsPage', value });
   };
+  const handleSetIsApp = (value: boolean) => {
+    dispatch({ type: 'setIsApp', value });
+  };
+
+  // 是否显示菜单图标选项
+  const isShowMenusIcon = useMemo(() => {
+    const bool1 =
+      !isEdit &&
+      [undefined, 1, 6].includes(currentNode?.authFeaturesType) &&
+      currentNode.isPage !== 1;
+    const bool2 = isEdit && [0, 2].includes(currentNode?.authFeaturesType);
+    return bool1 || bool2;
+  }, [currentNode, isEdit]);
+
   // 计算当前能展示的类型
   const calcAuthFeaturesType = useMemo(() => {
-    let authFeaturesType: undefined | number = currentNode.authFeaturesType;
-    let isPage = currentNode.isPage === 1;
+    let { authFeaturesType } = currentNode;
     if (authFeaturesType === undefined) {
       authFeaturesType = -1;
     }
@@ -82,12 +167,11 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       return [authFeaturesType];
     }
     // 如果是页面的话 如果是三级菜单 则可选 功能 | 应用 否则就功能
-    if (isPage) {
+    if (currentNode.isPage === 1) {
       if (authFeaturesType === 2) {
         return [4, 6];
-      } else {
-        return [4];
       }
+      return [4];
     }
     // 如果是四级的话展示五级菜单
     if (authFeaturesType === 3) {
@@ -101,24 +185,91 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     if (authFeaturesType === 6) {
       return [2];
     }
-    //其他递增1
+    // 其他递增1
     return [authFeaturesType + 1];
   }, [currentNode]);
+
+  // 当前节点如果是功能或者是修改  禁止修改层级
+  const isDisabledIsPage = useMemo(() => {
+    /* calcAuthFeaturesType.includes(4) || */
+    return isEdit && !isApp;
+  }, [currentNode, isEdit, isApp]);
+
+  // 是否显示页面路径选项
+  const isShowPagePath = useMemo(() => {
+    return isPage === 1;
+  }, [isPage]);
+
+  // 禁止选择关联子产品
+  const disabledSubProductId = useMemo(() => {
+    // 【新增一级菜单】【编辑一级菜单】
+    if (
+      (isEdit && currentNode.authFeaturesType === 0) ||
+      currentNode?.authFeaturesType === undefined
+    ) {
+      return false;
+    }
+    return true;
+  }, [currentNode, isEdit]);
+
+  // 是否关联应用
+  const isShowProductAppId = useMemo(() => {
+    return (
+      isApp ||
+      currentNode.productAppId ||
+      (currentNode.$parentNode && currentNode.$parentNode.productAppId)
+    );
+  }, [isApp, currentNode]);
+
+  // 权限类别列表
+  const filterAuthTypeList = useMemo(() => {
+    return authTypeList.filter((d) => calcAuthFeaturesType.includes(d.id));
+  }, []);
+
+  // 选择产品后先获取子产品
+  useEffect(() => {
+    if (currentProduct) {
+      subProductList.run({ mainProductId: currentProduct.mainProductId });
+      productAppList.run({ mainProductId: currentProduct.mainProductId });
+    }
+  }, [currentProduct]);
+
+  // 添加走这里
+  const setAddParams = () => {
+    const values = {
+      authFeaturesName: isNoSet ? noSetNode.authFeaturesName : '',
+      authParentFeaturesId: currentNode.authFeaturesName || currentNode.mainProductName,
+      pathSubProductId: currentNode.subProductId,
+      // 当前菜单类型
+      authFeaturesType: calcAuthFeaturesType[0],
+      mainProductName: currentProduct.mainProductName || null,
+      isPage: 0,
+      belongBy: currentNode.belongBy || null,
+      organizationArray: currentNode.organizationArray || null,
+      subProductId: currentNode.subProductId || null,
+      productAppId: currentNode.productAppId || null,
+    };
+    handleSetIsPage(0);
+    handleSetIsApp(values.authFeaturesType === 6);
+    form.setFieldsValue(values);
+  };
+
   // 修改走这里
   const setEditParams = () => {
     if (currentNode && isEdit) {
-      let item = getParentItem(authTree, currentNode.authParentFeaturesId);
-      let values = {
+      const item = getParentItem(authTree, currentNode.authParentFeaturesId);
+      const values = {
         authParentFeaturesId:
           currentNode.authParentFeaturesId !== -1
             ? item.authFeaturesName
             : currentProduct.mainProductName,
         mainProductName: currentProduct.mainProductName || null,
+        pathSubProductId: currentNode.pathSubProductId,
         authFeaturesName: currentNode.authFeaturesName,
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
         mainProductId: currentNode.mainProductId,
-        subProductId: isShowSubProductId ? currentNode.subProductId : null,
+        subProductId: currentNode.subProductId,
         belongBy: currentNode.belongBy,
         usedAfterExpiration: currentNode.usedAfterExpiration,
         isRequired: currentNode.isRequired,
@@ -131,75 +282,38 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         isPage: currentNode.isPage,
         productAppId: currentNode.productAppId,
       };
-      handleSetIsPage(currentNode.isPage === 1);
+      handleSetIsPage(currentNode.isPage);
       handleSetIsApp(currentNode.authFeaturesType === 6);
       form.setFieldsValue(values);
     }
   };
 
+  useEffect(() => {
+    if (currentNode) {
+      if (!isEdit) {
+        setAddParams();
+      } else {
+        setEditParams();
+      }
+    }
+  }, [currentNode, isEdit]);
+
   useImperativeHandle(ref, () => {
     return {
-      form: form,
+      form,
     };
   });
-  const subProductList = useRequest(findSysSubProductList, {
-    manual: true,
-    initialData: [],
-    formatResult: (res) => res.data,
-  });
-  const productAppList = useRequest(findSysMainProductAppList, {
-    manual: true,
-    initialData: [],
-    formatResult: (res) => res.data,
-  });
 
-  // 是否显示菜单图标选项
-  const isShowMenusIcon = useMemo(() => {
-    let bool1 =
-      !isEdit &&
-      [undefined, 1, 6].includes(currentNode?.authFeaturesType) &&
-      currentNode.isPage !== 1;
-    let bool2 = isEdit && [0, 2].includes(currentNode?.authFeaturesType);
-    return bool1 || bool2;
-  }, [currentNode, isEdit]);
-
-  // 当前节点如果是功能或者是修改  禁止修改层级
-  const isDisabledIsPage = useMemo(() => {
-    return (calcAuthFeaturesType.includes(4) || isEdit) && !isApp;
-  }, [currentNode, isEdit, isApp]);
-
-  // 是否显示页面路径选项
-  const isShowPagePath = useMemo(() => {
-    return isPage;
-  }, [isPage]);
-
-  // 是否显示子关联产品
-  const isShowSubProductId = useMemo(() => {
-    let bool1 = currentNode?.authFeaturesType === undefined;
-    let bool2 = isEdit && currentNode.authFeaturesType === 0;
-    return bool1 || bool2;
-  }, [currentNode, isEdit]);
-
-  // 是否关联应用
-  const isShowAppList = useMemo(() => {
-    return isApp;
-  }, [isApp]);
-
-  // 权限类别列表
-  const filterAuthTypeList = useMemo(() => {
-    return authTypeList.filter((d) => calcAuthFeaturesType.includes(d.id));
-  }, []);
-
-  const handleSetIsPage = (value: boolean) => {
-    dispatch({ type: 'setIsPage', value: value });
-  };
-  const handleSetIsApp = (value: boolean) => {
-    dispatch({ type: 'setIsApp', value: value });
-  };
   // 随机识别码
   const formatAuthFeaturesWord = () => {
     form.setFieldsValue({ authFeaturesWord: getIdentifier() });
   };
+
+  /** 禁止选择权限类别 */
+  const disabledAuthFeaturesType = useMemo(() => {
+    return isNoSet;
+  }, [isNoSet]);
+
   return (
     <Form form={form} {...layout}>
       <Form.Item
@@ -221,7 +335,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         label="权限类别"
         rules={[{ required: true, message: '请选择' }]}
       >
-        <Select onChange={(e) => handleSetIsApp(e === 6)}>
+        <Select onChange={(e) => handleSetIsApp(e === 6)} disabled={disabledAuthFeaturesType}>
           {renderOptions(filterAuthTypeList)}
         </Select>
       </Form.Item>
@@ -242,18 +356,55 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         rules={[{ required: true, message: '请选择' }]}
         wrapperCol={{ span: 20 }}
       >
-        <Radio.Group
-          onChange={(e) => handleSetIsPage(!!e.target.value)}
-          disabled={isDisabledIsPage}
-        >
-          <Radio value={1}>是</Radio>
+        <Radio.Group onChange={(e) => handleSetIsPage(e.target.value)} disabled={isDisabledIsPage}>
           <Radio value={0}>否</Radio>
+          <Radio value={1}>是</Radio>
+          <Radio value={2}>跳转页面</Radio>
         </Radio.Group>
       </Form.Item>
 
+      {isPage === 1 && (
+        <Form.Item label="选择页面" required wrapperCol={{ span: 20 }}>
+          <Input.Group compact>
+            {!!pathInfo.pathSubProductId && (
+              <Form.Item name="pathSubProductId" noStyle valuePropName="checked">
+                <Checkbox value={pathInfo.pathSubProductId} disabled>
+                  {pathInfo.subProductWord}
+                </Checkbox>
+              </Form.Item>
+            )}
+            <Form.Item
+              label="选择页面"
+              name="pageconfigDataId"
+              noStyle
+              rules={[{ required: true, message: '请选择' }]}
+            >
+              <SelectPageButton
+                pageconfigDataName={isEdit ? currentNode.pageconfigDataName : null}
+                onChange={handleSelectPage}
+              />
+            </Form.Item>
+          </Input.Group>
+        </Form.Item>
+      )}
+
+      {isPage === 2 && (
+        <Form.Item
+          name="linkFeaturesId"
+          label="选择跳转"
+          rules={[{ required: true, message: '请选择' }]}
+          wrapperCol={{ span: 20 }}
+        >
+          <SelectJumpPageButton
+            jumpPageName={isEdit ? currentNode.jumpPageName : null}
+            mainProductId={currentProduct.mainProductId}
+          />
+        </Form.Item>
+      )}
+
       {isShowPagePath && (
         <Form.Item name="pagePath" label="页面路径" rules={[{ required: true, message: '请输入' }]}>
-          <Input placeholder="请输入页面路径" />
+          <Input placeholder="请输入页面路径" disabled />
         </Form.Item>
       )}
       <Form.Item
@@ -284,24 +435,26 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       >
         <Input disabled />
       </Form.Item>
-      {isShowSubProductId && (
-        <Form.Item
-          name="subProductId"
-          label="关联子产品"
-          rules={[{ required: true, message: '请选择' }]}
+      <Form.Item
+        name="subProductId"
+        label="关联子产品"
+        rules={[{ required: true, message: '请选择' }]}
+      >
+        <Select
+          disabled={disabledSubProductId}
+          placeholder="请选择关联的子产品"
+          onChange={handleSelectSubProduct}
         >
-          <Select placeholder="请选择关联的子产品">
-            {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
-          </Select>
-        </Form.Item>
-      )}
-      {isShowAppList && (
+          {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+        </Select>
+      </Form.Item>
+      {isShowProductAppId && (
         <Form.Item
           name="productAppId"
           label="关联应用"
           rules={[{ required: true, message: '请选择' }]}
         >
-          <Select placeholder="请选择关联的应用">
+          <Select placeholder="请选择关联的应用" disabled={!isApp}>
             {renderOptions(productAppList.data, 'mainProductAppId', 'mainProductAppName')}
           </Select>
         </Form.Item>
@@ -348,13 +501,13 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       </Form.Item>
       <Form.Item
         name="frontLimit"
-        label="前端禁止访问"
+        label="前端控制"
         rules={[{ required: true, message: '请选择' }]}
         wrapperCol={{ span: 20 }}
       >
         <Radio.Group>
-          <Radio value={0}>否</Radio>
-          <Radio value={1}>是</Radio>
+          <Radio value={1}>禁止访问</Radio>
+          <Radio value={0}>无</Radio>
         </Radio.Group>
       </Form.Item>
     </Form>

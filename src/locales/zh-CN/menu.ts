@@ -57,7 +57,9 @@ export default {
   'menu.userManage.userInfo': '用户信息',
 
   'menu.pageManage': '页面管理',
+  'menu.pageManage.ConfigDataList': '数据文件',
   'menu.pageManage.PageList': '页面列表',
+  'menu.pageManage.FunctionList': '功能列表',
 
   'menu.product': '产品',
   'menu.product.list': '产品信息',
