@@ -4,13 +4,13 @@ import { ColumnsType } from 'antd/es/table';
 import { useAntdTable } from 'ahooks';
 import {
   findSysPageconfigDataPageForTable,
-  FindSysPageconfigDataPageParams,
-  FindSysPageconfigDataPageRes,
+  PageListQueryForm,
+  PageListItem,
 } from '@/services/pageList';
 import QueryForm from './QueryForm';
 
 export interface SelectPageRef {
-  getPageInfo: () => FindSysPageconfigDataPageRes | undefined;
+  getPageInfo: () => PageListItem | undefined;
 }
 
 interface IProps {
@@ -21,11 +21,11 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
   { pageconfigDataId },
   ref,
 ) => {
-  const [form] = Form.useForm<FindSysPageconfigDataPageParams>();
+  const [form] = Form.useForm<PageListQueryForm>();
   /** 当前选中的页面信息 */
-  const [pageInfo, setPageInfo] = useState<FindSysPageconfigDataPageRes>();
+  const [pageInfo, setPageInfo] = useState<PageListItem>();
 
-  const handleSelect = useCallback((record: FindSysPageconfigDataPageRes) => {
+  const handleSelect = useCallback((record: PageListItem) => {
     setPageInfo(record);
   }, []);
 
@@ -35,7 +35,7 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
     };
   });
 
-  const columns = useMemo<ColumnsType<FindSysPageconfigDataPageRes>>(() => {
+  const columns = useMemo<ColumnsType<PageListItem>>(() => {
     return [
       {
         title: '页面名称',
@@ -51,7 +51,7 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
       },
       {
         title: '操作',
-        render: (record: FindSysPageconfigDataPageRes) => {
+        render: (record: PageListItem) => {
           if (pageInfo) {
             if (pageInfo.pageconfigDataId === record.pageconfigDataId) {
               return '已选择';

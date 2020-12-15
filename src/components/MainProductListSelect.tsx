@@ -1,13 +1,22 @@
-import React from 'react';
+import React, { useImperativeHandle, useRef } from 'react';
 import { Select } from 'antd';
-import { SelectProps } from 'antd/es/select';
+import { SelectProps, RefSelectProps } from 'antd/es/select';
 import useMainProductList from '@/hooks/useMainProductList';
 
 /** 主产品列表select */
-const MainProductListSelect: React.FC<SelectProps<number>> = () => {
+const MainProductListSelect: React.ForwardRefRenderFunction<RefSelectProps, SelectProps<number>> = (
+  props,
+  ref,
+) => {
+  const selectRef = useRef<RefSelectProps>(null);
   const mainProductList = useMainProductList();
+
+  useImperativeHandle(ref, () => {
+    return selectRef.current!;
+  });
+
   return (
-    <Select placeholder="全部">
+    <Select ref={selectRef} placeholder="全部" {...props}>
       {mainProductList.data!.map((item) => {
         return (
           <Select.Option value={item.mainProductId} key={item.mainProductId}>
@@ -19,4 +28,4 @@ const MainProductListSelect: React.FC<SelectProps<number>> = () => {
   );
 };
 
-export default MainProductListSelect;
+export default React.forwardRef(MainProductListSelect);

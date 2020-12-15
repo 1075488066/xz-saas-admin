@@ -1,6 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { Button } from 'antd';
-import { FindSysPageconfigDataPageRes } from '@/services/pageList';
+import { PageListItem } from '@/services/pageList';
 import SelectPageDialog, { SelectPageDialogRef } from './selectPageDialog';
 
 interface IProps {
@@ -9,7 +9,7 @@ interface IProps {
   value?: number;
   /** 页面名称 */
   pageconfigDataName?: string;
-  onChange?: (value: number, pageInfo: FindSysPageconfigDataPageRes) => void;
+  onChange?: (value: number, pageInfo: PageListItem) => void;
 }
 
 const SelectPageButton: React.FC<IProps> = ({
@@ -18,11 +18,11 @@ const SelectPageButton: React.FC<IProps> = ({
   disabled = false,
   onChange,
 }) => {
-  const [pageInfo, setPageInfo] = useState<FindSysPageconfigDataPageRes>();
+  const [pageInfo, setPageInfo] = useState<PageListItem>();
   const selectPageDialog = useRef<SelectPageDialogRef>(null);
 
   const handleChange = useCallback(
-    (_pageInfo: FindSysPageconfigDataPageRes) => {
+    (_pageInfo: PageListItem) => {
       setPageInfo(_pageInfo);
       if (onChange) {
         onChange(_pageInfo.pageconfigDataId, _pageInfo);

@@ -1,21 +1,19 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useCallback } from 'react';
 import { Table, Form, message, Switch } from 'antd';
+import { ColumnsType } from 'antd/es/table';
 import { PageContainer } from '@ant-design/pro-layout';
 import moment from 'moment';
 import { useAntdTable, useRequest } from 'ahooks';
 import {
-  TableListItem,
   findSysPageconfigDataPageForTable,
-  deletePage,
   updatePageStatus,
-  FindSysPageconfigDataPageParams,
+  PageListQueryForm,
+  PageListItem,
 } from '@/services/pageList';
 import QueryFrom from './components/QueryForm';
-import PageDetail from './components/PageDetail';
 
 const TableList = () => {
-  const pageDetail: any = useRef();
-  const [form] = Form.useForm<FindSysPageconfigDataPageParams>();
+  const [form] = Form.useForm<PageListQueryForm>();
   // 表格
   const { tableProps, search, refresh } = useAntdTable(findSysPageconfigDataPageForTable, {
     defaultPageSize: 10,
@@ -24,14 +22,6 @@ const TableList = () => {
       list: [],
     },
     form,
-  });
-  // 删除
-  const handleDeletePage = useRequest(deletePage, {
-    manual: true,
-    onSuccess: () => {
-      message.success('删除成功!');
-      refresh();
-    },
   });
 
   // 更新状态
@@ -44,14 +34,14 @@ const TableList = () => {
   });
 
   // 设置白名单
-  const handleSwitchChange = (e: boolean, pageId: number) => {
-    handleUpdatePage.run({ pageId, inWhiteList: e ? 1 : 0 });
-  };
-  const handleShowPageDetail = (record?: TableListItem) => {
-    pageDetail.current.open(record);
-  };
+  const handleSwitchChange = useCallback(
+    (e: boolean, pageconfigDataId: number) => {
+      handleUpdatePage.run({ pageconfigDataId, inWritelist: e ? 1 : 0 });
+    },
+    [handleUpdatePage],
+  );
 
-  const columns = useMemo(() => {
+  const columns = useMemo<ColumnsType<PageListItem>>(() => {
     return [
       {
         title: '页面名称',
@@ -68,60 +58,31 @@ const TableList = () => {
       {
         title: '是否白名单',
         dataIndex: 'inWritelist',
-        render: (text: number, record: any) => {
+        render: (inWritelist: number, record: PageListItem) => {
           return (
             <Switch
-              checked={text === 1}
-              onChange={(e) => {
-                handleSwitchChange(e, record.pageId);
-              }}
+              checked={inWritelist === 1}
+              onChange={(e) => handleSwitchChange(e, record.pageconfigDataId)}
             />
           );
         },
       },
-      // {
-      //   title: '操作人',
-      //   dataIndex: 'operUserName',
-      // },
+      {
+        title: '创建时间',
+        dataIndex: 'createDate',
+        render: (text: number) => moment(text).format('YYYY-MM-DD HH:mm:ss'),
+      },
       {
         title: '更新时间',
         dataIndex: 'updateDate',
         render: (text: number) => moment(text).format('YYYY-MM-DD HH:mm:ss'),
       },
-      // {
-      //   title: '操作',
-      //   fixed: 'right',
-      //   align: 'center',
-      //   dataIndex: 'pageId',
-      //   render: (text: number, record: TableListItem) => {
-      //     return (
-      //       <Space size={16}>
-      //         <a
-      //           onClick={() => {
-      //             handleShowPageDetail(record);
-      //           }}
-      //         >
-      //           编辑
-      //         </a>
-      //         <Popconfirm
-      //           title='确定要删除该页面吗?'
-      //           onConfirm={() => {
-      //             handleDeletePage.run({ pageId: text });
-      //           }}
-      //         >
-      //           <a>删除</a>
-      //         </Popconfirm>
-      //       </Space>
-      //     );
-      //   },
-      // },
-    ] as any;
-  }, []);
+    ];
+  }, [handleSwitchChange]);
+
   return (
     <PageContainer>
       <QueryFrom form={form} search={search} />
-      <PageDetail ref={pageDetail} onChange={refresh} />
-
       <Table
         columns={columns}
         rowKey="pageconfigDataId"

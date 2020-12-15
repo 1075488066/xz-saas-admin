@@ -16,7 +16,7 @@ import {
   findSysMainProductAppList,
 } from '@/services/authority';
 import { getIdentifier } from '@/utils/index';
-import { FindSysPageconfigDataPageRes } from '@/services/pageList';
+import { PageListItem } from '@/services/pageList';
 import { StoreValue } from '../../store';
 import MenusIcon from './MenusIcon';
 import SelectPageButton from './components/SelectPageButton';
@@ -67,7 +67,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   const [subProductInfo, setSubProductInfo] = useState<SubProductInfo>({} as SubProductInfo);
   // 当前选中的是主产品
   const currentIsMainProduct = useCurrentIsMainProduct({ state, dispatch });
-  const pageInfo = useRef<FindSysPageconfigDataPageRes>();
+  const pageInfo = useRef<PageListItem>();
 
   const subProductList = useRequest(findSysSubProductList, {
     manual: true,
@@ -106,7 +106,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   }, [isEdit, currentNode, subProductInfo, currentIsMainProduct]);
 
   const handleSelectPage = useCallback(
-    (value: number, _pageInfo: FindSysPageconfigDataPageRes) => {
+    (value: number, _pageInfo: PageListItem) => {
       pageInfo.current = _pageInfo;
       form.setFields([
         {

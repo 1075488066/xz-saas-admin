@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, useImperativeHandle } from 'react';
 import { message, Modal } from 'antd';
 import SelectPage, { SelectPageRef } from './SelectPage';
-import { FindSysPageconfigDataPageRes } from '@/services/pageList';
+import { PageListItem } from '@/services/pageList';
 
 export interface SelectPageDialogRef {
   open: () => void;
@@ -10,7 +10,7 @@ export interface SelectPageDialogRef {
 
 interface IProps {
   pageconfigDataId?: number;
-  onChange: (pageInfo: FindSysPageconfigDataPageRes) => void;
+  onChange: (pageInfo: PageListItem) => void;
 }
 
 const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IProps> = (

@@ -2,13 +2,9 @@ import React from 'react';
 import { Form, Input, Space, Button, Select } from 'antd';
 import { FormInstance } from 'antd/lib/form';
 import { SearchOutlined } from '@ant-design/icons';
-import { useRequest } from 'ahooks';
-import {
-  pageStatusList,
-  showSelectedList,
-  findSysMainProductList,
-  FindSysPageconfigDataPageParams,
-} from '@/services/pageList';
+import { pageStatusList, showSelectedList, PageListQueryForm } from '@/services/pageList';
+import { AhooksSearch } from '@/services/public';
+import MainProductListSelect from '@/components/MainProductListSelect';
 
 const renderOptions = (list: any, id = 'id', name = 'name') => {
   return list.map((d: any, i: number) => {
@@ -21,21 +17,11 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
 };
 
 interface IProps {
-  form: FormInstance<FindSysPageconfigDataPageParams>;
-  search: {
-    type: 'simple' | 'advance';
-    changeType: () => void;
-    submit: () => void;
-    reset: () => void;
-  };
+  form: FormInstance<PageListQueryForm>;
+  search: AhooksSearch;
 }
 
 const QueryFrom: React.FC<IProps> = ({ form, search }) => {
-  const mainProductList = useRequest(findSysMainProductList, {
-    initialData: [],
-    formatResult: (res) => res.data,
-  });
-
   return (
     <div className="query-form-container">
       <Form layout="inline" form={form}>
@@ -43,9 +29,7 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
           <Input placeholder="请输入页面名称或路径或识别码" />
         </Form.Item>
         <Form.Item label="所属产品" name="mainProductId">
-          <Select placeholder="全部">
-            {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
-          </Select>
+          <MainProductListSelect />
         </Form.Item>
         <Form.Item label="是否白名单" name="inWritelist">
           <Select placeholder="全部">{renderOptions(pageStatusList)}</Select>

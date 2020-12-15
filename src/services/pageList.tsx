@@ -1,4 +1,4 @@
-import { fetchGet, get, post } from '@/utils/request';
+import { fetchGet, fetchPost, get, post } from '@/utils/request';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
 import { PageParams, PageRes } from './public';
 
@@ -32,8 +32,8 @@ export interface PageIdParams {
 }
 
 export interface UpdatePageStatusParams {
-  pageId: number;
-  inWhiteList: number;
+  pageconfigDataId: number;
+  inWritelist: number;
 }
 
 export interface AddPageParams {
@@ -70,7 +70,7 @@ export const deletePage = (params: PageIdParams) =>
 
 // 设置白名单
 export const updatePageStatus = (params: UpdatePageStatusParams) =>
-  post('/saasoperation/sysFrontPage/updateSysFrontPageWhite', params);
+  fetchPost('/saasoperation/sysPageconfigData/updateSysPageconfigData', params);
 
 // 添加
 export const addPage = (params: AddPageParams) =>
@@ -107,7 +107,7 @@ export const showSelectedList = [
   },
 ];
 
-export interface FindSysPageconfigDataPageParams {
+export interface PageListQueryForm {
   /** 搜索关键字 */
   key?: string;
   /** 主产品id */
@@ -118,11 +118,9 @@ export interface FindSysPageconfigDataPageParams {
   isShowSelected?: 0 | 1;
 }
 
-export interface FindSysPageconfigDataPageParamsWithPageParams
-  extends FindSysPageconfigDataPageParams,
-    PageParams {}
+export interface PageListQueryFormWithPageParams extends PageListQueryForm, PageParams {}
 
-export interface FindSysPageconfigDataPageRes {
+export interface PageListItem {
   /** id */
   pageconfigDataId: number;
   /** 主产品id */
@@ -144,15 +142,15 @@ export interface FindSysPageconfigDataPageRes {
 }
 
 // 查询页面列表
-export const findSysPageconfigDataPage = (params: FindSysPageconfigDataPageParamsWithPageParams) =>
-  fetchGet<PageRes<FindSysPageconfigDataPageRes>>(
+export const findSysPageconfigDataPage = (params: PageListQueryFormWithPageParams) =>
+  fetchGet<PageRes<PageListItem>>(
     '/saasoperation/sysPageconfigData/findSysPageconfigDataPage',
     params,
   );
 
 export const findSysPageconfigDataPageForTable = (
   { current, pageSize }: PaginatedParams[0],
-  formData: FindSysPageconfigDataPageParams,
+  formData: PageListQueryForm,
 ) => {
   return findSysPageconfigDataPage({ currentPage: current, pageSize, ...formData }).then((res) => {
     return {

@@ -139,6 +139,11 @@ export enum IsEnableEnum {
   Yes = 1,
 }
 
+export enum FlagEnum {
+  NO = 0,
+  YES = 1,
+}
+
 export interface ConfigDataItem {
   /** 数据文件名称 */
   pageconfigDataName: string;
@@ -158,6 +163,8 @@ export interface ConfigDataItem {
   createDate: number;
   /** 目前是否使用 0否1是 */
   isEnable: IsEnableEnum;
+  /** 是否可以切换 1-标识可以切换 0-不可以切换 */
+  flag: FlagEnum;
 }
 
 interface UpdatePageDataInfoParams {

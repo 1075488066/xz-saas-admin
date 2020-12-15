@@ -13,6 +13,7 @@ import {
   ConfigDataQueryFrom,
   DiffData,
   IsEnableEnum,
+  FlagEnum,
 } from '@/services/configData';
 import QueryFrom from './components/QueryForm';
 
@@ -47,11 +48,14 @@ const TableList = () => {
   });
 
   /** 切换 */
-  const handleTaggle = useCallback((record: ConfigDataItem) => {
-    updatePageDataInfoRes.run({
-      dataVerId: record.pageconfigDataVerId,
-    });
-  }, []);
+  const handleTaggle = useCallback(
+    (record: ConfigDataItem) => {
+      updatePageDataInfoRes.run({
+        dataVerId: record.pageconfigDataVerId,
+      });
+    },
+    [updatePageDataInfoRes],
+  );
 
   /** 前往添加 */
   const handleGoAdd = useCallback(() => {
@@ -150,7 +154,7 @@ const TableList = () => {
           <Button type="link">使用中</Button>
         ) : (
           <Button
-            disabled={!(index === 0 && record.isEnable === IsEnableEnum.No)}
+            disabled={record.flag !== FlagEnum.YES}
             type="primary"
             onClick={() => handleTaggle(record)}
           >

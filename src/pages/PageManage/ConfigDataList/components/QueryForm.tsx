@@ -20,7 +20,7 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
         </Form.Item>
         <Form.Item className="query-buttons">
           <Space size={16}>
-            <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
+            <Button type="primary" icon={<SearchOutlined />} onClick={search.submit}>
               查询
             </Button>
             <Button onClick={() => search.reset()}>重置</Button>

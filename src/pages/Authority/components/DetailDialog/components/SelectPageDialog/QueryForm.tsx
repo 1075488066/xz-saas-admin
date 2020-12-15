@@ -2,10 +2,10 @@ import React from 'react';
 import { Form, Input, Select, Button } from 'antd';
 import { FormInstance } from 'antd/es/form';
 import { useRequest } from 'ahooks';
-import { FindSysPageconfigDataPageParams, findSysMainProductList } from '@/services/pageList';
+import { PageListQueryForm, findSysMainProductList } from '@/services/pageList';
 
 interface IProps {
-  form: FormInstance<FindSysPageconfigDataPageParams>;
+  form: FormInstance<PageListQueryForm>;
   search: {
     type: 'simple' | 'advance';
     changeType: () => void;
