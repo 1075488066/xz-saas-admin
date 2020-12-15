@@ -11,10 +11,7 @@ import './index.less';
 const Authority = () => {
   const [state, dispatch] = useReducer(reducer, initState);
   const headerContentRef = useRef<HeaderContentRef>(null);
-
   const currentIsFuncNode = useCurrentIsFuncNode({ state, dispatch });
-
-  console.log(state);
 
   return (
     <div className="authority-page">

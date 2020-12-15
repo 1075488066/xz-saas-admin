@@ -264,7 +264,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
             ? item.authFeaturesName
             : currentProduct.mainProductName,
         mainProductName: currentProduct.mainProductName || null,
-        pathSubProductId: currentNode.pathSubProductId,
+        pathSubProductId: currentNode.pathSubProductId || currentNode.subProductId,
         authFeaturesName: currentNode.authFeaturesName,
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
@@ -368,7 +368,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           <Input.Group compact>
             {!!pathInfo.pathSubProductId && (
               <Form.Item name="pathSubProductId" noStyle valuePropName="checked">
-                <Checkbox value={pathInfo.pathSubProductId} disabled>
+                <Checkbox value={pathInfo.pathSubProductId} disabled style={{ lineHeight: '32px' }}>
                   {pathInfo.subProductWord}
                 </Checkbox>
               </Form.Item>

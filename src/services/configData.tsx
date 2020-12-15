@@ -101,7 +101,7 @@ export interface AddPageConfigDataParams {
   /** 主产品id */
   mainProductId: number;
   /** 版本号 */
-  pageconfigDataVerNumber: string;
+  pageconfigDataVerNumber: number;
   /** 数据文件名称 */
   pageconfigDataName: string;
   /** 老版本id */

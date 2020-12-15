@@ -153,10 +153,15 @@ export const deleteSysAuthFeaturesPage = (params: { authFeaturesPageId: number }
 // 递归添加字段 用于Tree组件使用
 export const mapTree = (data: any, parent?: any) => {
   data.forEach((items: any) => {
-    items.key = items.authFeaturesId || items.authFeaturesName;
-    items.title = items.authFeaturesId
-      ? items.authFeaturesName
-      : `未配置（${items.authFeaturesName}）`;
+    items.key = items.authFeaturesId || items.pageconfigFuncName;
+    /** 未配置 */
+    if (!items.authFeaturesId) {
+      items.title = `未配置（${items.pageconfigFuncName}）`;
+    } else if (items.authFeaturesType === 4) {
+      items.title = `${items.authFeaturesName}（${items.pageconfigFuncName}）`;
+    } else {
+      items.title = items.authFeaturesName;
+    }
     items.children = items.sysAuthFeaturesQueryVos;
     items.$parentNode = parent;
     delete items.sysAuthFeaturesQueryVos;

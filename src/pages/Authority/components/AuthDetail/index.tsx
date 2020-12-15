@@ -38,8 +38,6 @@ const renderOptions = (list: any, id = 'id', name = 'name') => {
 
 const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   const { currentNode, currentProduct, authTree } = state;
-  console.log(33, state);
-
   const [form] = Form.useForm();
 
   const isShowMenusIcon = useMemo(() => {
@@ -165,7 +163,11 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
               <Input.Group compact>
                 {!!currentNode.pathSubProductId && (
                   <Form.Item name="pathSubProductId" noStyle valuePropName="checked">
-                    <Checkbox value={currentNode.pathSubProductId} disabled>
+                    <Checkbox
+                      value={currentNode.pathSubProductId}
+                      disabled
+                      style={{ lineHeight: '32px' }}
+                    >
                       {currentNode.subProductWord}
                     </Checkbox>
                   </Form.Item>

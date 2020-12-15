@@ -1,6 +1,6 @@
 import React, { useCallback, useState, useMemo } from 'react';
 import { useHistory } from 'umi';
-import { Form, Input, Button, message, Card } from 'antd';
+import { Form, Input, InputNumber, Button, message, Card } from 'antd';
 import { useRequest } from 'ahooks';
 import {
   selectLatePageData,
@@ -343,7 +343,7 @@ const ProductDetail: React.FC = () => {
           name="pageconfigDataVerNumber"
           rules={[{ required: true, message: '版本' }]}
         >
-          <Input disabled={!noDiff} placeholder="请输入版本" />
+          <InputNumber style={{ width: 217 }} disabled={!noDiff} placeholder="请输入版本" />
         </Form.Item>
         <Form.Item
           label="所属产品"
