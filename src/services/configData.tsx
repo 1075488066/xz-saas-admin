@@ -71,7 +71,7 @@ export interface SelectLatePageDataRes extends ConfigData {
   dataVerId: number;
 }
 // 表单字段
-export interface FormValues
+export interface ConfigDataFormValues
   extends Pick<
     AddPageConfigDataParams,
     'pageconfigDataName' | 'pageconfigDataVerNumber' | 'mainProductId'
@@ -111,19 +111,19 @@ export interface AddPageConfigDataParams {
 export const addPageConfigData = (params: AddPageConfigDataParams) =>
   fetchPost('/saasoperation/sysPageconfigData/addPageConfigData', params);
 
-export interface TableQueryFrom {
+export interface ConfigDataQueryFrom {
   mainProductId?: number;
 }
 
-interface SelectPageDataListParams extends TableQueryFrom, PageParams {}
+interface SelectPageDataListParams extends ConfigDataQueryFrom, PageParams {}
 
 // 查询数据文件列表
 export const selectPageDataList = (params: SelectPageDataListParams) =>
-  fetchGet<PageRes<TableListItem>>('/saasoperation/sysPageconfigData/selectPageDataList', params);
+  fetchGet<PageRes<ConfigDataItem>>('/saasoperation/sysPageconfigData/selectPageDataList', params);
 
 export const selectPageDataListForTable = (
   { current, pageSize }: PaginatedParams[0],
-  formData: TableQueryFrom,
+  formData: ConfigDataQueryFrom,
 ) => {
   return selectPageDataList({ currentPage: current, pageSize, ...formData }).then((res) => {
     return {
@@ -133,12 +133,13 @@ export const selectPageDataListForTable = (
   });
 };
 
+/** 目前是否使用 0否1是 */
 export enum IsEnableEnum {
   No = 0,
   Yes = 1,
 }
 
-export interface TableListItem {
+export interface ConfigDataItem {
   /** 数据文件名称 */
   pageconfigDataName: string;
   /** 主产品id */
@@ -163,6 +164,10 @@ interface UpdatePageDataInfoParams {
   dataVerId: number;
 }
 
+interface UpdatePageDataInfoRes {
+  data?: any;
+}
+
 // 切换版本
 export const updatePageDataInfo = (params: UpdatePageDataInfoParams) =>
-  fetchGet('/saasoperation/sysPageconfigData/updatePageDataInfo', params);
+  fetchGet<UpdatePageDataInfoRes>('/saasoperation/sysPageconfigData/updatePageDataInfo', params);

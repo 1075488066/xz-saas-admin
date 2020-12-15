@@ -1,18 +1,18 @@
 import React, { useCallback, useState, useMemo } from 'react';
 import { useHistory } from 'umi';
-import { Form, Input, Button, message, Select, Card } from 'antd';
+import { Form, Input, Button, message, Card } from 'antd';
 import { useRequest } from 'ahooks';
-import { findSysMainProductList } from '@/services/productList';
 import {
-  FormValues,
+  selectLatePageData,
+  addPageConfigData,
+  ConfigDataFormValues,
   SelectLatePageDataRes,
   PageData,
   FuncData,
   ConfigData,
   DiffData,
-  selectLatePageData,
-  addPageConfigData,
 } from '@/services/configData';
+import MainProductListSelect from '@/components/MainProductListSelect';
 import styles from './index.module.less';
 
 const layout = {
@@ -37,16 +37,7 @@ const textAreaLayout = {
   },
 };
 
-const renderOptions = (list: any, id = 'id', name = 'name') => {
-  return list.map((d: any, i: number) => {
-    return (
-      <Select.Option value={d[id]} key={i}>
-        {d[name]}
-      </Select.Option>
-    );
-  });
-};
-
+/** 渲染比对列表 */
 const renderDd = (name: string, list: DiffData[]) => {
   return (
     <Card>
@@ -65,6 +56,7 @@ const renderDd = (name: string, list: DiffData[]) => {
   );
 };
 
+/** 将configData转换成json并且校验数据格式正确性 */
 const convertConfigData = (configData: string) => {
   let configDataJson: ConfigData;
   try {
@@ -243,7 +235,7 @@ const diff = (newData: ConfigData, oldData: ConfigData): DiffData[] => {
 };
 
 const ProductDetail: React.FC = () => {
-  const [form] = Form.useForm<FormValues>();
+  const [form] = Form.useForm<ConfigDataFormValues>();
   const history = useHistory();
   const [diffList, setDiffList] = useState<DiffData[]>([]);
 
@@ -251,12 +243,6 @@ const ProductDetail: React.FC = () => {
   const noDiff = useMemo(() => {
     return !diffList || !diffList.length;
   }, [diffList]);
-
-  // 加载主产品下拉框数据
-  const findSysMainProductListRes = useRequest(findSysMainProductList, {
-    initialData: [],
-    formatResult: (res) => res.data,
-  });
 
   // 添加
   const addPageConfigDataRes = useRequest(addPageConfigData, {
@@ -274,7 +260,7 @@ const ProductDetail: React.FC = () => {
   });
 
   // 提交
-  const onFinish = (values: FormValues) => {
+  const onFinish = (values: ConfigDataFormValues) => {
     if (noDiff) {
       message.error('没有检测到差异数据');
       return;
@@ -317,9 +303,7 @@ const ProductDetail: React.FC = () => {
         oldConfigData = {} as SelectLatePageDataRes;
       }
       try {
-        let list = diff(configData, oldConfigData);
-        console.log(list);
-        setDiffList(list);
+        setDiffList(diff(configData, oldConfigData));
       } catch (e) {
         // e
       }
@@ -366,9 +350,7 @@ const ProductDetail: React.FC = () => {
           name="mainProductId"
           rules={[{ required: true, message: '请选择所属产品' }]}
         >
-          <Select disabled={!noDiff} placeholder="请选择所属产品">
-            {renderOptions(findSysMainProductListRes.data, 'mainProductId', 'mainProductName')}
-          </Select>
+          <MainProductListSelect disabled={!noDiff} placeholder="请选择所属产品" />
         </Form.Item>
         <Form.Item
           {...textAreaLayout}

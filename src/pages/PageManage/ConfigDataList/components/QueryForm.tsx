@@ -1,45 +1,22 @@
 import React from 'react';
-import { Form, Space, Button, Select } from 'antd';
+import { Form, Space, Button } from 'antd';
 import { FormInstance } from 'antd/lib/form';
 import { SearchOutlined } from '@ant-design/icons';
-import { useRequest } from 'ahooks';
-import { findSysMainProductList } from '@/services/pageList';
-import { TableQueryFrom } from '@/services/configData';
-
-const renderOptions = (list: any, id = 'id', name = 'name') => {
-  return list.map((d: any, i: number) => {
-    return (
-      <Select.Option value={d[id]} key={i}>
-        {d[name]}
-      </Select.Option>
-    );
-  });
-};
+import MainProductListSelect from '@/components/MainProductListSelect';
+import { ConfigDataQueryFrom } from '@/services/configData';
+import { AhooksSearch } from '@/services/public';
 
 interface IProps {
-  form: FormInstance<TableQueryFrom>;
-  search: {
-    type: 'simple' | 'advance';
-    changeType: () => void;
-    submit: () => void;
-    reset: () => void;
-  };
+  form: FormInstance<ConfigDataQueryFrom>;
+  search: AhooksSearch;
 }
 
 const QueryFrom: React.FC<IProps> = ({ form, search }) => {
-  // 加载产品列表
-  const mainProductList = useRequest(findSysMainProductList, {
-    initialData: [],
-    formatResult: (res) => res.data,
-  });
-
   return (
     <div className="query-form-container">
       <Form layout="inline" form={form}>
         <Form.Item label="所属产品" name="mainProductId">
-          <Select placeholder="全部">
-            {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
-          </Select>
+          <MainProductListSelect />
         </Form.Item>
         <Form.Item className="query-buttons">
           <Space size={16}>

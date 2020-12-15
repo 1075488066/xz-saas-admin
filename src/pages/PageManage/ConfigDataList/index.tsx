@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { Table, Form, Button, Tooltip, Tag, message } from 'antd';
+import { Table, Form, Button, Popover, Tag, message } from 'antd';
 import { ColumnsType } from 'antd/es/table';
 import { history } from 'umi';
 import { PlusOutlined } from '@ant-design/icons';
@@ -8,22 +8,27 @@ import moment from 'moment';
 import { useAntdTable, useRequest } from 'ahooks';
 import {
   selectPageDataListForTable,
-  TableListItem,
-  TableQueryFrom,
+  updatePageDataInfo,
+  ConfigDataItem,
+  ConfigDataQueryFrom,
   DiffData,
   IsEnableEnum,
-  updatePageDataInfo,
 } from '@/services/configData';
 import QueryFrom from './components/QueryForm';
 
-const genDiffStr = (list: DiffData[]) => {
+/** 生成差异字符串 */
+const genDiffStr = (list: DiffData[], color: string) => {
   return list.map((it) => {
-    return `${it.pageconfigDataName}(${it.pageconfigDataWord});`;
+    return (
+      <Tag color={color} key={it.pageconfigDataWord}>
+        {it.pageconfigDataName}({it.pageconfigDataWord})
+      </Tag>
+    );
   });
 };
 
 const TableList = () => {
-  const [form] = Form.useForm<TableQueryFrom>();
+  const [form] = Form.useForm<ConfigDataQueryFrom>();
 
   // 表格
   const selectPageDataListRes = useAntdTable(selectPageDataListForTable, {
@@ -36,18 +41,24 @@ const TableList = () => {
     manual: true,
     onSuccess: () => {
       message.success('切换成功!');
-      // 重新加载数据
-      selectPageDataListRes.search.submit();
+      /** 重新加载数据 */
+      selectPageDataListRes.refresh();
     },
   });
 
-  const handleTaggle = useCallback((record: TableListItem) => {
+  /** 切换 */
+  const handleTaggle = useCallback((record: ConfigDataItem) => {
     updatePageDataInfoRes.run({
       dataVerId: record.pageconfigDataVerId,
     });
   }, []);
 
-  const columns: ColumnsType<TableListItem> = [
+  /** 前往添加 */
+  const handleGoAdd = useCallback(() => {
+    history.push('/pageManage/configDataDetail');
+  }, []);
+
+  const columns: ColumnsType<ConfigDataItem> = [
     {
       title: '数据文件名',
       dataIndex: 'pageconfigDataName',
@@ -71,21 +82,27 @@ const TableList = () => {
       title: '内容比对',
       dataIndex: 'diffDataList',
       render: (diffDataList: DiffData[]) => {
+        /** 添加的页面列表 */
         const addPageList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 0 && it.pageconfigDataType === 1,
         );
+        /** 更新的页面列表 */
         const updatePageList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 1 && it.pageconfigDataType === 1,
         );
+        /** 删除的页面列表 */
         const delPageList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 2 && it.pageconfigDataType === 1,
         );
+        /** 添加的功能列表 */
         const addFuncList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 0 && it.pageconfigDataType === 2,
         );
+        /** 更新的功能列表 */
         const updateFuncList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 1 && it.pageconfigDataType === 2,
         );
+        /** 删除的功能列表 */
         const delFuncList = diffDataList.filter(
           (it) => it.pageconfigDataVerDifferentType === 2 && it.pageconfigDataType === 1,
         );
@@ -93,34 +110,34 @@ const TableList = () => {
         return (
           <div>
             {!!addPageList.length && (
-              <Tooltip placement="top" title={genDiffStr(addPageList)}>
+              <Popover content={genDiffStr(addPageList, 'blue')}>
                 <Tag color="blue">新增{addPageList.length}个页面</Tag>
-              </Tooltip>
+              </Popover>
             )}
             {!!updatePageList.length && (
-              <Tooltip placement="top" title={genDiffStr(updatePageList)}>
+              <Popover content={genDiffStr(updatePageList, 'gold')}>
                 <Tag color="gold">修改{updatePageList.length}个页面</Tag>
-              </Tooltip>
+              </Popover>
             )}
             {!!delPageList.length && (
-              <Tooltip placement="top" title={genDiffStr(delPageList)}>
+              <Popover content={genDiffStr(delPageList, 'red')}>
                 <Tag color="red">删除{delPageList.length}个页面</Tag>
-              </Tooltip>
+              </Popover>
             )}
             {!!addFuncList.length && (
-              <Tooltip placement="top" title={genDiffStr(addFuncList)}>
+              <Popover content={genDiffStr(addFuncList, 'blue')}>
                 <Tag color="blue">新增{addFuncList.length}个功能</Tag>
-              </Tooltip>
+              </Popover>
             )}
             {!!updateFuncList.length && (
-              <Tooltip placement="top" title={genDiffStr(updateFuncList)}>
+              <Popover content={genDiffStr(updateFuncList, 'gold')}>
                 <Tag color="gold">修改{updateFuncList.length}个功能</Tag>
-              </Tooltip>
+              </Popover>
             )}
             {!!delFuncList.length && (
-              <Tooltip placement="top" title={genDiffStr(delFuncList)}>
+              <Popover content={genDiffStr(delFuncList, 'red')}>
                 <Tag color="red">删除{delFuncList.length}个功能</Tag>
-              </Tooltip>
+              </Popover>
             )}
           </div>
         );
@@ -143,10 +160,6 @@ const TableList = () => {
       },
     },
   ];
-
-  const handleGoAdd = useCallback(() => {
-    history.push('/pageManage/configDataDetail');
-  }, []);
 
   return (
     <PageContainer>

@@ -161,3 +161,14 @@ export const findSysPageconfigDataPageForTable = (
     };
   });
 };
+
+/** 主产品信息 */
+export interface MainProduct {
+  mainProductId: number;
+  mainProductName: string;
+}
+
+/** 查询主产品列表 */
+export const findSysMainProductListNew = () => {
+  return fetchGet<MainProduct[]>('/saasoperation/sysMainProduct/findSysMainProductList');
+};

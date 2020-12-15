@@ -12,3 +12,10 @@ export interface PageRes<T> {
   /** 记录列表 */
   records: T[];
 }
+
+export interface AhooksSearch {
+  type: 'simple' | 'advance';
+  changeType: () => void;
+  submit: () => void;
+  reset: () => void;
+}
