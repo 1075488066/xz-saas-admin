@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, useImperativeHandle } from 'react';
 import { message, Modal } from 'antd';
-import SelectPage, { SelectPageRef } from './SelectPage';
 import { PageListItem } from '@/services/pageList';
+import SelectPage, { SelectPageRef } from './SelectPage';
 
 export interface SelectPageDialogRef {
   open: () => void;

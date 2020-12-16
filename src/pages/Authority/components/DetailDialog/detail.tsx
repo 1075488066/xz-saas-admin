@@ -267,6 +267,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
             : currentProduct.mainProductName,
         mainProductName: currentProduct.mainProductName || null,
         pathSubProductId: currentNode.pathSubProductId || currentNode.subProductId,
+        pageconfigDataId: currentNode.pageconfigDataId,
         authFeaturesName: currentNode.authFeaturesName,
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
