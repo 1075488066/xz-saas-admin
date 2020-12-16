@@ -74,33 +74,38 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
   }, [handleSelect, pageInfo, pageconfigDataId]);
 
   // 表格
-  const { tableProps, search } = useAntdTable(findSysPageconfigDataPageForTable, {
-    defaultParams: [
-      { current: 1, pageSize: 9999 },
-      {
-        mainProductId,
+  const { tableProps, search } = useAntdTable(
+    (pageParams, formData) =>
+      findSysPageconfigDataPageForTable(pageParams, { ...formData, mainProductId }),
+    {
+      defaultParams: [{ current: 1, pageSize: 9999 }],
+      form,
+      initialData: {
+        total: 0,
+        list: [],
       },
-    ],
-    form,
-    initialData: {
-      total: 0,
-      list: [],
+      onSuccess: (data) => {
+        if (!pageInfo && pageconfigDataId) {
+          data.list.forEach((item: any) => {
+            if (item.pageconfigDataId === pageconfigDataId) {
+              setPageInfo(item);
+            }
+          });
+        }
+      },
     },
-    onSuccess: (data) => {
-      if (!pageInfo && pageconfigDataId) {
-        data.list.forEach((item: any) => {
-          if (item.pageconfigDataId === pageconfigDataId) {
-            setPageInfo(item);
-          }
-        });
-      }
-    },
-  });
+  );
 
   return (
     <div>
       <QueryForm form={form} search={search} />
-      <Table rowKey="pageconfigDataId" columns={columns} {...tableProps} />
+      <Table
+        rowKey="pageconfigDataId"
+        scroll={{ y: 490 }}
+        columns={columns}
+        {...tableProps}
+        pagination={false}
+      />
     </div>
   );
 };

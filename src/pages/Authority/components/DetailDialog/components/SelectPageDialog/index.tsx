@@ -16,7 +16,7 @@ interface IProps {
 }
 
 const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IProps> = (
-  { pageconfigDataId, onChange },
+  { pageconfigDataId, mainProductId, onChange },
   ref,
 ) => {
   const [visible, setVisible] = useState(false);
@@ -48,7 +48,7 @@ const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IPro
       onCancel={() => setVisible(false)}
       width={960}
       bodyStyle={{
-        height: '624px',
+        height: 624,
       }}
       maskClosable={false}
       destroyOnClose

@@ -1,8 +1,7 @@
 import React from 'react';
-import { Form, Input, Select, Button } from 'antd';
+import { Form, Input, Button } from 'antd';
 import { FormInstance } from 'antd/es/form';
-import { useRequest } from 'ahooks';
-import { PageListQueryForm, findSysMainProductList } from '@/services/pageList';
+import { PageListQueryForm } from '@/services/pageList';
 
 interface IProps {
   form: FormInstance<PageListQueryForm>;

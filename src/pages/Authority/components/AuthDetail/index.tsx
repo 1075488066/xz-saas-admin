@@ -178,7 +178,11 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
                   noStyle
                   rules={[{ required: true, message: '请选择' }]}
                 >
-                  <SelectPageButton disabled pageconfigDataName={currentNode.pageconfigDataName} />
+                  <SelectPageButton
+                    mainProductId={currentProduct.mainProductId}
+                    disabled
+                    pageconfigDataName={currentNode.pageconfigDataName}
+                  />
                 </Form.Item>
               </Input.Group>
             </Form.Item>

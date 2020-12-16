@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { Button } from 'antd';
 import { PageListItem } from '@/services/pageList';
-import SelectPageDialog, { SelectPageDialogRef } from './selectPageDialog';
+import SelectPageDialog, { SelectPageDialogRef } from './SelectPageDialog/index';
 
 interface IProps {
   disabled?: boolean;
@@ -17,6 +17,7 @@ interface IProps {
 const SelectPageButton: React.FC<IProps> = ({
   value,
   pageconfigDataName,
+  mainProductId,
   disabled = false,
   onChange,
 }) => {
