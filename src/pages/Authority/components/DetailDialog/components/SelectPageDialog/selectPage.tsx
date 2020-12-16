@@ -17,10 +17,12 @@ interface IProps {
   pageconfigDataId?: number;
   /** 主产品id */
   mainProductId: number;
+  /** 子产品id */
+  subProductId: number;
 }
 
 const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = (
-  { pageconfigDataId, mainProductId },
+  { pageconfigDataId, mainProductId, subProductId },
   ref,
 ) => {
   const [form] = Form.useForm<PageListQueryForm>();
@@ -76,7 +78,7 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
   // 表格
   const { tableProps, search } = useAntdTable(
     (pageParams, formData) =>
-      findSysPageconfigDataPageForTable(pageParams, { ...formData, mainProductId }),
+      findSysPageconfigDataPageForTable(pageParams, { ...formData, mainProductId, subProductId }),
     {
       defaultParams: [{ current: 1, pageSize: 9999 }],
       form,
@@ -98,7 +100,7 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
 
   return (
     <div>
-      <QueryForm form={form} search={search} />
+      <QueryForm form={form} search={search} subProductId={subProductId} />
       <Table
         rowKey="pageconfigDataId"
         scroll={{ y: 490 }}

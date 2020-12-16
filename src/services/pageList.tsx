@@ -112,6 +112,8 @@ export interface PageListQueryForm {
   key?: string;
   /** 主产品id */
   mainProductId?: number;
+  /** 子产品id */
+  subProductId?: number;
   /** 是否白名单 0否 1是 */
   inWritelist?: 0 | 1;
   /** 是否展示已选择 0否 1是（默认值0） */

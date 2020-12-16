@@ -31,15 +31,15 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
     <div className="query-form-container">
       <Form layout="inline" form={form}>
         <Form.Item label="功能搜索" name="funcParam">
-          <Input placeholder="请输入功能名称或识别码" />
+          <Input placeholder="请输入功能名称或识别码" allowClear />
         </Form.Item>
         <Form.Item label="所属产品" name="mainProductId">
-          <Select placeholder="全部">
+          <Select placeholder="全部" allowClear>
             {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
           </Select>
         </Form.Item>
         <Form.Item label="所属页面" name="pageParam">
-          <Input placeholder="请输入页面名称或路径或识别码" />
+          <Input placeholder="请输入页面名称或路径或识别码" allowClear />
         </Form.Item>
         <Form.Item className="query-buttons">
           <Space size={16}>

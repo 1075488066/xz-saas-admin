@@ -11,6 +11,8 @@ interface IProps {
   pageconfigDataName?: string;
   /** 主产品id */
   mainProductId: number;
+  /** 子产品id */
+  subProductId: number;
   onChange?: (value: number, pageInfo: PageListItem) => void;
 }
 
@@ -18,6 +20,7 @@ const SelectPageButton: React.FC<IProps> = ({
   value,
   pageconfigDataName,
   mainProductId,
+  subProductId,
   disabled = false,
   onChange,
 }) => {
@@ -43,6 +46,7 @@ const SelectPageButton: React.FC<IProps> = ({
         ref={selectPageDialog}
         pageconfigDataId={value}
         mainProductId={mainProductId}
+        subProductId={subProductId}
         onChange={handleChange}
       />
     </>

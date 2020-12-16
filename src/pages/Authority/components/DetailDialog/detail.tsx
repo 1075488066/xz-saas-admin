@@ -383,6 +383,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
             >
               <SelectPageButton
                 mainProductId={currentProduct.mainProductId}
+                subProductId={pathInfo.pathSubProductId}
                 pageconfigDataName={isEdit ? currentNode.pageconfigDataName : null}
                 onChange={handleSelectPage}
               />

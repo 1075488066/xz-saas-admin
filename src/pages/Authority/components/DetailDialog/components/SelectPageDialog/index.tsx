@@ -12,11 +12,13 @@ interface IProps {
   pageconfigDataId?: number;
   /** 主产品id */
   mainProductId: number;
+  /** 子产品id */
+  subProductId: number;
   onChange: (pageInfo: PageListItem) => void;
 }
 
 const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IProps> = (
-  { pageconfigDataId, mainProductId, onChange },
+  { pageconfigDataId, mainProductId, subProductId, onChange },
   ref,
 ) => {
   const [visible, setVisible] = useState(false);
@@ -57,6 +59,7 @@ const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IPro
         ref={selectPage}
         pageconfigDataId={pageconfigDataId}
         mainProductId={mainProductId}
+        subProductId={subProductId}
       />
     </Modal>
   );

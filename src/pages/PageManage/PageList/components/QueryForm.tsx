@@ -26,16 +26,20 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
     <div className="query-form-container">
       <Form layout="inline" form={form}>
         <Form.Item label="页面搜索" name="key">
-          <Input placeholder="请输入页面名称或路径或识别码" />
+          <Input placeholder="请输入页面名称或路径或识别码" allowClear />
         </Form.Item>
         <Form.Item label="所属产品" name="mainProductId">
-          <MainProductListSelect />
+          <MainProductListSelect allowClear />
         </Form.Item>
         <Form.Item label="是否白名单" name="inWritelist">
-          <Select placeholder="全部">{renderOptions(pageStatusList)}</Select>
+          <Select placeholder="全部" allowClear>
+            {renderOptions(pageStatusList)}
+          </Select>
         </Form.Item>
         <Form.Item label="已使用" name="isShowSelected">
-          <Select placeholder="全部">{renderOptions(showSelectedList)}</Select>
+          <Select placeholder="全部" allowClear>
+            {renderOptions(showSelectedList)}
+          </Select>
         </Form.Item>
         <Form.Item className="query-buttons">
           <Space size={16}>

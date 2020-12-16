@@ -16,7 +16,7 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
     <div className="query-form-container">
       <Form layout="inline" form={form}>
         <Form.Item label="所属产品" name="mainProductId">
-          <MainProductListSelect />
+          <MainProductListSelect allowClear />
         </Form.Item>
         <Form.Item className="query-buttons">
           <Space size={16}>
