@@ -108,7 +108,7 @@ const TableList = () => {
         );
         /** 删除的功能列表 */
         const delFuncList = diffDataList.filter(
-          (it) => it.pageconfigDataVerDifferentType === 2 && it.pageconfigDataType === 1,
+          (it) => it.pageconfigDataVerDifferentType === 2 && it.pageconfigDataType === 2,
         );
 
         return (
