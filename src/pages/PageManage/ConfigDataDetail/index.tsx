@@ -189,7 +189,7 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
         pageconfigDataName: nf.pageconfigFuncRecordName,
         pageconfigDataWord: nf.pageconfigFuncRecordWord,
       });
-    } else if (nf.pageconfigDataRecordWord !== of.pageconfigDataRecordWord) {
+    } else if (nf.pageconfigDataWord !== of.pageconfigDataWord) {
       // 异常数据：功能换了页面没有还识别码
       errorList.push(nf);
     } else if (nf.pageconfigFuncRecordName !== of.pageconfigFuncRecordName) {
@@ -203,15 +203,15 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
   });
 
   Object.keys(oldFuncMap).forEach((code) => {
-    const np = newFuncMap[code];
-    const op = oldFuncMap[code];
-    if (!np) {
+    const nf = newFuncMap[code];
+    const of = oldFuncMap[code];
+    if (!nf) {
       // 删除
       list.push({
         pageconfigDataVerDifferentType: 2,
         pageconfigDataType: 2,
-        pageconfigDataName: op.pageconfigFuncRecordName,
-        pageconfigDataWord: op.pageconfigFuncRecordWord,
+        pageconfigDataName: of.pageconfigFuncRecordName,
+        pageconfigDataWord: of.pageconfigFuncRecordWord,
       });
     }
   });

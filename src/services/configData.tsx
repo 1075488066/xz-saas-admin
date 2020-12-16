@@ -31,7 +31,7 @@ export interface FuncData {
   /** 功能名称 */
   pageconfigFuncRecordName: string;
   /** 页面识别码 */
-  pageconfigDataRecordWord: string;
+  pageconfigDataWord: string;
 }
 // 配置json
 export interface ConfigData {
