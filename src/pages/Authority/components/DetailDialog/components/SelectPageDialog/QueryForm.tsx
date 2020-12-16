@@ -17,13 +17,18 @@ interface IProps {
 
 const QueryForm: React.FC<IProps> = ({ subProductId, form, search }) => {
   return (
-    <Form form={form} layout="inline" style={{ marginBottom: 16 }}>
+    <Form
+      form={form}
+      layout="inline"
+      style={{ marginBottom: 16 }}
+      initialValues={{ isShowSelected: 0 }}
+    >
       <Form.Item name="key">
         <Input placeholder="请输入页面名称和路径或识别码" />
       </Form.Item>
       {!!subProductId && (
         <Form.Item label="展示已使用" name="isShowSelected">
-          <Select placeholder="全部" value={0} allowClear>
+          <Select placeholder="全部" allowClear>
             {/* /** 是否展示已选择 0否 1是（默认值0） isShowSelected?: 0 | 1; */}
             <Select.Option value={0}>否</Select.Option>
             <Select.Option value={1}>是</Select.Option>

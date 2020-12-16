@@ -48,6 +48,10 @@ const TableList = () => {
         dataIndex: 'pageconfigDataName',
       },
       {
+        title: '识别码',
+        dataIndex: 'pageconfigDataWord',
+      },
+      {
         title: '页面路径',
         dataIndex: 'pageconfigPath',
       },
