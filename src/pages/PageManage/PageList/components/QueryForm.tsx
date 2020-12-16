@@ -36,11 +36,11 @@ const QueryFrom: React.FC<IProps> = ({ form, search }) => {
             {renderOptions(pageStatusList)}
           </Select>
         </Form.Item>
-        <Form.Item label="已使用" name="isShowSelected">
+        {/* <Form.Item label="已使用" name="isShowSelected">
           <Select placeholder="全部" allowClear>
             {renderOptions(showSelectedList)}
           </Select>
-        </Form.Item>
+        </Form.Item> */}
         <Form.Item className="query-buttons">
           <Space size={16}>
             <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
