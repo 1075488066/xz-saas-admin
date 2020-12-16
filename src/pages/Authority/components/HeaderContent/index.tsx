@@ -28,7 +28,7 @@ const HeaderContent: React.ForwardRefRenderFunction<HeaderContentRef, any> = (
   { state, dispatch },
   ref,
 ) => {
-  const { currentNode, currentProduct } = state;
+  const { currentNode, currentProduct, isNoSet } = state;
   const detailDialog: any = useRef(null);
 
   // 加载主产品下拉列表
@@ -152,12 +152,13 @@ const HeaderContent: React.ForwardRefRenderFunction<HeaderContentRef, any> = (
         <Button disabled={disabledAdd} type="primary" onClick={handleAdd}>
           新增
         </Button>
-        {currentNode?.authFeaturesId && (
+        {/* 选中未设置功能菜单的情况下，currentNode是父级，这个时候需要隐藏编辑按钮 */}
+        {!!currentNode?.authFeaturesId && !isNoSet && (
           <Button type="primary" onClick={handleEdit}>
             编辑
           </Button>
         )}
-        {currentNode?.authFeaturesId && (
+        {!!currentNode?.authFeaturesId && (
           <Popconfirm onConfirm={handleDel} title="是否要删除此节点,不可恢复!">
             <Button>删除</Button>
           </Popconfirm>

@@ -69,6 +69,8 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   const currentIsMainProduct = useCurrentIsMainProduct({ state, dispatch });
   const pageInfo = useRef<PageListItem>();
 
+  console.log(currentNode);
+
   const subProductList = useRequest(findSysSubProductList, {
     manual: true,
     initialData: [],
@@ -237,7 +239,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   // 添加走这里
   const setAddParams = () => {
     const values = {
-      authFeaturesName: isNoSet ? noSetNode.authFeaturesName : '',
+      authFeaturesName: isNoSet ? noSetNode.pageconfigFuncName : '',
       authParentFeaturesId: currentNode.authFeaturesName || currentNode.mainProductName,
       pathSubProductId: currentNode.subProductId,
       // 当前菜单类型
@@ -311,8 +313,8 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
 
   /** 禁止选择权限类别 */
   const disabledAuthFeaturesType = useMemo(() => {
-    return isNoSet;
-  }, [isNoSet]);
+    return isNoSet || currentNode.pageconfigFuncId;
+  }, [currentNode.pageconfigFuncId, isNoSet]);
 
   return (
     <Form form={form} {...layout}>
@@ -380,6 +382,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
               rules={[{ required: true, message: '请选择' }]}
             >
               <SelectPageButton
+                mainProductId={currentProduct.mainProductId}
                 pageconfigDataName={isEdit ? currentNode.pageconfigDataName : null}
                 onChange={handleSelectPage}
               />

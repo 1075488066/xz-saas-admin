@@ -10,6 +10,8 @@ export interface SelectPageDialogRef {
 
 interface IProps {
   pageconfigDataId?: number;
+  /** 主产品id */
+  mainProductId: number;
   onChange: (pageInfo: PageListItem) => void;
 }
 
@@ -45,10 +47,17 @@ const SelectPageDialog: React.ForwardRefRenderFunction<SelectPageDialogRef, IPro
       onOk={handleOk}
       onCancel={() => setVisible(false)}
       width={960}
+      bodyStyle={{
+        height: '624px',
+      }}
       maskClosable={false}
       destroyOnClose
     >
-      <SelectPage ref={selectPage} pageconfigDataId={pageconfigDataId} />
+      <SelectPage
+        ref={selectPage}
+        pageconfigDataId={pageconfigDataId}
+        mainProductId={mainProductId}
+      />
     </Modal>
   );
 };

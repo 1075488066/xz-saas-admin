@@ -9,6 +9,8 @@ interface IProps {
   value?: number;
   /** 页面名称 */
   pageconfigDataName?: string;
+  /** 主产品id */
+  mainProductId: number;
   onChange?: (value: number, pageInfo: PageListItem) => void;
 }
 
@@ -36,7 +38,12 @@ const SelectPageButton: React.FC<IProps> = ({
       <Button disabled={disabled} onClick={() => selectPageDialog.current?.open()}>
         {pageInfo?.pageconfigDataName || pageconfigDataName || '选择页面'}
       </Button>
-      <SelectPageDialog ref={selectPageDialog} pageconfigDataId={value} onChange={handleChange} />
+      <SelectPageDialog
+        ref={selectPageDialog}
+        pageconfigDataId={value}
+        mainProductId={mainProductId}
+        onChange={handleChange}
+      />
     </>
   );
 };

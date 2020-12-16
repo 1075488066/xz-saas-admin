@@ -15,10 +15,12 @@ export interface SelectPageRef {
 
 interface IProps {
   pageconfigDataId?: number;
+  /** 主产品id */
+  mainProductId: number;
 }
 
 const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = (
-  { pageconfigDataId },
+  { pageconfigDataId, mainProductId },
   ref,
 ) => {
   const [form] = Form.useForm<PageListQueryForm>();
@@ -69,11 +71,16 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
         },
       },
     ];
-  }, [pageInfo]);
+  }, [handleSelect, pageInfo, pageconfigDataId]);
 
   // 表格
   const { tableProps, search } = useAntdTable(findSysPageconfigDataPageForTable, {
-    defaultPageSize: 9999,
+    defaultParams: [
+      { current: 1, pageSize: 9999 },
+      {
+        mainProductId,
+      },
+    ],
     form,
     initialData: {
       total: 0,

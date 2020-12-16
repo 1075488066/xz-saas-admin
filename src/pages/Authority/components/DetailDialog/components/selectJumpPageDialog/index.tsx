@@ -52,6 +52,9 @@ const SelectJumpPageDialog: React.ForwardRefRenderFunction<SelectJumpPageDialogR
       onOk={handleOk}
       onCancel={() => setVisible(false)}
       width={960}
+      bodyStyle={{
+        height: '624px',
+      }}
       maskClosable={false}
       destroyOnClose
     >

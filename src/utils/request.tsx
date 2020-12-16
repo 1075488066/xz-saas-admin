@@ -70,7 +70,7 @@ const fetchCallback = <T,>({
   reject,
 }: {
   res: PromiseResult<T>;
-  resolve: (value?: PromiseResult<T> | PromiseLike<PromiseResult<T>> | undefined) => void;
+  resolve: (value: PromiseResult<T> | PromiseLike<PromiseResult<T>>) => void;
   reject: (reason?: any) => void;
 }) => {
   if (Number(res.code) === 200) {
