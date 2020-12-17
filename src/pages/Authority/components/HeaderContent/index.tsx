@@ -149,16 +149,18 @@ const HeaderContent: React.ForwardRefRenderFunction<HeaderContentRef, any> = (
         >
           {renderOptions(mainProductList.data, 'mainProductId', 'mainProductName')}
         </Select>
-        <Button disabled={disabledAdd} type="primary" onClick={handleAdd}>
-          新增
-        </Button>
+        {!isNoSet && (
+          <Button disabled={disabledAdd} type="primary" onClick={handleAdd}>
+            新增
+          </Button>
+        )}
         {/* 选中未设置功能菜单的情况下，currentNode是父级，这个时候需要隐藏编辑按钮 */}
         {!!currentNode?.authFeaturesId && !isNoSet && (
           <Button type="primary" onClick={handleEdit}>
             编辑
           </Button>
         )}
-        {!!currentNode?.authFeaturesId && (
+        {!!currentNode?.authFeaturesId && !isNoSet && (
           <Popconfirm onConfirm={handleDel} title="是否要删除此节点,不可恢复!">
             <Button>删除</Button>
           </Popconfirm>

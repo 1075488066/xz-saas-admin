@@ -153,7 +153,7 @@ export const deleteSysAuthFeaturesPage = (params: { authFeaturesPageId: number }
 // 递归添加字段 用于Tree组件使用
 export const mapTree = (data: any, parent?: any) => {
   data.forEach((items: any) => {
-    items.key = items.authFeaturesId || items.pageconfigFuncName;
+    items.key = items.authFeaturesId || items.authFeaturesWord;
     /** 未配置 */
     if (!items.authFeaturesId) {
       items.title = `未配置（${items.pageconfigFuncName}）`;

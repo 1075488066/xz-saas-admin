@@ -189,13 +189,18 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     }
     // 其他递增1
     return [authFeaturesType + 1];
-  }, [currentNode]);
+  }, [currentNode, isEdit]);
 
-  // 当前节点如果是功能或者是修改  禁止修改层级
+  /** 编辑的时候并且有下级权限信息的时候无法编辑 */
   const isDisabledIsPage = useMemo(() => {
-    /* calcAuthFeaturesType.includes(4) || */
-    return isEdit && !isApp;
-  }, [currentNode, isEdit, isApp]);
+    return (
+      isEdit &&
+      currentNode.children &&
+      currentNode.children.some((child: any) => {
+        return !!child.authFeaturesId;
+      })
+    );
+  }, [currentNode.children, isEdit]);
 
   // 是否显示页面路径选项
   const isShowPagePath = useMemo(() => {
@@ -226,7 +231,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   // 权限类别列表
   const filterAuthTypeList = useMemo(() => {
     return authTypeList.filter((d) => calcAuthFeaturesType.includes(d.id));
-  }, []);
+  }, [calcAuthFeaturesType]);
 
   // 选择产品后先获取子产品
   useEffect(() => {
