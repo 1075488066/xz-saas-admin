@@ -171,7 +171,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     // 如果是页面的话 如果是三级菜单 则可选 功能 | 应用 否则就功能
     if (currentNode.isPage === 1) {
       if (authFeaturesType === 2) {
-        return [4, 6];
+        return [6];
       }
       return [4];
     }

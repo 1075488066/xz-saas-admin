@@ -21,7 +21,8 @@ const QueryForm: React.FC<IProps> = ({ subProductId, form, search }) => {
       form={form}
       layout="inline"
       style={{ marginBottom: 16 }}
-      initialValues={{ isShowSelected: 0 }}
+      initialValues={{ isShowSelected: 1 }}
+      onFinish={search.submit}
     >
       <Form.Item name="key">
         <Input placeholder="请输入页面名称和路径或识别码" />
@@ -36,7 +37,7 @@ const QueryForm: React.FC<IProps> = ({ subProductId, form, search }) => {
         </Form.Item>
       )}
       <Form.Item>
-        <Button type="primary" onClick={search.submit}>
+        <Button type="primary" htmlType="submit" onClick={search.submit}>
           查询
         </Button>
       </Form.Item>
