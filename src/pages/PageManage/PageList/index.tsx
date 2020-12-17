@@ -60,6 +60,10 @@ const TableList = () => {
         dataIndex: 'mainProductName',
       },
       {
+        title: '使用场所',
+        dataIndex: 'useSubProductNames',
+      },
+      {
         title: '是否白名单',
         dataIndex: 'inWritelist',
         render: (inWritelist: number, record: PageListItem) => {

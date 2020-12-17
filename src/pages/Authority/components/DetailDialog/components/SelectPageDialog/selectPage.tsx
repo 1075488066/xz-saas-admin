@@ -54,6 +54,10 @@ const SelectPageButton: React.ForwardRefRenderFunction<SelectPageRef, IProps> = 
         dataIndex: 'pageconfigPath',
       },
       {
+        title: '使用场所',
+        dataIndex: 'useSubProductNames',
+      },
+      {
         title: '操作',
         render: (record: PageListItem) => {
           if (pageInfo) {

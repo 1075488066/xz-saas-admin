@@ -137,6 +137,8 @@ export interface PageListItem {
   pageconfigPath: string;
   /** 是否白名单 */
   inWritelist: number;
+  /** 使用场所 */
+  useSubProductNames: string;
   /** 创建时间 */
   createDate: number;
   /** 修改时间 */
