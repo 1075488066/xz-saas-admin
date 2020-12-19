@@ -53,7 +53,7 @@ export const findSysAuthFeaturesTree = (params: MainProductIdParams) => {
   return get('/saasoperation/sysAuthFeatures/findSysAuthFeaturesTree', params);
 };
 
-//权限排序
+// 权限排序
 export const orderBySysAuthFeatures = (params: OrderBySysAuthFeaturesParams) => {
   return post('/saasoperation/sysAuthFeatures/orderBySysAuthFeatures', params);
 };
@@ -62,7 +62,7 @@ export const orderBySysAuthFeatures = (params: OrderBySysAuthFeaturesParams) => 
 export const findSysSubProductList = (params: MainProductIdParams) => {
   return get('/saasoperation/sysSubProduct/findSysSubProductList', params);
 };
-//查询应用列表
+// 查询应用列表
 export const findSysMainProductAppList = (params: MainProductIdParams) => {
   return get('/saasoperation/sysMainProductApp/findProductAppListByMainProductId', params);
 };
@@ -174,15 +174,14 @@ export const mapTree = (data: any, parent?: any) => {
 
 // 递归添加字段 用于Tree组件使用
 export const getParentItem = (data: any, parentId: number): any => {
-  for (let items of data) {
+  for (const items of data) {
     if (items.authFeaturesId === parentId) {
       return items;
-    } else {
-      if (items.children && items.children.length) {
-        const value = getParentItem(items.children, parentId);
-        if (value) {
-          return value;
-        }
+    }
+    if (items.children && items.children.length) {
+      const value = getParentItem(items.children, parentId);
+      if (value) {
+        return value;
       }
     }
   }
@@ -351,19 +350,19 @@ export function filterTreeDataByCondition(
   function filter(tree: DataNode[]): DataNode[] {
     return tree.filter((node) => {
       const nodeInfo = (node as unknown) as FindSysAuthFeaturesTreeRes;
-      const keyCondition = !key || nodeInfo.authFeaturesName.indexOf(key) > -1;
-      /** 如果是页面并且是菜单级别则直接返回 */
-      if (nodeInfo.isPage === 1 && keyCondition) {
-        /** 删除页面节点下的功能菜单列表 */
-        delete node.children;
-        return true;
-      }
+      const keyCondition =
+        !key || (nodeInfo.authFeaturesName && nodeInfo.authFeaturesName.indexOf(key) > -1);
       if (node.children && node.children.length) {
         const children = filter(node.children);
         if (children && children.length > 0) {
           node.children = children;
           return true;
         }
+      }
+      if (nodeInfo.isPage === 1 && keyCondition) {
+        /** 删除页面节点下的功能菜单列表 */
+        delete node.children;
+        return true;
       }
       return false;
     });
