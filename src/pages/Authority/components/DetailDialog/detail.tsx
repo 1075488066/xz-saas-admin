@@ -408,6 +408,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           <SelectJumpPageButton
             jumpPageName={isEdit ? currentNode.jumpPageName : null}
             mainProductId={currentProduct.mainProductId}
+            currentAuthFeaturesId={!isNoSet ? currentNode.authFeaturesId : null}
           />
         </Form.Item>
       )}

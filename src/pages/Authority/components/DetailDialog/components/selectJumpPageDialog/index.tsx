@@ -13,11 +13,13 @@ interface IProps {
   linkFeaturesId?: number;
   /** 主产品id */
   mainProductId: number;
+  /** 当前编辑的权限id  */
+  currentAuthFeaturesId: number;
   onChange: (authFeaturesInfo: FindSysAuthFeaturesTreeRes) => void;
 }
 
 const SelectJumpPageDialog: React.ForwardRefRenderFunction<SelectJumpPageDialogRef, IProps> = (
-  { linkFeaturesId, mainProductId, onChange },
+  { linkFeaturesId, mainProductId, currentAuthFeaturesId, onChange },
   ref,
 ) => {
   const [visible, setVisible] = useState(false);
@@ -59,6 +61,7 @@ const SelectJumpPageDialog: React.ForwardRefRenderFunction<SelectJumpPageDialogR
         ref={selectJumpPage}
         mainProductId={mainProductId}
         linkFeaturesId={linkFeaturesId}
+        currentAuthFeaturesId={currentAuthFeaturesId}
       />
     </Modal>
   );

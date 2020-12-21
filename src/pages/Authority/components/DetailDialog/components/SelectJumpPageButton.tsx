@@ -11,11 +11,13 @@ interface IProps {
   jumpPageName?: string;
   /** 主产品id */
   mainProductId: number;
+  /** 当前编辑的权限id  */
+  currentAuthFeaturesId: number;
   onChange?: (value: number) => void;
 }
 
 const SelectJumpPageButton: React.FC<IProps> = (
-  { disabled = false, value, jumpPageName, mainProductId, onChange },
+  { disabled = false, value, jumpPageName, mainProductId, currentAuthFeaturesId, onChange },
   ref,
 ) => {
   const [linkFeaturesInfo, setLinkFeaturesInfo] = useState<FindSysAuthFeaturesTreeRes>();
@@ -40,6 +42,7 @@ const SelectJumpPageButton: React.FC<IProps> = (
         ref={selectJumpPageDialog}
         linkFeaturesId={value}
         mainProductId={mainProductId}
+        currentAuthFeaturesId={currentAuthFeaturesId}
         onChange={handleChange}
       />
     </>

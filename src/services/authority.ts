@@ -344,6 +344,7 @@ export interface TreeCondition {
 export function filterTreeDataByCondition(
   treeData: DataNode[],
   condition: TreeCondition,
+  currentAuthFeaturesId: number,
 ): DataNode[] {
   const { key } = condition;
 
@@ -359,7 +360,11 @@ export function filterTreeDataByCondition(
           return true;
         }
       }
-      if (nodeInfo.isPage === 1 && keyCondition) {
+      if (
+        nodeInfo.isPage === 1 &&
+        keyCondition &&
+        (!currentAuthFeaturesId || nodeInfo.authFeaturesId !== currentAuthFeaturesId)
+      ) {
         /** 删除页面节点下的功能菜单列表 */
         delete node.children;
         return true;

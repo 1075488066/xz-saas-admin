@@ -5,7 +5,6 @@ import {
   findSysAuthFeaturesTreeNew,
   convertToTreeData,
   filterTreeDataByCondition,
-  FindSysAuthFeaturesTreeParams,
   FindSysAuthFeaturesTreeRes,
   TreeCondition,
 } from '@/services/authority';
@@ -20,10 +19,12 @@ interface IProps {
   linkFeaturesId?: number;
   /** 主产品id */
   mainProductId: number;
+  /** 当前编辑的权限id  */
+  currentAuthFeaturesId: number;
 }
 
 const SelectJumpPage: React.ForwardRefRenderFunction<SelectJumpPageRef, IProps> = (
-  { linkFeaturesId, mainProductId },
+  { linkFeaturesId, mainProductId, currentAuthFeaturesId },
   ref,
 ) => {
   const [form] = Form.useForm<TreeCondition>();
@@ -45,7 +46,7 @@ const SelectJumpPage: React.ForwardRefRenderFunction<SelectJumpPageRef, IProps> 
   }, [treeRes.data]);
 
   const filterTreeData = useMemo(() => {
-    return filterTreeDataByCondition(treeData, condition);
+    return filterTreeDataByCondition(treeData, condition, currentAuthFeaturesId);
   }, [treeData, condition]);
 
   const handleSelect = useCallback((selectedKeys, e: any) => {
