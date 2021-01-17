@@ -1,4 +1,4 @@
-import { fetchGet } from '@/utils/request';
+import { fetchGet, fetchPost } from '@/utils/request';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
 import { PageParams, PageRes } from './public';
 
@@ -16,6 +16,8 @@ export interface SelectFuncDataListParamsWithPageParams
     PageParams {}
 
 export interface SelectFuncDataListRes {
+  /** id */
+  pageconfigFuncId: number;
   /** 功能名字 */
   pageconfigFuncRecordName: string;
   /** 功能识别码 */
@@ -43,3 +45,11 @@ export const selectFuncDataListForTable = (
     };
   });
 };
+
+// 设置是否测试
+export interface UpdateSysPageFuncIsTestParams {
+  pageconfigFuncId: number;
+  isTest: number;
+}
+export const updateSysPageFuncIsTest = (params: UpdateSysPageFuncIsTestParams) =>
+  fetchPost('/saasoperation/sysPageconfigFunc/updateSysPageFuncIsTest', params);

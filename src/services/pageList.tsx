@@ -68,6 +68,14 @@ export const findSysFrontPagePage = (
 export const deletePage = (params: PageIdParams) =>
   post('/saasoperation/sysFrontPage/deleteSysFrontPage', params);
 
+export interface UpdateSysPageDataIsTestParams {
+  pageconfigDataId: number;
+  isTest: number;
+}
+// 设置是否测试
+export const updateSysPageDataIsTest = (params: UpdateSysPageDataIsTestParams) =>
+  fetchPost('/saasoperation/sysPageconfigData/updateSysPageDataIsTest', params);
+
 // 设置白名单
 export const updatePageStatus = (params: UpdatePageStatusParams) =>
   fetchPost('/saasoperation/sysPageconfigData/updateSysPageconfigData', params);

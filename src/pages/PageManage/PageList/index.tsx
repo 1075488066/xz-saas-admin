@@ -7,6 +7,7 @@ import { useAntdTable, useRequest } from 'ahooks';
 import {
   findSysPageconfigDataPageForTable,
   updatePageStatus,
+  updateSysPageDataIsTest,
   PageListQueryForm,
   PageListItem,
 } from '@/services/pageList';
@@ -23,6 +24,23 @@ const TableList = () => {
     },
     form,
   });
+
+  // 更新是否测试
+  const handleUpdateIsTest = useRequest(updateSysPageDataIsTest, {
+    manual: true,
+    onSuccess: () => {
+      message.success('更新成功!');
+      refresh();
+    },
+  });
+
+  // 设置是否测试
+  const handleIsTestSwitchChange = useCallback(
+    (e: boolean, pageconfigDataId: number) => {
+      handleUpdateIsTest.run({ pageconfigDataId, isTest: e ? 1 : 0 });
+    },
+    [handleUpdateIsTest],
+  );
 
   // 更新状态
   const handleUpdatePage = useRequest(updatePageStatus, {
@@ -62,6 +80,18 @@ const TableList = () => {
       {
         title: '使用场所',
         dataIndex: 'useSubProductNames',
+      },
+      {
+        title: '是否测试',
+        dataIndex: 'isTest',
+        render: (isTest: number, record: PageListItem) => {
+          return (
+            <Switch
+              checked={isTest === 1}
+              onChange={(e) => handleIsTestSwitchChange(e, record.pageconfigDataId)}
+            />
+          );
+        },
       },
       {
         title: '是否白名单',
