@@ -289,6 +289,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           : null,
         isPage: currentNode.isPage,
         productAppId: currentNode.productAppId,
+        enableEnv: currentNode.enableEnv || 0,
       };
       handleSetIsPage(currentNode.isPage);
       handleSetIsApp(currentNode.authFeaturesType === 6);
@@ -323,7 +324,13 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   }, [currentNode.pageconfigFuncId, isNoSet]);
 
   return (
-    <Form form={form} {...layout}>
+    <Form
+      form={form}
+      {...layout}
+      initialValues={{
+        enableEnv: 0,
+      }}
+    >
       <Form.Item
         name="authFeaturesName"
         label="权限名称"
@@ -519,6 +526,17 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         <Radio.Group>
           <Radio value={1}>禁止访问</Radio>
           <Radio value={0}>无</Radio>
+        </Radio.Group>
+      </Form.Item>
+      <Form.Item
+        name="enableEnv"
+        label="生效环境"
+        rules={[{ required: true, message: '请选择' }]}
+        wrapperCol={{ span: 20 }}
+      >
+        <Radio.Group>
+          <Radio value={0}>测试环境</Radio>
+          <Radio value={1}>生产环境</Radio>
         </Radio.Group>
       </Form.Item>
     </Form>
