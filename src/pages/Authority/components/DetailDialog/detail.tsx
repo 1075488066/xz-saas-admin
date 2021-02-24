@@ -68,8 +68,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
   // 当前选中的是主产品
   const currentIsMainProduct = useCurrentIsMainProduct({ state, dispatch });
   const pageInfo = useRef<PageListItem>();
-
-  console.log(currentNode);
+  const [authFeaturesType, setAuthFeaturesType] = useState<number>();
 
   const subProductList = useRequest(findSysSubProductList, {
     manual: true,
@@ -258,6 +257,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     };
     handleSetIsPage(0);
     handleSetIsApp(values.authFeaturesType === 6);
+    setAuthFeaturesType(authFeaturesType);
     form.setFieldsValue(values);
   };
 
@@ -293,6 +293,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       };
       handleSetIsPage(currentNode.isPage);
       handleSetIsApp(currentNode.authFeaturesType === 6);
+      setAuthFeaturesType(authFeaturesType);
       form.setFieldsValue(values);
     }
   };
@@ -446,88 +447,93 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           生成识别码
         </span>
       </Form.Item>
-      <Form.Item
-        name="mainProductName"
-        label="所属产品"
-        rules={[{ required: true, message: '请输入' }]}
-      >
-        <Input disabled />
-      </Form.Item>
-      <Form.Item
-        name="subProductId"
-        label="关联子产品"
-        rules={[{ required: true, message: '请选择' }]}
-      >
-        <Select
-          disabled={disabledSubProductId}
-          placeholder="请选择关联的子产品"
-          onChange={handleSelectSubProduct}
-        >
-          {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
-        </Select>
-      </Form.Item>
-      {isShowProductAppId && (
-        <Form.Item
-          name="productAppId"
-          label="关联应用"
-          rules={[{ required: true, message: '请选择' }]}
-        >
-          <Select placeholder="请选择关联的应用" disabled={!isApp}>
-            {renderOptions(productAppList.data, 'mainProductAppId', 'mainProductAppName')}
-          </Select>
-        </Form.Item>
+      {/* 选择跳转页面 && 不是功能 */}
+      {isPage === 2 && authFeaturesType !== 4 && (
+        <>
+          <Form.Item
+            name="mainProductName"
+            label="所属产品"
+            rules={[{ required: true, message: '请输入' }]}
+          >
+            <Input disabled />
+          </Form.Item>
+          <Form.Item
+            name="subProductId"
+            label="关联子产品"
+            rules={[{ required: true, message: '请选择' }]}
+          >
+            <Select
+              disabled={disabledSubProductId}
+              placeholder="请选择关联的子产品"
+              onChange={handleSelectSubProduct}
+            >
+              {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+            </Select>
+          </Form.Item>
+          {isShowProductAppId && (
+            <Form.Item
+              name="productAppId"
+              label="关联应用"
+              rules={[{ required: true, message: '请选择' }]}
+            >
+              <Select placeholder="请选择关联的应用" disabled={!isApp}>
+                {renderOptions(productAppList.data, 'mainProductAppId', 'mainProductAppName')}
+              </Select>
+            </Form.Item>
+          )}
+          <Form.Item
+            name="belongBy"
+            label="应用场所"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 12 }}
+          >
+            <Radio.Group>
+              <Radio value={0}>超管专属</Radio>
+              <Radio value={1}>角色管理</Radio>
+              <Radio value={2}>后端控制</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item
+            name="organizationArray"
+            label="适用组织"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 12 }}
+          >
+            <Checkbox.Group options={organizationList} />
+          </Form.Item>
+          <Form.Item
+            name="usedAfterExpiration"
+            label="服务过期禁用"
+            rules={[{ required: true, message: '请选择' }]}
+          >
+            <Radio.Group>
+              <Radio value={1}>禁用</Radio>
+              <Radio value={0}>不禁用</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item
+            name="isRequired"
+            label="是否必选项"
+            rules={[{ required: true, message: '请选择' }]}
+          >
+            <Radio.Group>
+              <Radio value={1}>是</Radio>
+              <Radio value={0}>否</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item
+            name="frontLimit"
+            label="前端控制"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 20 }}
+          >
+            <Radio.Group>
+              <Radio value={1}>禁止访问</Radio>
+              <Radio value={0}>无</Radio>
+            </Radio.Group>
+          </Form.Item>
+        </>
       )}
-      <Form.Item
-        name="belongBy"
-        label="应用场所"
-        rules={[{ required: true, message: '请选择' }]}
-        wrapperCol={{ span: 12 }}
-      >
-        <Radio.Group>
-          <Radio value={0}>超管专属</Radio>
-          <Radio value={1}>角色管理</Radio>
-          <Radio value={2}>后端控制</Radio>
-        </Radio.Group>
-      </Form.Item>
-      <Form.Item
-        name="organizationArray"
-        label="适用组织"
-        rules={[{ required: true, message: '请选择' }]}
-        wrapperCol={{ span: 12 }}
-      >
-        <Checkbox.Group options={organizationList} />
-      </Form.Item>
-      <Form.Item
-        name="usedAfterExpiration"
-        label="服务过期禁用"
-        rules={[{ required: true, message: '请选择' }]}
-      >
-        <Radio.Group>
-          <Radio value={1}>禁用</Radio>
-          <Radio value={0}>不禁用</Radio>
-        </Radio.Group>
-      </Form.Item>
-      <Form.Item
-        name="isRequired"
-        label="是否必选项"
-        rules={[{ required: true, message: '请选择' }]}
-      >
-        <Radio.Group>
-          <Radio value={1}>是</Radio>
-          <Radio value={0}>否</Radio>
-        </Radio.Group>
-      </Form.Item>
-      <Form.Item
-        name="frontLimit"
-        label="前端控制"
-        rules={[{ required: true, message: '请选择' }]}
-        wrapperCol={{ span: 20 }}
-      >
-        <Radio.Group>
-          <Radio value={1}>禁止访问</Radio>
-          <Radio value={0}>无</Radio>
-        </Radio.Group>
-      </Form.Item>
       <Form.Item
         name="enableEnv"
         label="生效环境"

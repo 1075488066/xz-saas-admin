@@ -186,7 +186,7 @@ const NoticeDetail: React.FC = () => {
         name="storesysNoticeTitle"
         rules={[{ required: true, message: '请输入公告标题' }]}
       >
-        <Input />
+        <Input maxLength={80} />
       </Form.Item>
       <Form.Item
         label="公告类型"

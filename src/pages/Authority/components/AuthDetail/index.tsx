@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { Form, Input, Select, Radio, Checkbox, Empty } from 'antd';
 import { useRequest } from 'ahooks';
-import MenusIcon from '../DetailDialog/MenusIcon';
 import {
   authTypeList,
   findSysSubProductList,
@@ -9,6 +8,7 @@ import {
   getParentItem,
   findSysMainProductAppList,
 } from '@/services/authority';
+import MenusIcon from '../DetailDialog/MenusIcon';
 import { StoreValue } from '../../store';
 import SelectPageButton from '../DetailDialog/components/SelectPageButton';
 import SelectJumpPageButton from '../DetailDialog/components/SelectJumpPageButton';
@@ -57,8 +57,8 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
   // 修改走这里
   const setEditParams = () => {
     if (currentNode) {
-      let item = getParentItem(authTree, currentNode.authParentFeaturesId);
-      let values = {
+      const item = getParentItem(authTree, currentNode.authParentFeaturesId);
+      const values = {
         authParentFeaturesId:
           currentNode.authParentFeaturesId !== -1
             ? item.authFeaturesName
@@ -81,6 +81,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
         isPage: currentNode.isPage,
         productAppId: currentNode.productAppId,
         pathSubProductId: currentNode.pathSubProductId,
+        enableEnv: currentNode.enableEnv || 0,
       };
       form.setFieldsValue(values);
     }
@@ -143,7 +144,7 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
               rules={[{ required: true, message: '请选择' }]}
               wrapperCol={{ span: 12 }}
             >
-              <MenusIcon disabled={true} />
+              <MenusIcon disabled />
             </Form.Item>
           )}
           <Form.Item
@@ -293,6 +294,17 @@ const AuthDetail = ({ state, dispatch }: PorpsValue, ref: any) => {
             <Radio.Group disabled>
               <Radio value={1}>禁止访问</Radio>
               <Radio value={0}>无</Radio>
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item
+            name="enableEnv"
+            label="生效环境"
+            rules={[{ required: true, message: '请选择' }]}
+            wrapperCol={{ span: 20 }}
+          >
+            <Radio.Group disabled>
+              <Radio value={0}>测试环境</Radio>
+              <Radio value={1}>生产环境</Radio>
             </Radio.Group>
           </Form.Item>
         </Form>

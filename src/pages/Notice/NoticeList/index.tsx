@@ -6,8 +6,8 @@ import { PaginatedParams } from 'ahooks/lib/useAntdTable';
 import { useHistory } from 'umi';
 import moment from 'moment';
 import { Result, sysProductIds, storesysNoticeTypes, Notice } from '@/services/notice';
-import QueryFrom from './components/QueryForm';
 import { post, get } from '@/utils/request';
+import QueryFrom from './components/QueryForm';
 
 const getTableData = (
   { current, pageSize }: PaginatedParams[0],
@@ -111,7 +111,7 @@ const TableList = () => {
             >
               编辑
             </a>
-            <Popconfirm title="确定要删除此二维码吗?" onConfirm={() => handleDel(item)}>
+            <Popconfirm title="确定要删除该公告吗?" onConfirm={() => handleDel(item)}>
               <a>删除</a>
             </Popconfirm>
           </span>
