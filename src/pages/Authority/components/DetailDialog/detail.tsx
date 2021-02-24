@@ -448,7 +448,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         </span>
       </Form.Item>
       {/* 选择跳转页面 && 不是功能 */}
-      {isPage === 2 && authFeaturesType !== 4 && (
+      {!(isPage === 2 && authFeaturesType !== 4) && (
         <>
           <Form.Item
             name="mainProductName"
