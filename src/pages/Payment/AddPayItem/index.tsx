@@ -439,7 +439,7 @@ const AddPayItem = ({ location: { state } }) => {
             name="correlationId"
             rules={[{ required: true, message: '请选择' }]}
           >
-            <Select style={{ width: 240 }} allowClear onChange={onChildSelectChange}>
+            <Select style={{ width: 240 }} onChange={onChildSelectChange}>
               {renderOptions(
                 [childProductList0, childProductList1, sysMultiProduct.data][paidItemType],
                 ['subProductId', 'mainProductAppId', 'multiProductId'][paidItemType],

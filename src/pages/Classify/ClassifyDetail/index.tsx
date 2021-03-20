@@ -8,6 +8,7 @@ import {
   findSysMainProductAppTypeById,
 } from '@/services/classifyList';
 import './index.less';
+
 const layout = {
   labelCol: {
     span: 3,
@@ -68,7 +69,7 @@ const ClassifyDetail: React.FC = ({}) => {
   // 如果有id 获取数据
   useEffect(() => {
     if (productAppTypeId) {
-      getClass.run({ productAppTypeId: productAppTypeId });
+      getClass.run({ productAppTypeId });
     }
   }, []);
 

@@ -243,7 +243,7 @@ const OrderManage: React.FC = () => {
               <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
                 查询
               </Button>
-              <Button onClick={() => form.resetFields()}>重置</Button>
+              <Button onClick={() => search.reset()}>重置</Button>
             </Space>
           </Form.Item>
         </Form>

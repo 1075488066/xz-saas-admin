@@ -45,17 +45,14 @@ const TableList = () => {
     {
       title: '产品线',
       dataIndex: 'mainProductName',
-      key: 'mainProductName',
     },
     {
       title: '公告标题',
       dataIndex: 'storesysNoticeTitle',
-      key: 'storesysNoticeTitle',
     },
     {
       title: '公告类型',
       dataIndex: 'storesysNoticeType',
-      key: 'storesysNoticeType',
       render: (storesysNoticeType: number) => {
         const item = storesysNoticeTypes.find(({ value }) => {
           return value === storesysNoticeType * 1;
@@ -66,25 +63,21 @@ const TableList = () => {
     {
       title: '查看',
       dataIndex: 'storesysPageView',
-      key: 'storesysPageView',
     },
     {
       title: '是否显示',
       dataIndex: 'storesysIsShow',
-      key: 'storesysIsShow',
       render: (storesysIsShow: number) => {
         return <Switch checked={storesysIsShow === 1} />;
       },
     },
     {
       title: '发布人',
-      dataIndex: 'openUserName',
-      key: 'openUserName',
+      dataIndex: 'operUserName',
     },
     {
       title: '发布时间',
       dataIndex: 'createDate',
-      key: 'createDate',
       render: (createDate: any) => {
         return createDate ? moment(createDate).format('YYYY-MM-DD HH:mm:ss') : '-';
       },

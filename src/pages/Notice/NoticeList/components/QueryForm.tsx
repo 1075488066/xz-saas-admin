@@ -43,7 +43,7 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
           <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
             查询
           </Button>
-          <Button style={{ marginLeft: 16 }} onClick={() => form.resetFields()}>
+          <Button style={{ marginLeft: 16 }} onClick={() => search.reset()}>
             重置
           </Button>
           <Button

@@ -3,7 +3,6 @@ import { Table, Space, Form, Popconfirm, message } from 'antd';
 import moment from 'moment';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable, useRequest } from 'ahooks';
-import QueryFrom from './components/QueryForm';
 import {
   findWithdrawalList,
   auditSysWithdrawApplyPass,
@@ -11,6 +10,7 @@ import {
   reviewStatusList,
   rollbackFund,
 } from '@/services/withdrawalAudit';
+import QueryFrom from './components/QueryForm';
 
 const TableList = () => {
   const [form] = Form.useForm();
@@ -93,7 +93,7 @@ const TableList = () => {
         title: '提现状态',
         dataIndex: 'withdrawApplyStatus',
         render: (text: number) => {
-          //@ts-ignore
+          // @ts-ignore
           return reviewStatusList.find((d: any) => d.id === text).name;
         },
       },
@@ -104,31 +104,34 @@ const TableList = () => {
         width: 200,
         dataIndex: 'withdrawApplyOuterId',
         render: (text: string, record: any) => {
+          // 提现成功不需要显示操作按钮
           return (
-            <Space size={16}>
-              <Popconfirm
-                title="确定要通过该申请吗?"
-                onConfirm={() => handlePass.run({ withdrawApplyOuterId: text })}
-              >
-                <a>通过</a>
-              </Popconfirm>
-              <Popconfirm
-                title="确定要拒绝该申请吗?"
-                onConfirm={() => handleDefeated.run({ withdrawApplyOuterId: text })}
-              >
-                <a>拒绝</a>
-              </Popconfirm>
-              {[3, 6].includes(record.withdrawApplyStatus) && (
+            record.withdrawApplyStatus !== 5 && (
+              <Space size={16}>
                 <Popconfirm
-                  title="确定要退回该资金吗?"
-                  onConfirm={() => {
-                    handleRollbackFund.run({ withdrawApplyOuterId: text });
-                  }}
+                  title="确定要通过该申请吗?"
+                  onConfirm={() => handlePass.run({ withdrawApplyOuterId: text })}
                 >
-                  <a>退回</a>
+                  <a>通过</a>
                 </Popconfirm>
-              )}
-            </Space>
+                <Popconfirm
+                  title="确定要拒绝该申请吗?"
+                  onConfirm={() => handleDefeated.run({ withdrawApplyOuterId: text })}
+                >
+                  <a>拒绝</a>
+                </Popconfirm>
+                {[3, 6].includes(record.withdrawApplyStatus) && (
+                  <Popconfirm
+                    title="确定要退回该资金吗?"
+                    onConfirm={() => {
+                      handleRollbackFund.run({ withdrawApplyOuterId: text });
+                    }}
+                  >
+                    <a>退回</a>
+                  </Popconfirm>
+                )}
+              </Space>
+            )
           );
         },
       },

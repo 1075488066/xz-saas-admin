@@ -16,7 +16,7 @@ const QueryFrom: React.FC<{ form: FormInstance; search: any }> = ({ form, search
             <Button type="primary" icon={<SearchOutlined />} onClick={() => search.submit()}>
               查询
             </Button>
-            <Button onClick={() => form.resetFields()}>重置</Button>
+            <Button onClick={() => search.reset()}>重置</Button>
             <Button
               type="primary"
               icon={<PlusOutlined />}
