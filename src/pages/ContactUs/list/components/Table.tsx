@@ -8,6 +8,7 @@ const MainTable = () => {
   const {
     tableRes: { tableProps, search },
   } = useContext(Context);
+  console.log('tableProps=', tableProps);
 
   const columns = useMemo(
     () =>
@@ -41,7 +42,7 @@ const MainTable = () => {
     <Table
       {...tableProps}
       loading={tableProps.loading}
-      rowKey="areagroupPriceId"
+      rowKey="contactUsId"
       bordered={false}
       columns={columns}
       scroll={{ x: 900 }}

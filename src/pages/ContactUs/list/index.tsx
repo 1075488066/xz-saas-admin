@@ -3,10 +3,10 @@ import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable } from 'ahooks';
 import Context from './components/Context';
 import Table from './components/Table';
-import { getContactList } from './services';
+import { getContactListForTable } from './services';
 
 const List = () => {
-  const tableRes = useAntdTable(getContactList, {
+  const tableRes = useAntdTable(getContactListForTable, {
     initialData: {
       total: 0,
       list: [],
