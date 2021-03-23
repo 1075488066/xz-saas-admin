@@ -287,6 +287,24 @@ export default defineConfig({
       ],
     },
     {
+      path: '/contactUs',
+      name: 'contactUs',
+      icon: 'SnippetsOutlined',
+      routes: [
+        {
+          name: 'list',
+          icon: 'SnippetsOutlined',
+          path: '/contactUs/list',
+          component: './ContactUs/list/index',
+        },
+        {
+          path: '/contactUs/detail',
+          component: './ContactUs/detail/index',
+          hideInMenu: true,
+        },
+      ],
+    },
+    {
       path: '/',
       redirect: '/welcome',
     },

@@ -85,4 +85,7 @@ export default {
 
   'menu.inputVerify': '进件审核',
   'menu.inputVerify.list': '进件列表',
+
+  'menu.contactUs': '联系我们',
+  'menu.contactUs.list': '登记列表',
 };
