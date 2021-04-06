@@ -1,12 +1,15 @@
 import React, { useEffect, useCallback, useRef, useState } from 'react';
 import { useRequest, useHistory } from 'umi';
-import { Form, Input, Select, Button, message } from 'antd';
+import { Form, Input, Select, Button, message, DatePicker } from 'antd';
 import { Editor } from '@tinymce/tinymce-react';
+import UploadImage from '@/components/UploadImage';
 import FormSwitch from '@/components/FormSwitch/index';
-import { sysProductIds, storesysNoticeTypes, MainProductList } from '@/services/notice';
+import { storesysNoticeTypes, MainProductList } from '@/services/notice';
 import Cfg from '@/config';
+import { disabledDate } from '@/utils/index';
 import { getSuffix, getHashids, getImageSize, getPageQuery } from '@/utils/utils';
 import { get, post } from '@/utils/request';
+import moment from 'moment';
 
 const genFileName = () => {
   const hashids = getHashids('xz-aliyunoss-upload', 0, 'abcdefghijklmnopqrstuvwxyz1234567890');
@@ -112,6 +115,7 @@ const NoticeDetail: React.FC = () => {
   const [form] = Form.useForm();
   const history = useHistory();
   const [dataIsLoad, setDataIsLoad] = useState(false);
+  const [storesysNoticeType, setStoresysNoticeType] = useState<number>(1);
   const { data: mainProductList } = useRequest(
     () => get('/saasoperation/sysMainProduct/findSysMainProductList'),
     {
@@ -127,6 +131,8 @@ const NoticeDetail: React.FC = () => {
     if (data) {
       form.setFieldsValue({
         ...data,
+        picPath: data.picPath ? [data.picPath] : [],
+        publishDate: data.publishDate ? moment(data.publishDate) : '',
       });
     }
     setDataIsLoad(true);
@@ -141,7 +147,7 @@ const NoticeDetail: React.FC = () => {
   }, []);
 
   // 保存
-  const onFinish = async (values: {}) => {
+  const onFinish = async (values) => {
     await post(
       sysStoresysNoticeId
         ? '/saasoperation/sysStoresysNotice/upNoticeInfo'
@@ -149,6 +155,10 @@ const NoticeDetail: React.FC = () => {
       {
         ...values,
         sysStoresysNoticeId: Number(sysStoresysNoticeId),
+        // 宣发图片
+        picPath: values.picPath && values.picPath.length > 0 ? values.picPath[0] : '',
+        // 发布日期
+        publishDate: values.publishDate ? values.publishDate.valueOf() : '',
       },
     );
     message.success('保存成功');
@@ -193,7 +203,7 @@ const NoticeDetail: React.FC = () => {
         name="storesysNoticeType"
         rules={[{ required: true, message: '请选择公告类型' }]}
       >
-        <Select allowClear placeholder="全部">
+        <Select<number> placeholder="请选择公告类型" onChange={setStoresysNoticeType}>
           {storesysNoticeTypes.map(({ label, value }) => {
             return (
               <Select.Option value={value} key={value}>
@@ -206,6 +216,24 @@ const NoticeDetail: React.FC = () => {
       <Form.Item label="是否显示" name="storesysIsShow" valuePropName="checked">
         <FormSwitch />
       </Form.Item>
+      {storesysNoticeType === 1 && (
+        <>
+          <Form.Item
+            label="宣发图片"
+            name="picPath"
+            rules={[{ required: true, message: '请上传宣发图片' }]}
+          >
+            <UploadImage maxLength={1} />
+          </Form.Item>
+          <Form.Item
+            label="内容摘要"
+            name="storesysNoticeIntro"
+            rules={[{ required: true, message: '请输入内容摘要' }]}
+          >
+            <Input.TextArea />
+          </Form.Item>
+        </>
+      )}
       {dataIsLoad ? (
         <Form.Item
           label="公告详情"
@@ -215,6 +243,15 @@ const NoticeDetail: React.FC = () => {
           <Detail />
         </Form.Item>
       ) : null}
+      {storesysNoticeType === 1 && (
+        <Form.Item
+          label="发布日期"
+          name="publishDate"
+          rules={[{ required: true, message: '请选择发布日期' }]}
+        >
+          <DatePicker disabledDate={disabledDate} />
+        </Form.Item>
+      )}
       <Form.Item {...tailLayout}>
         <Button type="primary" htmlType="submit">
           保存
