@@ -55,6 +55,7 @@ const Detail: React.FC<{
         language: 'zh_CN',
         height: 500,
         menubar: false,
+        fontsize_formats: '8px 10px 12px 14px 16px 18px 24px 36px',
         // plugins: [
         //   'advlist autolink lists link image',
         //   'charmap print preview anchor help',
