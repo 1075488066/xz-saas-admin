@@ -447,29 +447,31 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
           生成识别码
         </span>
       </Form.Item>
+      <Form.Item
+        name="mainProductName"
+        label="所属产品"
+        rules={[{ required: true, message: '请输入' }]}
+        hidden={isPage === 2 && authFeaturesType !== 4}
+      >
+        <Input disabled />
+      </Form.Item>
+      <Form.Item
+        name="subProductId"
+        label="关联子产品"
+        rules={[{ required: true, message: '请选择' }]}
+        hidden={isPage === 2 && authFeaturesType !== 4}
+      >
+        <Select
+          disabled={disabledSubProductId}
+          placeholder="请选择关联的子产品"
+          onChange={handleSelectSubProduct}
+        >
+          {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
+        </Select>
+      </Form.Item>
       {/* 选择跳转页面 && 不是功能 */}
       {!(isPage === 2 && authFeaturesType !== 4) && (
         <>
-          <Form.Item
-            name="mainProductName"
-            label="所属产品"
-            rules={[{ required: true, message: '请输入' }]}
-          >
-            <Input disabled />
-          </Form.Item>
-          <Form.Item
-            name="subProductId"
-            label="关联子产品"
-            rules={[{ required: true, message: '请选择' }]}
-          >
-            <Select
-              disabled={disabledSubProductId}
-              placeholder="请选择关联的子产品"
-              onChange={handleSelectSubProduct}
-            >
-              {renderOptions(subProductList.data, 'subProductId', 'subProductName')}
-            </Select>
-          </Form.Item>
           {isShowProductAppId && (
             <Form.Item
               name="productAppId"

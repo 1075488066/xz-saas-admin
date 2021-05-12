@@ -227,9 +227,9 @@ const NoticeDetail: React.FC = () => {
             <UploadImage maxLength={1} />
           </Form.Item>
           <Form.Item
-            label="内容摘要"
+            label="内容提要"
             name="storesysNoticeIntro"
-            rules={[{ required: true, message: '请输入内容摘要' }]}
+            rules={[{ required: true, message: '请输入内容提要' }]}
           >
             <Input.TextArea />
           </Form.Item>
