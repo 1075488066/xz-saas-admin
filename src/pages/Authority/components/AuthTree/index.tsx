@@ -1,9 +1,9 @@
 import React from 'react';
 import { Tree, Empty, Spin, message } from 'antd';
 import { useRequest } from 'ahooks';
-import { StoreValue } from '../../store';
 import { Key, EventDataNode, DataNode } from 'rc-tree/lib/interface';
 import { orderBySysAuthFeatures, findSysAuthFeaturesTree, mapTree } from '@/services/authority';
+import { StoreValue } from '../../store';
 import { HeaderContentRef } from '../HeaderContent/index';
 
 interface TreeSelect {
@@ -80,9 +80,8 @@ const AuthTree: React.FC<PorpsValue> = ({ state, dispatch, headerContentRef }) =
   const handleDrop = (info: TreeDrop) => {
     const startNode: any = info.dragNode;
     const endNode: any = info.node;
-    const dropPos: any = endNode.props.pos;
+    const dropPos: any = endNode.props.pos.split('-');
     const dropPosition = info.dropPosition - Number(dropPos[dropPos.length - 1]) + 1;
-
     // 拖动节点的菜单类型 === 目标节点的菜单类型 或者 拖动节点的菜单类型-1(父节点的类型) === 目标节点的类型 && 目标位置为 1
     if (
       (startNode.authFeaturesType === endNode.authFeaturesType && dropPosition !== 1) ||

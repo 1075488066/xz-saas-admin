@@ -101,8 +101,8 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     // 新增
     // 1、复用父级的pathSubProductId;
     return {
-      pathSubProductId: currentNode.$parentNode?.subProductId,
-      subProductWord: currentNode.$parentNode?.subProductWord,
+      pathSubProductId: currentNode.$parentNode?.subProductId || currentNode?.subProductId,
+      subProductWord: currentNode.$parentNode?.subProductWord || currentNode?.subProductWord,
     };
   }, [isEdit, currentNode, subProductInfo, currentIsMainProduct]);
 
@@ -137,8 +137,6 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     },
     [subProductList.data, form, handleSelectPage],
   );
-
-  console.log(currentNode, currentProduct);
 
   const handleSetIsPage = (value: number) => {
     dispatch({ type: 'setIsPage', value });
@@ -257,7 +255,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
     };
     handleSetIsPage(0);
     handleSetIsApp(values.authFeaturesType === 6);
-    setAuthFeaturesType(authFeaturesType);
+    setAuthFeaturesType(values.authFeaturesType);
     form.setFieldsValue(values);
   };
 
@@ -273,6 +271,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
         mainProductName: currentProduct.mainProductName || null,
         pathSubProductId: currentNode.pathSubProductId || currentNode.subProductId,
         pageconfigDataId: currentNode.pageconfigDataId,
+        linkFeaturesId: currentNode.linkFeaturesId,
         authFeaturesName: currentNode.authFeaturesName,
         authFeaturesType: currentNode.authFeaturesType,
         authFeaturesWord: currentNode.authFeaturesWord,
@@ -293,7 +292,7 @@ const Detail = ({ state, dispatch }: PorpsValue, ref: any) => {
       };
       handleSetIsPage(currentNode.isPage);
       handleSetIsApp(currentNode.authFeaturesType === 6);
-      setAuthFeaturesType(authFeaturesType);
+      setAuthFeaturesType(currentNode.authFeaturesType);
       form.setFieldsValue(values);
     }
   };
