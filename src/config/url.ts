@@ -121,7 +121,7 @@ const ApiInfos = [
   },
 ];
 
-const genMap = ({ origin = 'https://saas.xzbes.com', isDev = false } = {}) => {
+const genMap = ({ origin = 'https://saas.xzintl.com', isDev = false } = {}) => {
   return ApiInfos.reduce((result, { key, service, dev }) => {
     return { ...result, [key]: isDev ? [dev] : [origin + service] };
   }, {});
@@ -132,13 +132,13 @@ const CONFIG = {
     apiUrl: genMap({ isDev: true }),
   },
   beta: {
-    apiUrl: genMap({ origin: 'https://saastest.xzbes.com' }),
+    apiUrl: genMap({ origin: 'https://saastest.xzintl.com' }),
   },
   beta1: {
     apiUrl: genMap({ origin: 'https://saastest.xzdev.com' }),
   },
   prod: {
-    apiUrl: genMap({ origin: 'https://saas.xzbes.com' }),
+    apiUrl: genMap({ origin: 'https://saas.xzintl.com' }),
   },
 };
 
