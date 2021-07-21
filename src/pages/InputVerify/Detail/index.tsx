@@ -1,149 +1,259 @@
-import React, { PureComponent, createRef } from 'react';
-import { post, get } from '@/utils/request';
-import { ali } from '@/utils/image';
-import { Button, Space, Input, message } from 'antd';
-import { history } from 'umi';
-import './index.less';
+import React, { useState } from 'react';
+import { useRequest } from 'ahooks';
+import { Space, Card, Descriptions, Button, message, Input, Modal, Form } from 'antd';
+import moment from 'moment';
+import { useHistory } from 'umi';
+import styled from 'styled-components';
+import { fetchPost } from '@/utils/request';
+import { getName } from '@/utils/address';
+import useQuery, { NumberType } from '@/hooks/useQuery';
 
-class ViewAuth extends PureComponent {
-  constructor(props: any) {
-    super(props);
-    this.state = {
-      tipStatus: 1,
-      data: {},
-    };
-    this.inputRef = createRef();
-    this.formatPhone = this.formatPhone.bind(this);
-    this.formatEmail = this.formatEmail.bind(this);
-    this.handleVerify = this.handleVerify.bind(this);
+const Wrapper = styled.div`
+  padding-bottom: 100px;
+  img {
+    width: 80px;
+    margin-right: 16px;
   }
+  .btns-box {
+    background: #fff;
+    text-align: center;
+    height: 72px;
+    box-shadow: 0px -1px 4px 0px rgba(0, 21, 41, 0.12);
+    line-height: 72px;
+    position: fixed;
+    left: 230px;
+    right: 24px;
+    bottom: 0;
+  }
+`;
 
-  componentDidMount() {
-    this.getInitData();
-  }
+const ArtificialPersonIdNoTypeOptions = [{ value: 0, label: '大陆身份证' }];
 
-  async getInitData() {
-    const { data } = await post('/saasoperation/sysMerchantInfo/selectMerchantInfo', {
-      id: this.props.location?.state?.merchantInfoId,
-    });
-    this.setState({
-      data,
-    });
-  }
-  formatPhone(phone: string) {
-    if (phone) {
-      const start = phone.substr(0, 3);
-      const end = phone.substr(phone.length - 4, phone.length);
-      return start + '****' + end;
-    }
-    return '';
-  }
-  formatEmail(email: string) {
-    if (email) {
-      const start = email.substr(0, 5);
-      return start + '*****com';
-    }
-    return '';
-  }
-  async handleVerify(checkType: number) {
-    const failReason = this.inputRef.current.state?.value?.trim();
-    if (checkType === 0 && !failReason) {
-      message.info('请输入拒绝原因');
-      return;
-    }
+const ViewAuth = () => {
+  const [{ merchantInfoId }] = useQuery({
+    merchantInfoId: NumberType,
+  });
+  const history = useHistory();
+  const { data } = useRequest(
+    () =>
+      fetchPost('/saasoperation/sysMerchantInfo/selectMerchantInfo', {
+        id: merchantInfoId,
+      }),
+    {
+      formatResult: ({ data }) => data as any,
+    },
+  );
 
-    await post('/saasoperation/sysMerchantInfo/checkMerInfo', {
-      failReason,
-      merInfoId: this.props.location?.state?.merchantInfoId,
-      checkType,
-    });
-    message.success('操作成功');
-    history.goBack();
-  }
-  render() {
-    const {
-      data: {
-        merchantAccountType,
-        contactName,
-        smsMobile,
-        contactEmail,
-        merchantName,
-        merchantPcdCode,
-        companyRegAddress,
-        merchantDoorPic,
-        merchantInnerPic,
+  const { run: checkMerInfoRun } = useRequest(
+    (params) => fetchPost('/saasoperation/sysMerchantInfo/checkMerInfo', params),
+    {
+      manual: true,
+      onSuccess: () => {
+        message.success('操作成功');
+        history.goBack();
       },
-    } = this.state as any;
+    },
+  );
+  const [visible, setVisible] = useState(false);
+  const handleVerify = async (checkType: number, failReason: string = '') => {
+    if (checkType === 1) {
+      Modal.confirm({
+        title: '提示',
+        content: '确定审核通过吗？',
+        onOk: () => {
+          checkMerInfoRun({
+            failReason,
+            merInfoId: merchantInfoId,
+            checkType,
+          });
+        },
+      });
+    } else {
+      await checkMerInfoRun({
+        failReason,
+        merInfoId: merchantInfoId,
+        checkType,
+      });
+    }
+  };
+  const [form] = Form.useForm();
+  const handleOk = async () => {
+    try {
+      const { failReason } = await form.validateFields();
+      handleVerify(0, failReason);
+    } catch (e) {
+      // e
+    }
+  };
 
-    return (
-      <div className="view-auth-wrap">
-        <div className="group-box">
-          <div className="title">联系人信息</div>
-          <div className="public">
-            <div className="label">联系人姓名：</div>
-            <div className="value">{contactName}</div>
-          </div>
-          <div className="public">
-            <div className="label">手机号：</div>
-            <div className="value">+86 {this.formatPhone(smsMobile)}</div>
-          </div>
-          <div className="public">
-            <div className="label">常用邮箱：</div>
-            <div className="value">{this.formatEmail(contactEmail)}</div>
-          </div>
-        </div>
-        {merchantAccountType === 2 ? null : (
-          <div className="group-box">
-            <div className="title">经营信息</div>
-            <div className="public">
-              <div className="label">商户名称：</div>
-              <div className="value">{merchantName}</div>
-            </div>
-            {/* <div className="public">
-            <div className="label">客服电话：</div>
-            <div className="value">+86 186****3700</div>
-          </div> */}
-            <div className="public">
-              <div className="label">经营类目：</div>
-              <div className="value">企业 > 其他 > 其他行业</div>
-            </div>
-            <div className="public">
-              <div className="label">经营地址：</div>
-              <div className="value">
-                {merchantPcdCode ? merchantPcdCode[0] + companyRegAddress : ''}
-              </div>
-            </div>
-            <div className="public">
-              <div className="label">门店门头照片：</div>
-              <div className="value">
-                <img src={ali(merchantDoorPic, 90)} alt="" />
-              </div>
-            </div>
-            <div className="public">
-              <div className="label">门店内景照片：</div>
-              <div className="value">
-                <img src={ali(merchantInnerPic, 90)} alt="" />
-              </div>
-            </div>
-            <div className="public">
-              <div className="label">请输入备注：</div>
-              <Input.TextArea placeholder="请输入" style={{ width: 240 }} ref={this.inputRef} />
-            </div>
-          </div>
-        )}
-
-        <div className="btns-box">
-          <Space size={16}>
-            <Button onClick={() => history.goBack()}>取消</Button>
-            <Button onClick={() => this.handleVerify(0)}>初审拒绝</Button>
-            <Button onClick={() => this.handleVerify(1)} type="primary">
-              初审通过
-            </Button>
-          </Space>
-        </div>
+  return (
+    <Wrapper>
+      {!!data && (
+        <Space size={16} direction="vertical">
+          <Card title="主体信息">
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="主体类型">
+                {
+                  [
+                    { label: '企业', value: 0 },
+                    { label: '个体户', value: 1 },
+                    { label: '个人', value: 2 },
+                  ].find((it) => it.value === data.merchantAccountType)?.label
+                }
+              </Descriptions.Item>
+            </Descriptions>
+          </Card>
+          <Card title="企业信息">
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="企业名称">{data.companyName}</Descriptions.Item>
+              <Descriptions.Item label="注册地址">
+                {getName(data.companyRegPcdCode)}
+                {data.companyRegAddress}
+              </Descriptions.Item>
+              <Descriptions.Item label="统一社会信用代码">{data.companyNo}</Descriptions.Item>
+              <Descriptions.Item label="营业期限">
+                {data.companyNoIndefinite === 0 ? (
+                  <Space size={8}>
+                    <span>区间有效</span>
+                    <span>{moment(data.companyNoStartExpiry).format('YYYY-MM-DD')}</span>
+                    <span>至</span>
+                    <span>{moment(data.companyNoEndExpiry).format('YYYY-MM-DD')}</span>
+                  </Space>
+                ) : (
+                  <Space size={8}>
+                    <span>长期有效</span>
+                    <span>{moment(data.companyNoStartExpiry).format('YYYY-MM-DD')}</span>
+                  </Space>
+                )}
+              </Descriptions.Item>
+              <Descriptions.Item label="统一社会信用代码证">
+                <img src={data.companyNoFile} alt="统一社会信用代码证" />
+              </Descriptions.Item>
+              <Descriptions.Item label="企业名称">{data.companyName}</Descriptions.Item>
+            </Descriptions>
+          </Card>
+          <Card title={data.merchantAccountType === 2 ? '个人信息' : '法人信息'}>
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="证件类型">
+                {
+                  ArtificialPersonIdNoTypeOptions.find(
+                    (it) => it.value === data.artificialPersonIdNoType,
+                  )?.label
+                }
+              </Descriptions.Item>
+              <Descriptions.Item label={data.merchantAccountType === 2 ? '姓名' : '法定代表人姓名'}>
+                {data.artificialPersonName}
+              </Descriptions.Item>
+              <Descriptions.Item label="证件号码">{data.artificialPersonIdNo}</Descriptions.Item>
+              <Descriptions.Item label="出生日期">
+                {moment(data.artificialPersonBirthday).format('YYYY-MM-DD')}
+              </Descriptions.Item>
+              {data.merchantAccountType !== 2 && (
+                <Descriptions.Item label="法人手机号">
+                  {data.artificialPersonMobile}
+                </Descriptions.Item>
+              )}
+              <Descriptions.Item label="证件有效期">
+                {data.artificialPersonIdExpiryType === 0 ? (
+                  <Space size={8}>
+                    <span>区间有效</span>
+                    <span>{moment(data.artificialPersonIdStart).format('YYYY-MM-DD')}</span>
+                    <span>至</span>
+                    <span>{moment(data.artificialPersonIdExpiry).format('YYYY-MM-DD')}</span>
+                  </Space>
+                ) : (
+                  <Space size={8}>
+                    <span>长期有效</span>
+                    <span>{moment(data.artificialPersonIdStart).format('YYYY-MM-DD')}</span>
+                  </Space>
+                )}
+              </Descriptions.Item>
+              <Descriptions.Item label="手持证件照">
+                <img src={data.artificialPersonWithIdCard} alt="手持证件照" />
+              </Descriptions.Item>
+              <Descriptions.Item label="证件照正面">
+                <img src={data.idCardFront} alt="证件照正面" />
+              </Descriptions.Item>
+              <Descriptions.Item label="证件照反面">
+                <img src={data.idCardBack} alt="证件照反面" />
+              </Descriptions.Item>
+            </Descriptions>
+          </Card>
+          <Card title="联系人信息">
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="联系人姓名">{data.contactName}</Descriptions.Item>
+              <Descriptions.Item label="手机号">{data.smsMobile}</Descriptions.Item>
+              <Descriptions.Item label="常用邮箱">{data.contactEmail}</Descriptions.Item>
+            </Descriptions>
+          </Card>
+          <Card title="经营信息">
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="商户名称">{data.merchantName}</Descriptions.Item>
+              <Descriptions.Item label="经营地址">
+                {getName(data.merchantPcdCode)}
+                {data.merchantAddress}
+              </Descriptions.Item>
+              <Descriptions.Item label="门店门头照片">
+                <img src={data.merchantDoorPic} alt="门店门头照片" />
+              </Descriptions.Item>
+              <Descriptions.Item label="门店内景照片">
+                <img src={data.merchantInnerPic} alt="门店内景照片" />
+              </Descriptions.Item>
+              <Descriptions.Item label="收银台照片">
+                <img src={data.merchantCheckoutPic} alt="收银台照片" />
+              </Descriptions.Item>
+              <Descriptions.Item label="补充信息">
+                {/* <img src={data.ee} alt="补充信息" /> */}
+              </Descriptions.Item>
+            </Descriptions>
+          </Card>
+          <Card title="协议信息">
+            <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
+              <Descriptions.Item label="合同照片">
+                {data.contractPicArray?.map((img) => {
+                  return <img src={img} alt="合同照片" />;
+                })}
+              </Descriptions.Item>
+            </Descriptions>
+          </Card>
+        </Space>
+      )}
+      <div className="btns-box">
+        <Space size={16}>
+          <Button onClick={() => history.goBack()}>取消</Button>
+          <Button
+            onClick={() => {
+              form.resetFields();
+              setVisible(true);
+            }}
+          >
+            初审拒绝
+          </Button>
+          <Button onClick={() => handleVerify(1)} type="primary">
+            初审通过
+          </Button>
+        </Space>
       </div>
-    );
-  }
-}
+
+      <Modal
+        title="初审拒绝"
+        visible={visible}
+        width={500}
+        onOk={handleOk}
+        onCancel={() => setVisible(false)}
+      >
+        <Form form={form} component={false}>
+          <Form.Item
+            label="拒绝原因"
+            name="failReason"
+            rules={[{ required: true, message: '请输入拒绝原因' }]}
+          >
+            <Input.TextArea rows={4} />
+          </Form.Item>
+        </Form>
+      </Modal>
+    </Wrapper>
+  );
+};
 
 export default ViewAuth;

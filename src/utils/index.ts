@@ -1,3 +1,4 @@
+import { parse, ParsedUrlQuery } from 'querystring';
 import moment from 'moment';
 import Hashids from 'hashids';
 
@@ -112,3 +113,12 @@ export const disabledDate = (current) => {
 export const disabledNewDate = (current) => {
   return current && current > moment().endOf('day');
 };
+
+export function getPageQuery(search?: string): ParsedUrlQuery {
+  if (search && search.indexOf('?') > -1) {
+    search = search.split('?')[1];
+  } else if (search === undefined) {
+    search = window.location.href.split('?')[1];
+  }
+  return parse(search);
+}

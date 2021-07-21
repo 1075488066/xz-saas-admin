@@ -9,6 +9,7 @@ export interface TableListItem {
   merchantPcdCode: string;
   checkStatus: number;
   companyRegAddress: string;
+  merchantInfoId: number;
 }
 
 interface FormData {

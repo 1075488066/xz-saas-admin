@@ -25,5 +25,6 @@ module.exports = {
     'no-bitwise': 0,
     'no-restricted-syntax': 0,
     'prefer-const': 0,
+    'prefer-destructuring': 0,
   },
 };

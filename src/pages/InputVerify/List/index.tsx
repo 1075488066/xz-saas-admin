@@ -3,8 +3,8 @@ import { Table, Space, Form, Popconfirm, message } from 'antd';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable, useRequest } from 'ahooks';
 import { Link } from 'umi';
-import QueryFrom from './components/QueryForm';
 import { findList, TableListItem } from '@/services/inputVerify';
+import QueryFrom from './components/QueryForm';
 
 const TableList = () => {
   const [form] = Form.useForm();
@@ -55,7 +55,14 @@ const TableList = () => {
           return (
             <Space size={16}>
               {record.checkStatus === 1 ? (
-                <Link to={{ pathname: '/inputVerify/detail', state: record }}>去审核</Link>
+                <Link
+                  to={{
+                    pathname: '/inputVerify/detail',
+                    search: `merchantInfoId=${record.merchantInfoId}`,
+                  }}
+                >
+                  去审核
+                </Link>
               ) : null}
             </Space>
           );
