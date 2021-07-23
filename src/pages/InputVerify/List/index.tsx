@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import { Table, Space, Form, Popconfirm, message } from 'antd';
+import { Table, Space, Form, Button, Modal, message } from 'antd';
 import { PageContainer } from '@ant-design/pro-layout';
 import { useAntdTable, useRequest } from 'ahooks';
 import { Link } from 'umi';
-import { findList, TableListItem } from '@/services/inputVerify';
+import { findList, TableListItem, submitMerchantInfo } from '@/services/inputVerify';
 import QueryFrom from './components/QueryForm';
 
 const TableList = () => {
@@ -13,6 +13,24 @@ const TableList = () => {
     defaultPageSize: 10,
     form,
   });
+
+  // 提交银盛
+  const { run: submitRun } = useRequest(submitMerchantInfo, {
+    manual: true,
+    onSuccess: () => {
+      message.success('提交成功');
+    },
+  });
+
+  const handleCommitToYs = (merchantInfoId) => {
+    Modal.confirm({
+      title: '提交银盛',
+      content: '确定要提交吗？',
+      onOk: () => {
+        submitRun({ merchantInfoId });
+      },
+    });
+  };
 
   const columns = useMemo(() => {
     return [
@@ -54,16 +72,23 @@ const TableList = () => {
         render: (text: number, record: TableListItem) => {
           return (
             <Space size={16}>
-              {record.checkStatus === 1 ? (
-                <Link
-                  to={{
-                    pathname: '/inputVerify/detail',
-                    search: `merchantInfoId=${record.merchantInfoId}`,
-                  }}
-                >
-                  去审核
-                </Link>
-              ) : null}
+              {record.checkStatus === 1 && (
+                <Button type="link">
+                  <Link
+                    to={{
+                      pathname: '/inputVerify/detail',
+                      search: `merchantInfoId=${record.merchantInfoId}`,
+                    }}
+                  >
+                    去审核
+                  </Link>
+                </Button>
+              )}
+              {record.checkStatus === 3 && (
+                <Button type="link" onClick={() => handleCommitToYs(record.merchantInfoId)}>
+                  提交银盛
+                </Button>
+              )}
             </Space>
           );
         },

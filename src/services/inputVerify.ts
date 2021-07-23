@@ -1,4 +1,4 @@
-import { get, post } from '@/utils/request';
+import { fetchPost, get, post } from '@/utils/request';
 import { PaginatedParams } from 'ahooks/lib/useAntdTable';
 
 export interface TableListItem {
@@ -29,3 +29,10 @@ export const findList = ({ current, pageSize }: PaginatedParams[0], formData: Fo
     };
   });
 };
+
+export interface SubmitMerchantInfoParams {
+  merchantInfoId: number;
+}
+// 提交到银盛
+export const submitMerchantInfo = (params: SubmitMerchantInfoParams) =>
+  fetchPost('/saasoperation/sysMerchantInfo/submitMerchantInfo', params);
