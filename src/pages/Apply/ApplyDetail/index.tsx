@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useHistory, useLocation, Link } from 'umi';
 import { Form, Input, Button, message, Select, Radio } from 'antd';
 import { useRequest } from 'ahooks';
-import UploadTool from '@/components/UploadTool';
+import UploadImage from '@/components/UploadImage';
 import {
   addSysMainProductApp,
   updateSysMainProductApp,
@@ -12,6 +12,7 @@ import {
   findSysSubProductList,
 } from '@/services/applyList';
 import './index.less';
+
 const layout = {
   labelCol: {
     span: 3,
@@ -156,7 +157,7 @@ const ApplyDetail: React.FC = ({}) => {
             },
           ]}
         >
-          <UploadTool maxLength={1} />
+          <UploadImage maxLength={1} />
         </Form.Item>
         <Form.Item
           label="所属产品"
