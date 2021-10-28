@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory, useLocation, Link } from 'umi';
 import { Form, Input, Button, message, Select, Radio } from 'antd';
 import { useRequest } from 'ahooks';
-import UploadTool from '@/components/UploadTool';
+import UploadTool from '@/components/UploadImage';
 import {
   addSysMainProductApp,
   updateSysMainProductApp,
@@ -11,6 +11,7 @@ import {
   findSysSubProductList,
 } from '@/services/numberApplyList';
 import './index.less';
+
 const layout = {
   labelCol: {
     span: 3,

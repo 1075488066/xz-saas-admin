@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Select, Input, Form, Radio, Button, Row, Space, message, Cascader } from 'antd';
-import UploadTool from '@/components/UploadTool';
+import UploadTool from '@/components/UploadImage';
 import SkuTable from './components/SkuTable';
 import RichText from './components/RichText';
 import { get, post } from '@/utils/request';

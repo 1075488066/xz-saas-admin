@@ -1,5 +1,6 @@
 import React from 'react';
-import UploadTool from '@/components/UploadTool';
+import UploadTool from '@/components/UploadImage';
+
 interface Props {
   value?: {
     uncheckIcon: string;

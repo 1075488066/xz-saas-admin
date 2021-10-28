@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory, useLocation, Link } from 'umi';
 import { Form, Input, Button, message, Select } from 'antd';
 import { useRequest } from 'ahooks';
-import UploadTool from '@/components/UploadTool';
+import UploadTool from '@/components/UploadImage';
 import {
   addSysMainProduct,
   updateSysMainProduct,
@@ -10,6 +10,7 @@ import {
   findSysMainProductAppTypeList,
 } from '@/services/productList';
 import './index.less';
+
 const layout = {
   labelCol: {
     span: 3,
@@ -84,7 +85,7 @@ const ProductDetail: React.FC = ({}) => {
   // 如果有id 获取数据
   useEffect(() => {
     if (mainProductId) {
-      getProduct.run({ mainProductId: mainProductId });
+      getProduct.run({ mainProductId });
     }
   }, []);
 
