@@ -10,8 +10,8 @@ export default {
   fixSiderbar: true,
   colorWeak: false,
   menu: {
-    locale: true,
-    defaultOpenAll: true,
+    locale: false,
+    defaultOpenAll: false,
   },
   title: '象征技术运营后台',
   pwa: false,

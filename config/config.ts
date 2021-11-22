@@ -14,7 +14,7 @@ export default defineConfig({
   },
   layout: {
     name: '象征技术运营后台',
-    locale: true,
+    locale: false,
     siderWidth: 208,
     logo: '/logo.png',
   },
