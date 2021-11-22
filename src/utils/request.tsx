@@ -112,3 +112,151 @@ export function fetchGet<T = any>(url: string, params = {}, config = {}) {
     });
   });
 }
+
+export interface PromiseResult<T> {
+  code: string | number;
+  data: T;
+  message: string;
+}
+
+function httpCallback<T>({
+  res,
+  resolve,
+  reject,
+  options,
+}: {
+  res: PromiseResult<T>;
+  resolve:
+    | ((value: T | PromiseLike<T>) => void)
+    | ((value: PromiseResult<T> | PromiseResult<PromiseLike<T>>) => void);
+  reject: (reason?: any) => void;
+  options?: OptionsWithFull;
+}) {
+  const result: any = options?.full ? res : res.data;
+  if (Number(res.code) === 200) {
+    resolve(result);
+  } else if (
+    res.code === 500001 ||
+    res.code === 500002 ||
+    res.code === 500003 ||
+    res.code === 500004 ||
+    res.code === 500005
+  ) {
+    // 跳转到登录页面前，取消其他所有网络请求
+    // cancelAllRequest();
+    message.error(res.message || '请求失败～');
+    history.push('/user/login');
+  } else {
+    message.error(res.message || '请求失败～');
+    reject(res);
+  }
+}
+
+interface Options {
+  full?: true | false;
+}
+interface OptionsWithFull extends Options {
+  full: true;
+}
+
+function httpPost<T>(
+  url: string,
+  data?: Record<string, any>,
+  config?: Record<string, any>,
+): Promise<T>;
+function httpPost<T>(
+  url: string,
+  data?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: OptionsWithFull,
+): Promise<PromiseResult<T>>;
+function httpPost<T>(
+  url: string,
+  data?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: Options,
+): Promise<T>;
+function httpPost<T = any>(
+  url: string,
+  data?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: any,
+) {
+  // return new Promise<PromiseResult<T>>((resolve, reject) => {
+  //   request<PromiseResult<T>>(url, {
+  //     method: 'POST',
+  //     data,
+  //     ...config,
+  //   }).then((res) => {
+  //     httpCallback<T>({ res, resolve, reject });
+  //   });
+  // });
+  return http<T>({ url, method: 'post', data, config, options });
+}
+export { httpPost };
+
+function httpGet<T>(
+  url: string,
+  params?: Record<string, any>,
+  config?: Record<string, any>,
+): Promise<T>;
+function httpGet<T>(
+  url: string,
+  params?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: OptionsWithFull,
+): Promise<PromiseResult<T>>;
+function httpGet<T>(
+  url: string,
+  params?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: Options,
+): Promise<T>;
+// 单请求
+function httpGet<T = any>(
+  url: string,
+  params?: Record<string, any>,
+  config?: Record<string, any>,
+  options?: any,
+) {
+  // return new Promise<PromiseResult<T>>((resolve, reject) => {
+  //   request<PromiseResult<T>>(url, { method: 'GET', params, ...config }).then((res) => {
+  //     httpCallback<T>({ res, resolve, reject });
+  //   });
+  // });
+  return http<T>({ url, method: 'get', data: params, config, options });
+}
+export { httpGet };
+
+function http<T>({
+  url,
+  method,
+  data,
+  config,
+  options,
+}: {
+  url: string;
+  method: 'get' | 'post';
+  data?: Record<string, any>;
+  config?: Record<string, any>;
+  options?: any;
+}) {
+  return new Promise<T>((resolve, reject) => {
+    const p =
+      method === 'get'
+        ? request<PromiseResult<T>>(url, { method: 'GET', params: data, ...config })
+        : request<PromiseResult<T>>(url, {
+            method: 'POST',
+            data,
+            ...config,
+          });
+    p.then((res) => {
+      httpCallback<T>({ res, resolve, reject, options });
+    }).catch((err) => {
+      if (err && err.message === 'Network Error') {
+        message.error('网络异常，请稍后重试～');
+      }
+      reject(err);
+    });
+  });
+}
