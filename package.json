@@ -6,7 +6,7 @@
   "scripts": {
     "analyze": "cross-env ANALYZE=1 umi build",
     "build:beta": "cross-env REACT_APP_API_ENV=beta umi build",
-    "deploy:beta": "scp -r ./dist/* nginx@47.118.52.245:/front/admintest",
+    "deploy:beta": "yarn run build:beta && scp -r ./dist/* nginx@47.118.52.245:/front/admintest",
     "build:prod": "cross-env REACT_APP_API_ENV=prod umi build",
     "deploy": "npm run site && npm run gh-pages",
     "dev": "npm run start:dev",
@@ -85,7 +85,7 @@
     "@umijs/fabric": "^2.6.2",
     "@umijs/plugin-blocks": "^2.0.5",
     "@umijs/plugin-esbuild": "^1.0.1",
-    "@umijs/preset-ant-design-pro": "^1.2.0",
+    "@umijs/preset-ant-design-pro": "^1.3.3",
     "@umijs/preset-react": "^1.8.17",
     "@umijs/preset-ui": "^2.1.11",
     "carlo": "^0.9.46",
