@@ -53,7 +53,7 @@ const PriceArea: React.FC<IProps> = () => {
     form,
     defaultParams: [
       {
-        pageSize: 1,
+        pageSize: 10,
         current: 1,
       },
       $location.query,

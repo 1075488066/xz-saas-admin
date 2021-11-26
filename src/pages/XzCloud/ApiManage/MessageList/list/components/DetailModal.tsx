@@ -94,6 +94,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
         result.push({ productAppType: productType, productAppId: productId } as never);
       }
     }
+    // debugger;
     if (info?.openMessageTemplateId) {
       updateRun({
         ...values,
@@ -103,8 +104,6 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
     } else {
       await addRun({ ...values, appJoinDTOS: result });
     }
-    // 新增
-    await addRun(values);
     onChange?.();
     handleClose();
   }, [addRun, form, handleClose, info?.openMessageTemplateId, onChange, productlist, updateRun]);
