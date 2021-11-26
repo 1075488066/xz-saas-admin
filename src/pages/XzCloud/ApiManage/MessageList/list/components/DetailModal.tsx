@@ -1,11 +1,15 @@
-import React, { forwardRef, useCallback, useImperativeHandle } from 'react';
-import { Modal, Form, Input, message } from 'antd';
+import React, { forwardRef, useCallback, useContext, useImperativeHandle, useState } from 'react';
+import { Modal, Form, Input, message, TreeSelect } from 'antd';
 import { useRequest } from 'ahooks';
 import useModalState from '@/hooks/useModalState';
-import BaseSelect from '@/components/BaseSelect';
-import AreaCode from '@/constant/AreaCode';
-import type { CreateUserInfoParams } from '../../service';
-import { createUserInfo } from '../../service';
+import Context from './Context';
+import {
+  saasoperationOpenMessageAddMessageTemplate,
+  saasoperationOpenMessageUpdateMessageTemplate,
+  saasoperationOpenMessageFindMessageTemplate,
+} from '../../service';
+import { trans } from '@/utils/tree';
+import { map } from 'lodash';
 
 const formItemLayout = {
   labelCol: {
@@ -17,7 +21,7 @@ const formItemLayout = {
 };
 
 export interface DetailModalRefProps {
-  open: () => void;
+  open: (record?) => void;
   close: () => void;
 }
 
@@ -29,28 +33,81 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
   { onChange },
   ref,
 ) => {
+  const { typelist, productlist } = useContext(Context);
+  const [info, setInfo] = useState({}) as any;
   const { visible, handleOpen, handleClose } = useModalState({
+    afterOpen(record) {
+      if (record) {
+        setInfo(record);
+        detailRun({
+          openMessageTemplateId: record.openMessageTemplateId,
+        });
+      }
+    },
     beforeClose: () => {
       form.resetFields();
     },
   });
-  const [form] = Form.useForm<CreateUserInfoParams>();
+  const [form] = Form.useForm<any>();
+
+  const { run: detailRun } = useRequest(saasoperationOpenMessageFindMessageTemplate, {
+    manual: true,
+    onSuccess(data) {
+      // debugger;
+      form.setFieldsValue({
+        ...data,
+        appJoinDTOS: map(data?.openMessageAppJoinVOS, 'productAppId'),
+      });
+    },
+    throwOnError: true,
+  });
 
   // 添加
-  const { run: addRun, loading: addLoading } = useRequest(createUserInfo, {
-    manual: true,
-    onSuccess: () => {
-      message.success('添加成功');
+  const { run: addRun, loading: addLoading } = useRequest(
+    saasoperationOpenMessageAddMessageTemplate,
+    {
+      manual: true,
+      onSuccess: () => {
+        message.success('添加成功');
+      },
     },
-  });
+  );
+
+  const { run: updateRun, loading: updateLoading } = useRequest(
+    saasoperationOpenMessageUpdateMessageTemplate,
+    {
+      manual: true,
+      onSuccess: () => {
+        message.success('修改成功');
+      },
+    },
+  );
 
   const handleOk = useCallback(async () => {
     const values = await form.validateFields();
+    const result = [];
+    const list = trans({ list: productlist, chilrenName: 'children' });
+    for (let item of list) {
+      const each: any = item;
+      const { productType, productId } = item;
+      if (values.appJoinDTOS.includes(each?.productId)) {
+        result.push({ productAppType: productType, productAppId: productId } as never);
+      }
+    }
+    if (info?.openMessageTemplateId) {
+      updateRun({
+        ...values,
+        appJoinDTOS: result,
+        openMessageTemplateId: info?.openMessageTemplateId,
+      });
+    } else {
+      await addRun({ ...values, appJoinDTOS: result });
+    }
     // 新增
     await addRun(values);
     onChange?.();
     handleClose();
-  }, [addRun, form, handleClose, onChange]);
+  }, [addRun, form, handleClose, info?.openMessageTemplateId, onChange, productlist, updateRun]);
 
   /** 对外提供功能 */
   useImperativeHandle(ref, () => ({
@@ -71,46 +128,65 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
       <Form
         form={form}
         {...formItemLayout}
-        initialValues={{
-          /** 区号 */
-          mobileAreaNo: '+86',
-        }}
+        initialValues={
+          {
+            /** 区号 */
+          }
+        }
       >
-        <Form.Item label="用户手机号">
-          <Input.Group compact>
-            <Form.Item
-              name="mobileAreaNo"
-              rules={[
-                {
-                  required: true,
-                  message: '请选择区号',
-                },
-              ]}
-              style={{ marginBottom: 0 }}
-            >
-              <BaseSelect
-                style={{ width: 80 }}
-                allowClear={false}
-                optionList={AreaCode}
-                labelKey="name"
-                valueKey="code"
-                placeholder="区号"
-                maxLength={20}
-              />
-            </Form.Item>
-            <Form.Item
-              name="mobileNo"
-              rules={[
-                {
-                  required: true,
-                  message: '请输入手机号',
-                },
-              ]}
-              style={{ marginBottom: 0 }}
-            >
-              <Input style={{ width: 250 }} placeholder="请输入手机号" maxLength={11} />
-            </Form.Item>
-          </Input.Group>
+        <Form.Item
+          required
+          label="消息名称"
+          name="msgName"
+          rules={[{ required: true, message: '消息名称不能为空' }]}
+        >
+          <Input placeholder="请输入消息名称" />
+        </Form.Item>
+        <Form.Item
+          required
+          label="消息路径"
+          name="docUrl"
+          rules={[{ required: true, message: '消息路径不能为空' }]}
+        >
+          <Input placeholder="请输入消息路径" />
+        </Form.Item>
+        <Form.Item
+          name="msgType"
+          label="分类"
+          rules={[{ required: true, message: '分类不能为空' }]}
+        >
+          <TreeSelect
+            style={{ width: '100%' }}
+            dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
+            treeData={typelist}
+            placeholder="请选择分类"
+            treeDefaultExpandAll
+            allowClear
+            // multiple
+          />
+        </Form.Item>
+        <Form.Item
+          required
+          label="Event事件"
+          name="eventCode"
+          rules={[{ required: true, message: 'Event事件不能为空' }]}
+        >
+          <Input placeholder="请输入Event事件" />
+        </Form.Item>
+        <Form.Item
+          name="appJoinDTOS"
+          label="适用产品"
+          rules={[{ required: true, message: '适用产品不能为空' }]}
+        >
+          <TreeSelect
+            style={{ width: '100%' }}
+            dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
+            treeData={productlist}
+            placeholder="请选择适用产品"
+            treeDefaultExpandAll
+            multiple
+            allowClear
+          />
         </Form.Item>
       </Form>
     </Modal>

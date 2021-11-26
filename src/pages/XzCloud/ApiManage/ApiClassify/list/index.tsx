@@ -1,17 +1,23 @@
 import React from 'react';
 import { Form } from 'antd';
-import { useAntdTable } from 'ahooks';
+import { useAntdTable, useRequest } from 'ahooks';
 import Context from './components/Context';
 import Table from './components/Table';
 import QueryForm from './components/QueryForm';
-import type { SelectUserInfoListForm } from '../service';
-import { selectUserInfoListForTable } from '../service';
+import {
+  saasoperationOpenMessageTypeDroplist,
+  saasoperationOpenMessageTypeForTable,
+} from '../service';
+import { bfs } from '@/utils/tree';
 
 interface IProps {}
 
 const PriceArea: React.FC<IProps> = () => {
-  const [form] = Form.useForm<SelectUserInfoListForm>();
-  const tableRes = useAntdTable(selectUserInfoListForTable, {
+  const { data: typelist } = useRequest(saasoperationOpenMessageTypeDroplist, {
+    initialData: [],
+  });
+  const [form] = Form.useForm<any>();
+  const tableRes = useAntdTable(saasoperationOpenMessageTypeForTable, {
     initialData: {
       total: 0,
       list: [],
@@ -20,11 +26,25 @@ const PriceArea: React.FC<IProps> = () => {
     form,
   });
 
+  bfs({
+    list: typelist || [],
+    chilrenName: 'dtoList',
+    selfId: 'messageTypeId',
+    parentId: 'messageTypeParentId',
+    transform: {
+      title: 'messageTypeName',
+      value: 'messageTypeId',
+      children: 'dtoList',
+      key: 'messageTypeId',
+    },
+  });
+
   return (
     <Context.Provider
       value={{
         form,
         tableRes,
+        typelist,
       }}
     >
       <QueryForm />

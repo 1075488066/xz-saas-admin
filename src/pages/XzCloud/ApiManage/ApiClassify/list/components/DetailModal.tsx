@@ -1,11 +1,9 @@
-import React, { forwardRef, useCallback, useImperativeHandle } from 'react';
-import { Modal, Form, Input, message } from 'antd';
+import React, { forwardRef, useCallback, useContext, useImperativeHandle, useState } from 'react';
+import { Modal, Form, Input, message, TreeSelect } from 'antd';
 import { useRequest } from 'ahooks';
 import useModalState from '@/hooks/useModalState';
-import BaseSelect from '@/components/BaseSelect';
-import AreaCode from '@/constant/AreaCode';
-import type { CreateUserInfoParams } from '../../service';
-import { createUserInfo } from '../../service';
+import { saasoperationOpenMessageTypeAdd } from '../../service';
+import Context from './Context';
 
 const formItemLayout = {
   labelCol: {
@@ -17,7 +15,7 @@ const formItemLayout = {
 };
 
 export interface DetailModalRefProps {
-  open: () => void;
+  open: (record?, type?) => void;
   close: () => void;
 }
 
@@ -30,14 +28,31 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
   ref,
 ) => {
   const { visible, handleOpen, handleClose } = useModalState({
+    afterOpen(record, type) {
+      if (record) {
+        if (type == 'edit') {
+          form.setFieldsValue({
+            ...record,
+          });
+        } else {
+          // console.log('add')
+          form.setFieldsValue({
+            messageTypeParentId: record.messageTypeId,
+          });
+        }
+        setInfo({ ...record, type });
+      }
+    },
     beforeClose: () => {
       form.resetFields();
+      setInfo({});
     },
   });
-  const [form] = Form.useForm<CreateUserInfoParams>();
-
+  const [form] = Form.useForm<any>();
   // 添加
-  const { run: addRun, loading: addLoading } = useRequest(createUserInfo, {
+  const [info, setInfo] = useState({} as any);
+  const { typelist } = useContext(Context);
+  const { run: addRun, loading: addLoading } = useRequest(saasoperationOpenMessageTypeAdd, {
     manual: true,
     onSuccess: () => {
       message.success('添加成功');
@@ -46,11 +61,17 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 
   const handleOk = useCallback(async () => {
     const values = await form.validateFields();
-    // 新增
-    await addRun(values);
+    if (info.type == 'add') {
+      await addRun(values);
+    } else {
+      await addRun({
+        ...values,
+        messageTypeId: info.messageTypeId,
+      });
+    }
     onChange?.();
     handleClose();
-  }, [addRun, form, handleClose, onChange]);
+  }, [addRun, form, handleClose, info.messageTypeId, info.type, onChange]);
 
   /** 对外提供功能 */
   useImperativeHandle(ref, () => ({
@@ -68,49 +89,32 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
       maskClosable={false}
       confirmLoading={addLoading}
     >
-      <Form
-        form={form}
-        {...formItemLayout}
-        initialValues={{
-          /** 区号 */
-          mobileAreaNo: '+86',
-        }}
-      >
-        <Form.Item label="用户手机号">
-          <Input.Group compact>
-            <Form.Item
-              name="mobileAreaNo"
-              rules={[
-                {
-                  required: true,
-                  message: '请选择区号',
-                },
-              ]}
-              style={{ marginBottom: 0 }}
-            >
-              <BaseSelect
-                style={{ width: 80 }}
-                allowClear={false}
-                optionList={AreaCode}
-                labelKey="name"
-                valueKey="code"
-                placeholder="区号"
-                maxLength={20}
-              />
-            </Form.Item>
-            <Form.Item
-              name="mobileNo"
-              rules={[
-                {
-                  required: true,
-                  message: '请输入手机号',
-                },
-              ]}
-              style={{ marginBottom: 0 }}
-            >
-              <Input style={{ width: 250 }} placeholder="请输入手机号" maxLength={11} />
-            </Form.Item>
-          </Input.Group>
+      <Form form={form} {...formItemLayout} initialValues={{}}>
+        <Form.Item
+          required
+          label="分类名称"
+          name="messageTypeName"
+          rules={[{ required: true, message: '分类名称不能为空' }]}
+        >
+          <Input placeholder="请输入分类名称" />
+        </Form.Item>
+        <Form.Item name="messageTypeParentId" label="上级类目">
+          <TreeSelect
+            style={{ width: '100%' }}
+            dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
+            treeData={[
+              ...typelist,
+              {
+                title: '没有上级',
+                value: -1,
+                key: -1,
+              },
+            ]}
+            placeholder="请选择上级类目"
+            disabled={info.type == 'add'}
+            treeDefaultExpandAll
+            allowClear
+          />
         </Form.Item>
       </Form>
     </Modal>

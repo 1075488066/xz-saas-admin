@@ -1,55 +1,91 @@
+// 消息类型
 import { httpGet, httpPost } from '@/utils/request';
-import type { PaginatedParams } from 'ahooks/lib/useAntdTable';
-import type { PageParams, PageRes } from '@/services/public';
+import { PageParams, PageRes, PaginatedParams } from '@/services/public';
 
-export type SelectUserInfoListForm = {
-  mobileNo: string;
-};
-export type SelectUserInfoListParams = SelectUserInfoListForm & PageParams;
-export interface SelectUserInfoListItem {
-  createDate: string;
-  createSysEnabledNum: number;
-  createSysExpireNum: number;
-  createUser: string;
-  mobileNo: string;
-  serverId: number;
-  source: string;
-  useSysEnabledNum: number;
-  useSysExpireNum: number;
-  userId: number;
-  userStatus: number;
-  username: string;
+// 消息类型添加
+export interface SaasoperationOpenMessageTypeAddParams {
+  /* 分类id */
+  messageTypeId: number;
+
+  /* 父级id */
+  messageTypeParentId: number;
+
+  /* 名字 */
+  messageTypeName: string;
 }
-export const selectUserInfoList = (params: SelectUserInfoListParams) =>
-  httpGet<PageRes<SelectUserInfoListItem>>('/gmcuser/xz/userInfo/selectList', params);
-export const selectUserInfoListForTable = (
+export const saasoperationOpenMessageTypeAdd = (params: SaasoperationOpenMessageTypeAddParams) =>
+  httpPost('/saasoperation/openMessageType/add', params);
+
+// 消息类型删除
+export interface SaasoperationOpenMessageTypeDelParams {
+  /* 分类id */
+  messageTypeId: number;
+}
+export const saasoperationOpenMessageTypeDel = (params: SaasoperationOpenMessageTypeDelParams) =>
+  httpGet('/saasoperation/openMessageType/del', params);
+
+// 消息类型分类
+export interface SaasoperationOpenMessageTypeListRes {
+  /* id */
+  messageTypeId: number;
+
+  /* 父级id */
+  messageTypeParentId: number;
+  orderBy: number;
+
+  /* 消息个数 */
+  messageCount: number;
+
+  /* api个数 */
+  apiCount: number;
+
+  /* 名字 */
+  messageTypeName: string;
+
+  /* 字级列表 */
+  dtoList: any[];
+}
+export const saasoperationOpenMessageTypeList = (param) => {
+  console.log('exe');
+  return httpGet<SaasoperationOpenMessageTypeListRes[]>(
+    '/saasoperation/openMessageType/list',
+    param,
+  );
+};
+
+export const saasoperationOpenMessageTypeForTable = (
   pageParams: PaginatedParams[0],
-  formData: SelectUserInfoListForm,
+  formData: any,
 ) => {
-  return selectUserInfoList({
+  console.log(111);
+  return saasoperationOpenMessageTypeList({
     currentPage: pageParams.current,
     pageSize: pageParams.pageSize,
     ...formData,
   }).then((data) => {
     return {
-      total: data.total,
-      list: data.records,
+      total: 1,
+      list: data,
     };
   });
 };
 
-// 冻结
-export const frozenUserInfo = (userId: number) =>
-  httpPost(`/gmcuser/xz/userInfo/frozen?userId=${userId}`);
-
-// 冻结
-export const unfrozenUserInfo = (userId: number) =>
-  httpPost(`/gmcuser/xz/userInfo/unfrozen?userId=${userId}`);
-
-// 新建
-export interface CreateUserInfoParams {
-  mobileAreaNo: string;
-  mobileNo: string;
+// 消息类型下拉列表
+export interface SaasoperationOpenMessageTypeDroplistRes {
+  messageTypeId: number;
+  messageTypeName: string;
+  dtoList: any[];
 }
-export const createUserInfo = (params: CreateUserInfoParams) =>
-  httpPost('/gmcuser/xz/userInfo/create', params);
+export const saasoperationOpenMessageTypeDroplist = () =>
+  httpGet<SaasoperationOpenMessageTypeDroplistRes[]>('/saasoperation/openMessageType/droplist');
+
+// 消息类型移动
+export interface SaasoperationOpenMessageTypeMoveParams {
+  /* 类型id */
+  messageTypeId: number;
+
+  /* 0 上移 1-下移 */
+  type: number;
+}
+export const saasoperationOpenMessageTypeMove = (params: SaasoperationOpenMessageTypeMoveParams) =>
+  httpGet('/saasoperation/openMessageType/move', params);

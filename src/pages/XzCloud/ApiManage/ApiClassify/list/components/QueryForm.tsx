@@ -11,8 +11,8 @@ const QueryForm: React.FC = () => {
 
   return (
     <TableQueryForm search={search} onFinish={search.submit} form={form}>
-      <Form.Item label="账号" name="mobileNo">
-        <Input placeholder="请输入账号" allowClear />
+      <Form.Item label="分类名称" name="messageTypeName">
+        <Input placeholder="请输入分类名称" />
       </Form.Item>
     </TableQueryForm>
   );

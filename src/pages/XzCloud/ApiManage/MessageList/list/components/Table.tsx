@@ -4,8 +4,7 @@ import { Button, Table, message, Popconfirm, Space } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import TableWrap from '@/components/TableWrap';
-import type { SelectUserInfoListItem } from '../../service';
-import { frozenUserInfo, unfrozenUserInfo } from '../../service';
+import { saasoperationOpenMessageDeleteMessageTemplate } from '../../service';
 import Context from './Context';
 import type { DetailModalRefProps } from './DetailModal';
 import DetailModal from './DetailModal';
@@ -19,77 +18,26 @@ const EditableTable: React.FC<IProps> = () => {
   } = useContext(Context);
 
   // 冻结
-  const { run: frozenRun, loading: frozenLoading } = useRequest(frozenUserInfo, {
-    manual: true,
-    onSuccess: () => {
-      message.success('冻结成功');
-      // 刷新表格数据
-      search.submit();
+  const { run: deleteRun, loading: deleteLoading } = useRequest(
+    saasoperationOpenMessageDeleteMessageTemplate,
+    {
+      manual: true,
+      onSuccess: () => {
+        message.success('操作成功');
+        // 刷新表格数据
+        search.submit();
+      },
     },
-  });
-
-  // 解除 冻结
-  const { run: unfrozenRun, loading: unfrozenLoading } = useRequest(unfrozenUserInfo, {
-    manual: true,
-    onSuccess: () => {
-      message.success('解冻成功');
-      // 刷新表格数据
-      search.submit();
-    },
-  });
+  );
 
   const columns = useMemo(
     () =>
       [
-        {
-          title: '用户',
-          width: 120,
-          dataIndex: 'username',
-        },
-        {
-          title: '登录账号',
-          width: 120,
-          dataIndex: 'mobileNo',
-        },
-        {
-          title: '创建系统',
-          width: 120,
-          render: (text, record) => {
-            return (
-              <Space>
-                <span style={{ color: '#15C669' }}>{record.createSysEnabledNum}</span>
-                <span style={{ color: '#F24E1F' }}>{record.createSysExpireNum}</span>
-              </Space>
-            );
-          },
-        },
-        {
-          title: '使用系统',
-          width: 120,
-          render: (text, record) => {
-            return (
-              <Space>
-                <span style={{ color: '#15C669' }}>{record.useSysEnabledNum}</span>
-                <span style={{ color: '#F24E1F' }}>{record.useSysExpireNum}</span>
-              </Space>
-            );
-          },
-        },
-        {
-          title: '来源',
-          width: 120,
-          dataIndex: 'source',
-        },
-        {
-          title: '创建人',
-          width: 120,
-          dataIndex: 'createUser',
-        },
-        {
-          title: '创建时间',
-          width: 120,
-          dataIndex: 'createDate',
-        },
+        { title: '消息名称', dataIndex: 'msgName', width: 80 },
+        { title: '消息路径', dataIndex: 'docUrl', width: 80 },
+        { title: '分类', dataIndex: 'typeName', width: 80 },
+        { title: 'Event事件', dataIndex: 'eventCode', width: 80 },
+        { title: '适用产品', dataIndex: 'productName', width: 80, ellipsis: true },
         {
           title: '操作',
           width: 80,
@@ -97,30 +45,36 @@ const EditableTable: React.FC<IProps> = () => {
           align: 'left',
           render: (text, record) => {
             return (
-              <Space>
-                {record.userStatus != 1 && (
-                  <Popconfirm onConfirm={() => frozenRun(record.userId)} title="是否要冻结该账号？">
-                    <Button type="link">冻结</Button>
-                  </Popconfirm>
-                )}
-                {record.userStatus == 1 && (
-                  <Button type="link" onClick={() => unfrozenRun(record.userId)}>
-                    解冻
-                  </Button>
-                )}
+              <Space size={0}>
+                <Button
+                  type="link"
+                  onClick={() => {
+                    detailModalRef.current?.open(record);
+                  }}
+                >
+                  编辑
+                </Button>
+                <Popconfirm
+                  onConfirm={() => {
+                    deleteRun({ openMessageTemplateId: record.openMessageTemplateId });
+                  }}
+                  title="是否要删除该账号？"
+                >
+                  <Button type="link">删除</Button>
+                </Popconfirm>
               </Space>
             );
           },
         },
-      ] as ColumnsType<SelectUserInfoListItem>,
-    [frozenRun],
+      ] as ColumnsType<any>,
+    [deleteRun],
   );
 
   const columnsWidth = useMemo(() => {
     return columns.reduce((res, item) => {
       return res + (item.width as number);
     }, 0);
-  }, []);
+  }, [columns]);
 
   return (
     <>
@@ -139,7 +93,7 @@ const EditableTable: React.FC<IProps> = () => {
       >
         <Table
           {...tableProps}
-          loading={tableProps.loading || frozenLoading || unfrozenLoading}
+          loading={tableProps.loading}
           rowKey="userId"
           bordered={false}
           columns={columns}
@@ -147,7 +101,7 @@ const EditableTable: React.FC<IProps> = () => {
           size="small"
           pagination={false}
           sticky={{
-            offsetHeader: tableProps.loading || frozenLoading || unfrozenLoading ? 0 : 56,
+            offsetHeader: tableProps.loading ? 0 : 56,
           }}
         />
       </TableWrap>

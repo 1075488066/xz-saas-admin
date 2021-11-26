@@ -1,23 +1,66 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Form } from 'antd';
-import { useAntdTable } from 'ahooks';
+import { useAntdTable, useRequest } from 'ahooks';
 import Context from './components/Context';
 import Table from './components/Table';
 import QueryForm from './components/QueryForm';
-import type { SelectUserInfoListForm } from '../service';
-import { selectUserInfoListForTable } from '../service';
+import type {} from '../service';
+import { saasoperationOpenApiInfoFindApiInfoForTable } from '../service';
+import {
+  saasoperationOpenMessageTypeDroplist,
+  saasoperationSysMainProductAppFindTreeProduct,
+} from '../../service';
+import { bfs } from '@/utils/tree';
+import { useLocation } from 'umi';
 
 interface IProps {}
-
 const PriceArea: React.FC<IProps> = () => {
-  const [form] = Form.useForm<SelectUserInfoListForm>();
-  const tableRes = useAntdTable(selectUserInfoListForTable, {
+  const { data: typelist } = useRequest(saasoperationOpenMessageTypeDroplist, {
+    initialData: [],
+  });
+  const { data: productlist } = useRequest(saasoperationSysMainProductAppFindTreeProduct, {
+    initialData: [],
+  });
+  const $location = useLocation() as any;
+  const [form] = Form.useForm<any>();
+  const tableRes = useAntdTable(saasoperationOpenApiInfoFindApiInfoForTable, {
     initialData: {
       total: 0,
       list: [],
     },
     defaultPageSize: 20,
+    defaultParams: [
+      {
+        pageSize: 1,
+        current: 1,
+      },
+      $location.query,
+    ],
     form,
+  });
+  bfs({
+    list: typelist,
+    chilrenName: 'dtoList',
+    selfId: 'messageTypeId',
+    parentId: 'messageTypeParentId',
+    transform: {
+      title: 'messageTypeName',
+      value: 'messageTypeId',
+      children: 'dtoList',
+      key: 'messageTypeId',
+    },
+  });
+  bfs({
+    list: productlist,
+    chilrenName: 'subProducts',
+    selfId: 'productId',
+    parentId: 'parentId',
+    transform: {
+      title: 'productName',
+      value: 'productId',
+      children: 'subProducts',
+      key: 'productId',
+    },
   });
 
   return (
@@ -25,6 +68,8 @@ const PriceArea: React.FC<IProps> = () => {
       value={{
         form,
         tableRes,
+        typelist,
+        productlist,
       }}
     >
       <QueryForm />
@@ -34,3 +79,6 @@ const PriceArea: React.FC<IProps> = () => {
 };
 
 export default PriceArea;
+function usegemo(arg0: () => void, arg1: never[]) {
+  throw new Error('Function not implemented.');
+}
