@@ -1,28 +1,28 @@
 .authority-page {
   .header-wrap {
-    background: white;
     padding: 16px 28px;
+    background: white;
   }
 
   .main-wrap {
-    margin-top: 16px;
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    grid-template-rows: 100vh;
     grid-column-gap: 16px;
+    grid-template-rows: 100vh;
+    grid-template-columns: 1fr 2fr;
+    margin-top: 16px;
 
     .auth-tree-wrap {
-      background: white;
-      padding: 16px;
       box-sizing: border-box;
+      padding: 16px;
       overflow-y: scroll;
+      background: white;
     }
 
     .right-wrap {
       display: grid;
-      grid-template-columns: 1fr;
 
       grid-row-gap: 16px;
+      grid-template-columns: 1fr;
 
       .auth-detail-wrap {
         background: white;
@@ -37,14 +37,14 @@
 
 .api-dialog-wrap {
   display: grid;
-  grid-template-columns: 6fr 4fr;
   grid-column-gap: 24px;
+  grid-template-columns: 6fr 4fr;
 
   .api-dialog-header {
     height: 50px;
-    line-height: 50px;
-    font-size: 18px;
     font-weight: 500;
+    font-size: 18px;
+    line-height: 50px;
 
     .api-dialog-header-form-wrap {
       display: flex;
@@ -60,19 +60,21 @@
 }
 
 .auth-detail-scrollView {
-  padding: 16px;
   box-sizing: border-box;
   height: 100%;
+  padding: 16px;
   overflow-y: auto;
 }
 
 .menus-icon {
   display: flex;
   align-items: center;
+  text-align: center;
 
   .menu-item {
-    text-align: center;
+    flex: 0 0 80px;
     margin-right: 16px;
+    text-align: center;
   }
 }
 

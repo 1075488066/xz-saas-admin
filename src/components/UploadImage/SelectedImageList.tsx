@@ -110,20 +110,20 @@ export const ImageListWrapper = styled.ul`
   display: flex;
   flex-wrap: wrap;
   li {
-    cursor: pointer;
+    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex: 0 0 90px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     height: 90px;
-    overflow: hidden;
-    border: 1px solid #d9d9d9;
-    padding: 5px;
     margin-right: 6px;
     margin-bottom: 6px;
-    box-sizing: border-box;
-    position: relative;
+    padding: 5px;
+    overflow: hidden;
     background-color: white;
+    border: 1px solid #d9d9d9;
+    cursor: pointer;
     transition: all 1s;
     /* &.drop-over {
       border: 1px solid #1969f1;
@@ -132,9 +132,9 @@ export const ImageListWrapper = styled.ul`
       display: block;
       width: 100%;
       height: 100%;
-      background-size: contain;
-      background-position: center center;
       background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
     }
     &:hover {
       .selected-image-item-mask {
@@ -142,17 +142,17 @@ export const ImageListWrapper = styled.ul`
       }
     }
     .selected-image-item-mask {
-      display: none;
       position: absolute;
       top: 0;
-      left: 0;
       right: 0;
       bottom: 0;
-      background-color: #00000049;
-      text-align: center;
-      line-height: 100px;
+      left: 0;
+      display: none;
       color: #fff;
       font-size: 18px;
+      line-height: 100px;
+      text-align: center;
+      background-color: #00000049;
     }
   }
 `;

@@ -23,9 +23,9 @@ const MenusIcon: React.FC<Props> = ({ value, onChange, disabled }) => {
         <UploadTool
           disabled={disabled}
           maxLength={1}
-          value={value?.uncheckIcon}
+          value={value?.uncheckIcon ? [value?.uncheckIcon] : []}
           onChange={(e: any) => {
-            handleChange(e, 0);
+            handleChange(e?.[0], 0);
           }}
         />
         <div className="">未选中样式</div>
@@ -34,9 +34,9 @@ const MenusIcon: React.FC<Props> = ({ value, onChange, disabled }) => {
         <UploadTool
           disabled={disabled}
           maxLength={1}
-          value={value?.checkIcon}
+          value={value?.checkIcon ? [value?.checkIcon] : []}
           onChange={(e: any) => {
-            handleChange(e, 1);
+            handleChange(e?.[0], 1);
           }}
         />
         <div className="">选中样式</div>
