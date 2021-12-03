@@ -82,13 +82,14 @@ const ApplyDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
-          mainProductAppIcon: res.data.mainProductAppIcon,
+          multiProductIcon: res.data.multiProductIcon ? [res.data.multiProductIcon] : [],
         });
       }
     },
   });
   // 提交
   const onFinish = (values: any) => {
+    values.multiProductIcon = values.multiProductIcon?.[0];
     if (multiProductId) {
       editApp.run({
         ...values,

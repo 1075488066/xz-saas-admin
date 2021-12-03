@@ -67,12 +67,14 @@ const ProductDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
+          mainProductIcon: res.data.mainProductIcon ? [res.data.mainProductIcon] : [],
         });
       }
     },
   });
   // 提交
   const onFinish = (values: any) => {
+    values.mainProductIcon = values.mainProductIcon?.[0];
     if (mainProductId) {
       editProduct.run({
         ...values,

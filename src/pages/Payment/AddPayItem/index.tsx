@@ -275,6 +275,7 @@ const AddPayItem = ({ location: { state } }) => {
     onSubmit(values);
   };
   const onSubmit = async (params: any) => {
+    params.paidItemIcon = params.paidItemIcon?.[0];
     if (state?.paidItemId) {
       // 编辑
       params.paidItemId = state.paidItemId;
@@ -321,7 +322,7 @@ const AddPayItem = ({ location: { state } }) => {
     const api = '/saasoperation/sysPaidItem/findSysPaidItemById';
     const { data } = await get(api, { paidItemId: state.paidItemId });
     setDataIsLoad(true);
-    form.setFieldsValue(data);
+    form.setFieldsValue({ ...data, paidItemIcon: data.paidItemIcon ? [data.paidItemIcon] : [] });
     const { paidItemType, sysPaidItemDetails, paidItemCountUnit } = data;
     setPaidItemType(paidItemType);
     setUnitIndex(paidItemCountUnit);

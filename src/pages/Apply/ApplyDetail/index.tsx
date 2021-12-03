@@ -88,7 +88,7 @@ const ApplyDetail: React.FC = ({}) => {
       if (res.data) {
         form.setFieldsValue({
           ...res.data,
-          mainProductAppIcon: res.data.mainProductAppIcon,
+          mainProductAppIcon: res.data.mainProductAppIcon ? [res.data.mainProductAppIcon] : [],
         });
         subProductList.run(res.data.mainProductId);
       }
@@ -96,13 +96,14 @@ const ApplyDetail: React.FC = ({}) => {
   });
   // 提交
   const onFinish = (values: any) => {
+    values.mainProductAppIcon = values.mainProductAppIcon?.[0];
     if (mainProductAppId) {
       editApp.run({
         ...values,
         mainProductAppId,
       });
     } else {
-      addApp.run(values);
+      addApp.run({ ...values });
     }
   };
 

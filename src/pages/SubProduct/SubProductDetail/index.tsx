@@ -73,12 +73,14 @@ const SubProductDetail: React.FC = ({}) => {
         form.setFieldsValue({
           ...res.data,
           subProductDependent: res.data.subProductDependent || -99,
+          subProductIcon: res.data.subProductIcon ? [res.data.subProductIcon] : [],
         });
       }
     },
   });
   // 提交
   const onFinish = (values: any) => {
+    values.subProductIcon = values.subProductIcon?.[0];
     values.subProductDependent =
       values.subProductDependent === -99 ? null : values.subProductDependent;
     if (subProductId) {
