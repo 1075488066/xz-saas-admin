@@ -32,7 +32,7 @@ const ImageList: React.FC<IProps> = ({ children }) => {
   return (
     <DndProvider backend={HTML5Backend}>
       <ImageListWrapper>
-        {images?.map((img, index) => {
+        {(images || [])?.map((img, index) => {
           return <ImageItem key={img} index={index} img={img} moveRow={moveRow} onDel={onDel} />;
         })}
         {maxLength > (images.length || 0) && children}

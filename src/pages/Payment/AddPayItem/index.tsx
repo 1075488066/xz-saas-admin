@@ -411,7 +411,7 @@ const AddPayItem = ({ location: { state } }) => {
         {...layout}
         form={form}
         onFinish={onFinish}
-        initialValues={{ paidItemType: 0, paidItemChooseType: 0 }}
+        initialValues={{ paidItemType: 0, paidItemChooseType: 0, paidItemIcon: [] }}
         scrollToFirstError
       >
         <Form.Item
