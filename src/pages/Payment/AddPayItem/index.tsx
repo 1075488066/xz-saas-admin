@@ -130,7 +130,7 @@ const AddPayItem = ({ location: { state } }) => {
       form.setFieldsValue({
         mainProductId,
         paidItemName: [subProductName, mainProductAppName, multiProductName][paidItemType],
-        paidItemIcon: subProductIcon,
+        paidItemIcon: subProductIcon ? [subProductIcon] : [],
       });
     }
   };
