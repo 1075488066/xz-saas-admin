@@ -28,23 +28,26 @@ const QueryForm: React.FC = () => {
       </Form.Item>
       <Form.Item style={{ width: 300 }} label="适用产品">
         <Input.Group>
-          <Form.Item noStyle name="productAppId">
+          <Form.Item noStyle name="product">
             <TreeSelect
               style={{ width: '100%' }}
               dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
               onChange={(value, label, extra) => {
-                const target = searchList.find((item: any) => {
-                  item.productId == value;
-                  form.setFieldsValue({
-                    productAppType: item.productType,
-                  });
+                const target: any = searchList.find((item: any) => {
+                  return item.id == value;
                 });
-                console.log(target);
+                form.setFieldsValue({
+                  productAppType: target?.productType,
+                  productAppId: target?.productId,
+                });
               }}
               treeData={productlist}
               placeholder="适用产品"
               treeDefaultExpandAll
             />
+          </Form.Item>
+          <Form.Item noStyle hidden name="productAppId">
+            <Input />
           </Form.Item>
           <Form.Item noStyle hidden name="productAppType">
             <Input />

@@ -175,7 +175,7 @@ const EditableTable: React.FC<IProps> = (props) => {
           <Button
             type="primary"
             icon={<PlusOutlined />}
-            onClick={() => detailModalRef.current?.open()}
+            onClick={() => detailModalRef.current?.open(null, 'add')}
           >
             添加
           </Button>

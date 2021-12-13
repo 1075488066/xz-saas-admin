@@ -22,6 +22,7 @@ const PriceArea: React.FC<IProps> = () => {
     initialData: [],
   });
   const $location = useLocation() as any;
+  const value = $location?.query?.apiType && Number($location?.query?.apiType);
   const [form] = Form.useForm<any>();
   const tableRes = useAntdTable(saasoperationOpenApiInfoFindApiInfoForTable, {
     initialData: {
@@ -34,7 +35,9 @@ const PriceArea: React.FC<IProps> = () => {
         pageSize: 20,
         current: 1,
       },
-      $location.query,
+      {
+        apiType: value,
+      },
     ],
     form,
   });
@@ -51,15 +54,15 @@ const PriceArea: React.FC<IProps> = () => {
     },
   });
   bfs({
-    list: productlist,
+    list: productlist || [],
     chilrenName: 'subProducts',
-    selfId: 'productId',
+    selfId: 'id',
     parentId: 'parentId',
     transform: {
       title: 'productName',
-      value: 'productId',
+      value: 'id',
       children: 'subProducts',
-      key: 'productId',
+      key: 'id',
     },
   });
 

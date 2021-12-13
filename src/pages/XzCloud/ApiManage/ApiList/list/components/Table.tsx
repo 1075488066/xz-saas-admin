@@ -8,7 +8,6 @@ import { saasoperationOpenApiInfoDeleteApiInfo } from '../../service';
 import Context from './Context';
 import type { DetailModalRefProps } from './DetailModal';
 import DetailModal from './DetailModal';
-import { useLocation } from 'umi';
 
 interface IProps {}
 

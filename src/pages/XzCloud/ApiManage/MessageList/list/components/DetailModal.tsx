@@ -9,7 +9,6 @@ import {
   saasoperationOpenMessageFindMessageTemplate,
 } from '../../service';
 import { trans } from '@/utils/tree';
-import { map } from 'lodash';
 
 const formItemLayout = {
   labelCol: {
@@ -37,8 +36,8 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
   const [info, setInfo] = useState({}) as any;
   const { visible, handleOpen, handleClose } = useModalState({
     afterOpen(record) {
+      setInfo(record);
       if (record) {
-        setInfo(record);
         detailRun({
           openMessageTemplateId: record.openMessageTemplateId,
         });
@@ -53,10 +52,23 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
   const { run: detailRun } = useRequest(saasoperationOpenMessageFindMessageTemplate, {
     manual: true,
     onSuccess(data) {
-      // debugger;
+      const ids = [];
+      const list = (trans({ list: productlist, chilrenName: 'children' }) || []) as any;
+      //所有列表
+      for (const item of list) {
+        if (
+          data?.openMessageAppJoinVOS.find(
+            (each) =>
+              each.productAppId == item.productId && each.productAppType == item.productType,
+          )
+        ) {
+          ids.push(item.id as never);
+        }
+      }
+      console.log(ids, 'ids');
       form.setFieldsValue({
         ...data,
-        appJoinDTOS: map(data?.openMessageAppJoinVOS, 'productAppId'),
+        appJoinDTOS: ids,
       });
     },
     throwOnError: true,
@@ -90,7 +102,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
     for (let item of list) {
       const each: any = item;
       const { productType, productId } = item;
-      if (values.appJoinDTOS.includes(each?.productId)) {
+      if (values.appJoinDTOS.includes(each?.id)) {
         result.push({ productAppType: productType, productAppId: productId } as never);
       }
     }
@@ -116,7 +128,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 
   return (
     <Modal
-      title="创建平台用户"
+      title={!info ? '添加消息' : '编辑消息'}
       width={500}
       visible={visible}
       onCancel={handleClose}

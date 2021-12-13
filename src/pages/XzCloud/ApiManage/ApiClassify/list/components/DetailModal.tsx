@@ -29,18 +29,17 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 ) => {
   const { visible, handleOpen, handleClose } = useModalState({
     afterOpen(record, type) {
+      setInfo({ ...record, type });
       if (record) {
         if (type == 'edit') {
           form.setFieldsValue({
             ...record,
           });
         } else {
-          // console.log('add')
           form.setFieldsValue({
             messageTypeParentId: record.messageTypeId,
           });
         }
-        setInfo({ ...record, type });
       }
     },
     beforeClose: () => {
@@ -81,7 +80,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 
   return (
     <Modal
-      title="创建平台用户"
+      title={info?.type == 'add' ? '添加分类' : '编辑分类'}
       width={500}
       visible={visible}
       onCancel={handleClose}
@@ -111,7 +110,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
               },
             ]}
             placeholder="请选择上级类目"
-            disabled={info.type == 'add'}
+            disabled={(info.type == 'add' && info.messageTypeId) || info.type == 'edit'}
             treeDefaultExpandAll
             allowClear
           />

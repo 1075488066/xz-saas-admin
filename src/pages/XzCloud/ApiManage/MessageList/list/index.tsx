@@ -18,6 +18,7 @@ const PriceArea: React.FC<IProps> = () => {
   const { data: typelist } = useRequest(saasoperationOpenMessageTypeDroplist) as any;
   const { data: productlist } = useRequest(saasoperationSysMainProductAppFindTreeProduct) as any;
   console.log(typelist, 'typelist', productlist, 'productlist');
+  //遍历
   bfs({
     list: typelist || [],
     chilrenName: 'dtoList',
@@ -33,17 +34,18 @@ const PriceArea: React.FC<IProps> = () => {
   bfs({
     list: productlist || [],
     chilrenName: 'subProducts',
-    selfId: 'productId',
+    selfId: 'id',
     parentId: 'parentId',
     transform: {
       title: 'productName',
-      value: 'productId',
+      value: 'id',
       children: 'subProducts',
-      key: 'productId',
+      key: 'id',
     },
   });
   const [form] = Form.useForm<any>();
   const $location = useLocation() as any;
+  const value = $location?.query?.msgType && Number($location?.query?.msgType);
   const tableRes = useAntdTable(saasoperationOpenMessageFindMessageTemplateForTable, {
     initialData: {
       total: 0,
@@ -56,7 +58,9 @@ const PriceArea: React.FC<IProps> = () => {
         pageSize: 10,
         current: 1,
       },
-      $location.query,
+      {
+        msgType: value,
+      },
     ],
   });
 

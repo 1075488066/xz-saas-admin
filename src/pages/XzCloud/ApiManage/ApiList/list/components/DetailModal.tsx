@@ -35,8 +35,8 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 ) => {
   const { visible, handleOpen, handleClose } = useModalState({
     afterOpen(record) {
+      setInfo(record);
       if (record) {
-        setInfo(record);
         detailRun({
           openApiInfoId: record.openApiInfoId,
         });
@@ -54,11 +54,23 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
   const { run: detailRun } = useRequest(saasoperationOpenApiInfoFindApiInfo, {
     manual: true,
     onSuccess(data) {
-      // debugger;
+      const ids = [];
+      const list = (trans({ list: productlist, chilrenName: 'children' }) || []) as any;
+      for (const item of list) {
+        if (
+          data?.openMessageAppJoinVOS.find(
+            (each) =>
+              each.productAppId == item.productId && each.productAppType == item.productType,
+          )
+        ) {
+          ids.push(item.id as never);
+        }
+      }
       form.setFieldsValue({
         ...data,
-        appJoinDTOS: map(data?.openMessageAppJoinVOS, 'productAppId'),
+        appJoinDTOS: ids,
       });
+      console.log('ids', ids);
     },
     throwOnError: true,
   });
@@ -88,7 +100,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
     for (let item of list) {
       const each: any = item;
       const { productType, productId } = item;
-      if (values.appJoinDTOS.includes(each?.productId)) {
+      if (values.appJoinDTOS.includes(each?.id)) {
         result.push({ productAppType: productType, productAppId: productId } as never);
       }
     }
@@ -109,7 +121,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
 
   return (
     <Modal
-      title="创建平台用户"
+      title={!info ? '添加api' : '编辑api'}
       width={500}
       visible={visible}
       onCancel={handleClose}
