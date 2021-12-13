@@ -144,7 +144,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
         <Form.Item
           required
           label="消息路径"
-          name="docUrl"
+          name="msgUrl"
           rules={[{ required: true, message: '消息路径不能为空' }]}
         >
           <Input placeholder="请输入消息路径" />
@@ -186,6 +186,14 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
             multiple
             allowClear
           />
+        </Form.Item>
+        <Form.Item
+          required
+          label="文档地址"
+          name="docUrl"
+          rules={[{ required: true, message: '文档地址不能为空' }]}
+        >
+          <Input placeholder="请输入文档地址" />
         </Form.Item>
       </Form>
     </Modal>
