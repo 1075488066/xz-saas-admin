@@ -34,7 +34,7 @@ const EditableTable: React.FC<IProps> = () => {
     () =>
       [
         { title: '消息名称', dataIndex: 'msgName', width: 80 },
-        { title: '消息路径', dataIndex: 'docUrl', width: 80 },
+        { title: '消息路径', dataIndex: 'msgUrl', width: 80 },
         { title: '分类', dataIndex: 'typeName', width: 80 },
         { title: 'Event事件', dataIndex: 'eventCode', width: 80 },
         { title: '适用产品', dataIndex: 'productName', width: 80, ellipsis: true },
