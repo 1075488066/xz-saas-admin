@@ -51,7 +51,7 @@ export const saasoperationOpenApiInfoFindApiInfoPage = (
   params: SaasoperationOpenApiInfoFindApiInfoPageParams,
 ) =>
   httpGet<SaasoperationOpenApiInfoFindApiInfoPageRes>(
-    'https://saastest.xzintl.com/api/operation/saasoperation/sysMiniprogramTemplate/findMiniprogramTemplate',
+    '/saasoperation/sysMiniprogramTemplate/findMiniprogramTemplate',
     params,
   );
 
