@@ -294,14 +294,21 @@ export default [
           },
         ],
       },
+    ],
+  },
+  {
+    path: '/weapp',
+    name: '小程序管理',
+    icon: 'CloudOutlined',
+    routes: [
       {
         name: '查询模板列表',
-        path: '/xzCloud/templateList',
+        path: '/weapp/templateList',
         component: './TemplateList/list/index',
       },
       {
         name: '模板库',
-        path: '/xzCloud/templateCollection',
+        path: '/weapp/templateCollection',
         component: './Templates/list/index',
       },
     ],

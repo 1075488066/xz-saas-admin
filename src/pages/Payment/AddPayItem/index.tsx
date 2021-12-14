@@ -101,7 +101,7 @@ const AddPayItem = ({ location: { state } }) => {
       selfId: [],
       mainProductId: '',
       paidItemName: '',
-      paidItemIcon: '',
+      paidItemIcon: [],
     });
     if (paidItemType === 2) {
       getFrontList();
