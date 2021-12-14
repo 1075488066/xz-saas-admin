@@ -294,6 +294,16 @@ export default [
           },
         ],
       },
+      {
+        name: '查询模板列表',
+        path: '/xzCloud/templateList',
+        component: './TemplateList/list/index',
+      },
+      {
+        name: '模板库',
+        path: '/xzCloud/templateCollection',
+        component: './Templates/list/index',
+      },
     ],
   },
   {

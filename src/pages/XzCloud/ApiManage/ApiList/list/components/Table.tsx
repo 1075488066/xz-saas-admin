@@ -38,6 +38,7 @@ const EditableTable: React.FC<IProps> = (props) => {
         { title: '分类', dataIndex: 'typeName', width: 80 },
         { title: '接口限制', dataIndex: 'limitExplain', width: 80 },
         { title: '适用产品', dataIndex: 'productName', width: 80, ellipsis: true },
+        { title: 'API路径', dataIndex: 'apiUrl', ellipsis: true, width: 80 },
         {
           title: '操作',
           width: 80,

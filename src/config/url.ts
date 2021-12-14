@@ -119,6 +119,11 @@ const ApiInfos = [
     service: '/api/operation',
     dev: 'http://192.168.100.115:8091',
   },
+  {
+    key: '/ThirdPartyDocking/',
+    service: '/api/wechat',
+    dev: 'http://192.168.100.115:8091',
+  },
 ];
 
 const genMap = ({ origin = 'https://saas.xzintl.com', isDev = false } = {}) => {

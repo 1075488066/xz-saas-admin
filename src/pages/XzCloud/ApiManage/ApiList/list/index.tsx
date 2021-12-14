@@ -42,7 +42,7 @@ const PriceArea: React.FC<IProps> = () => {
     form,
   });
   bfs({
-    list: typelist,
+    list: typelist || [],
     chilrenName: 'dtoList',
     selfId: 'messageTypeId',
     parentId: 'messageTypeParentId',
