@@ -205,6 +205,14 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
         >
           <Input placeholder="请输入文档地址" />
         </Form.Item>
+        <Form.Item
+          required
+          label="API编码"
+          name="apiCode"
+          rules={[{ required: true, message: 'API编码不能为空' }]}
+        >
+          <Input placeholder="请输入API编码" />
+        </Form.Item>
       </Form>
     </Modal>
   );
