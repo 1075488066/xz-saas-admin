@@ -67,7 +67,7 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
         }
       }
       form.setFieldsValue({
-        ...data,
+        ...data, //值
         appJoinDTOS: ids,
       });
       console.log('ids', ids);
@@ -212,6 +212,14 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
           rules={[{ required: true, message: 'API编码不能为空' }]}
         >
           <Input placeholder="请输入API编码" />
+        </Form.Item>
+        <Form.Item
+          required
+          label="API路径"
+          name="apiUrl"
+          rules={[{ required: true, message: 'API路径不能为空' }]}
+        >
+          <Input placeholder="请输入API路径" />
         </Form.Item>
       </Form>
     </Modal>
