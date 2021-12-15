@@ -15,9 +15,7 @@ export interface DraftListItem {
   template_id: number;
 }
 export const selectGetTemplateList = () =>
-  httpGet<SelectGetTemplateListItem>(
-    'https://saastest.xzintl.com/api/wechat/ThirdPartyDocking/Wechat/Agent/MiniProgram/GetTemplateList',
-  );
+  httpGet<SelectGetTemplateListItem>('/ThirdPartyDocking/Wechat/Agent/MiniProgram/GetTemplateList');
 export const selectGetTemplateListForTable = (
   pageParams: PaginatedParams[0],
   formData: SelectGetTemplateListForm,
@@ -37,10 +35,7 @@ export interface AddtoTemplateParams {
   };
 }
 export const addtoTemplate = (params: AddtoTemplateParams) =>
-  httpPost(
-    'https://saastest.xzintl.com/api/wechat/ThirdPartyDocking/Wechat/Agent/MiniProgram/AddtoTemplate',
-    params,
-  );
+  httpPost('/ThirdPartyDocking/Wechat/Agent/MiniProgram/AddtoTemplate', params);
 
 export interface UpdateMiniprogramTemplateParams {
   miniprogramTemplateId?: number;
@@ -95,7 +90,4 @@ export interface DeleteTemplateParams {
   };
 }
 export const deleteTemplate = (params: DeleteTemplateParams) =>
-  httpPost(
-    'https://saastest.xzintl.com/api/wechat/ThirdPartyDocking/Wechat/Agent/MiniProgram/DeleteTemplate',
-    params,
-  );
+  httpPost('/ThirdPartyDocking/Wechat/Agent/MiniProgram/DeleteTemplate', params);
