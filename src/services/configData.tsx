@@ -1,5 +1,5 @@
 import { fetchGet, fetchPost } from '@/utils/request';
-import { PaginatedParams } from 'ahooks/lib/useAntdTable';
+import type { PaginatedParams } from 'ahooks/lib/useAntdTable';
 
 // 分页参数
 export interface PageParams {
@@ -32,6 +32,7 @@ export interface FuncData {
   pageconfigFuncRecordName: string;
   /** 页面识别码 */
   pageconfigDataWord: string;
+  page?: any;
 }
 // 配置json
 export interface ConfigData {
@@ -64,6 +65,7 @@ export interface DiffData {
   pageconfigDataName: string;
   /** 内容项识别码 */
   pageconfigDataWord: string;
+  page?: any;
 }
 // 返回值
 export interface SelectLatePageDataRes extends ConfigData {

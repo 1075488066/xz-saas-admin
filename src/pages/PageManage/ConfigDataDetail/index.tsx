@@ -2,9 +2,7 @@ import React, { useCallback, useState, useMemo } from 'react';
 import { useHistory } from 'umi';
 import { Form, Input, InputNumber, Button, message, Card } from 'antd';
 import { useRequest } from 'ahooks';
-import {
-  selectLatePageData,
-  addPageConfigData,
+import type {
   ConfigDataFormValues,
   SelectLatePageDataRes,
   PageData,
@@ -12,6 +10,7 @@ import {
   ConfigData,
   DiffData,
 } from '@/services/configData';
+import { selectLatePageData, addPageConfigData } from '@/services/configData';
 import MainProductListSelect from '@/components/MainProductListSelect';
 import styles from './index.module.less';
 
@@ -46,8 +45,10 @@ const renderDd = (name: string, list: DiffData[]) => {
         {list.map((it) => {
           return (
             <dd key={it.pageconfigDataWord}>
-              【{it.pageconfigDataType === 1 ? '页面' : '功能'}】{it.pageconfigDataName}(
-              {it.pageconfigDataWord})
+              【{it.pageconfigDataType === 1 ? '页面' : '功能'}】
+              {it.pageconfigDataType === 2 &&
+                `${it.page?.pageconfigDataRecordName}（${it.page?.pageconfigDataRecordWord}）-> `}
+              {it.pageconfigDataName}（{it.pageconfigDataWord}）
             </dd>
           );
         })}
@@ -66,7 +67,7 @@ const convertConfigData = (configData: string) => {
       throw Error('配置文件格式有误');
     } else {
       // 1、判断识别码一致性
-      const cache: { [key: string]: number } = {};
+      const cache: Record<string, number> = {};
       pageDataList.forEach((item) => {
         if (cache[item.pageconfigDataRecordWord]) {
           cache[item.pageconfigDataRecordWord]++;
@@ -105,16 +106,12 @@ const convertConfigData = (configData: string) => {
 const diffPage = (newPage: PageData[], oldPage: PageData[]): DiffData[] => {
   const list: DiffData[] = [];
 
-  const newPageMap: {
-    [key: string]: PageData;
-  } = newPage.reduce((result, page) => {
+  const newPageMap: Record<string, PageData> = newPage.reduce((result, page) => {
     result[page.pageconfigDataRecordWord] = page;
     return result;
   }, {});
 
-  const oldPageMap: {
-    [key: string]: PageData;
-  } = oldPage.reduce((result, page) => {
+  const oldPageMap: Record<string, PageData> = oldPage.reduce((result, page) => {
     result[page.pageconfigDataRecordWord] = page;
     return result;
   }, {});
@@ -164,16 +161,12 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
   const list: DiffData[] = [];
   const errorList: FuncData[] = [];
 
-  const newFuncMap: {
-    [key: string]: FuncData;
-  } = newFunc.reduce((result, func) => {
+  const newFuncMap: Record<string, FuncData> = newFunc.reduce((result, func) => {
     result[func.pageconfigFuncRecordWord] = func;
     return result;
   }, {});
 
-  const oldFuncMap: {
-    [key: string]: FuncData;
-  } = oldFunc.reduce((result, func) => {
+  const oldFuncMap: Record<string, FuncData> = oldFunc.reduce((result, func) => {
     result[func.pageconfigFuncRecordWord] = func;
     return result;
   }, {});
@@ -188,6 +181,7 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
         pageconfigDataType: 2,
         pageconfigDataName: nf.pageconfigFuncRecordName,
         pageconfigDataWord: nf.pageconfigFuncRecordWord,
+        page: nf.page,
       });
     } else if (nf.pageconfigDataWord !== of.pageconfigDataWord) {
       // 异常数据：功能换了页面没有还识别码
@@ -198,6 +192,7 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
         pageconfigDataType: 2,
         pageconfigDataName: nf.pageconfigFuncRecordName,
         pageconfigDataWord: nf.pageconfigFuncRecordWord,
+        page: nf.page,
       });
     }
   });
@@ -218,7 +213,7 @@ const diffFunc = (newFunc: FuncData[], oldFunc: FuncData[]) => {
 
   if (errorList && errorList.length) {
     const errorInfo = `异常数据:${errorList.reduce((result, item) => {
-      return `${result}${item.pageconfigFuncRecordName}（${item.pageconfigFuncRecordWord}）;`;
+      return `${result}${item.page?.pageconfigDataRecordName}(${item.page?.pageconfigDataRecordWord})->${item.pageconfigFuncRecordName}（${item.pageconfigFuncRecordWord}）`;
     }, '')}`;
     message.error(errorInfo);
     throw Error(errorInfo);
