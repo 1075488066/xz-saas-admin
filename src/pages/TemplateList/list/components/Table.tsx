@@ -119,7 +119,7 @@ const EditableTable: React.FC<IProps> = (props) => {
           rowKey="userId"
           bordered={false}
           columns={columns}
-          scroll={{ x: columnsWidth }}
+          scroll={{ x: columnsWidth, y: 600 }}
           size="small"
           pagination={false}
           sticky={{

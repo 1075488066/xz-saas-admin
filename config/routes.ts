@@ -314,6 +314,18 @@ export default [
     ],
   },
   {
+    path: '/gmc',
+    name: 'gmc管理',
+    icon: 'CloudOutlined',
+    routes: [
+      {
+        name: '计算项管理',
+        path: '/gmc/computeItem',
+        component: './Gmc/Computed/list/index',
+      },
+    ],
+  },
+  {
     path: '/',
     redirect: '/welcome',
   },

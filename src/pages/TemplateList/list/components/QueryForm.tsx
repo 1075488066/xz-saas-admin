@@ -1,8 +1,6 @@
 import React, { useContext } from 'react';
-import { Form, Input, TreeSelect } from 'antd';
 import Context from './Context';
 import TableQueryForm from '@/components/TableQueryForm';
-import { trans } from '@/utils/tree';
 
 const QueryForm: React.FC = () => {
   const {
