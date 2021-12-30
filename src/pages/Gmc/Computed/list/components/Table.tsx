@@ -83,14 +83,14 @@ const EditableTable: React.FC<IProps> = (props) => {
           width: 60,
           align: 'center',
           ellipsis: true,
-          render: (text, record) => {
-            return {
-              children: <span style={{ fontSize: 15 }}>{text}</span>,
-              props: {
-                rowSpan: record.position == 1 ? record.length : 0,
-              },
-            };
-          },
+          // render: (text, record) => {
+          //   return {
+          //     children: <span style={{ fontSize: 15 }}>{text}</span>,
+          //     props: {
+          //       rowSpan: record.position == 1 ? record.length : 0,
+          //     },
+          //   };
+          // },
         },
 
         {

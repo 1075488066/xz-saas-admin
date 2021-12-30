@@ -154,10 +154,12 @@ const DetailModal: React.ForwardRefRenderFunction<DetailModalRefProps, IProps> =
         >
           <Input disabled={true} placeholder="请输入识别码" />
         </Form.Item>
-        <Form.Item name="labelCalculateTypeId" label="分类">
-          {/* <pre>
-            <b>{JSON.stringify(typelist, null, 2)}</b>
-          </pre> */}
+        <Form.Item
+          required
+          name="labelCalculateTypeId"
+          label="分类"
+          rules={[{ required: true, message: '分类不能为空' }]}
+        >
           <BaseSelect
             allowClear
             optionList={typelist}
