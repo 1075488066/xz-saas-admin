@@ -1,5 +1,5 @@
 import { get, post } from '@/utils/request';
-import { PaginatedParams } from 'ahooks/lib/useAntdTable';
+import type { PaginatedParams } from 'ahooks/lib/useAntdTable';
 interface WithdrawApplyOuterId {
   withdrawApplyOuterId: string;
 }
@@ -25,7 +25,7 @@ export const auditSysWithdrawApplyDefeated = (params: WithdrawApplyOuterId) =>
 
 // 提现回退
 export const rollbackFund = (params: WithdrawApplyOuterId) =>
-  post('saasoperation/sysWithdrawApply/rollbackFund', params);
+  post('/saasoperation/sysWithdrawApply/rollbackFund', params);
 
 // 提现列表
 export const findWithdrawalList = (
