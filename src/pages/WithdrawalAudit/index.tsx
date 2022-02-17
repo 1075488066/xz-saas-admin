@@ -106,32 +106,34 @@ const TableList = () => {
         render: (text: string, record: any) => {
           // 提现成功不需要显示操作按钮
           return (
-            record.withdrawApplyStatus !== 5 && (
-              <Space size={16}>
-                <Popconfirm
-                  title="确定要通过该申请吗?"
-                  onConfirm={() => handlePass.run({ withdrawApplyOuterId: text })}
-                >
-                  <a>通过</a>
-                </Popconfirm>
-                <Popconfirm
-                  title="确定要拒绝该申请吗?"
-                  onConfirm={() => handleDefeated.run({ withdrawApplyOuterId: text })}
-                >
-                  <a>拒绝</a>
-                </Popconfirm>
-                {[3, 6].includes(record.withdrawApplyStatus) && (
+            <Space size={16}>
+              {[1].includes(record.withdrawApplyStatus) && (
+                <>
                   <Popconfirm
-                    title="确定要退回该资金吗?"
-                    onConfirm={() => {
-                      handleRollbackFund.run({ withdrawApplyOuterId: text });
-                    }}
+                    title="确定要通过该申请吗?"
+                    onConfirm={() => handlePass.run({ withdrawApplyOuterId: text })}
                   >
-                    <a>退回</a>
+                    <a>通过</a>
                   </Popconfirm>
-                )}
-              </Space>
-            )
+                  <Popconfirm
+                    title="确定要拒绝该申请吗?"
+                    onConfirm={() => handleDefeated.run({ withdrawApplyOuterId: text })}
+                  >
+                    <a>拒绝</a>
+                  </Popconfirm>
+                </>
+              )}
+              {[6].includes(record.withdrawApplyStatus) && (
+                <Popconfirm
+                  title="确定要退回该资金吗?"
+                  onConfirm={() => {
+                    handleRollbackFund.run({ withdrawApplyOuterId: text });
+                  }}
+                >
+                  <a>退回资金</a>
+                </Popconfirm>
+              )}
+            </Space>
           );
         },
       },
