@@ -8,6 +8,7 @@
     "build:beta": "cross-env REACT_APP_API_ENV=beta umi build",
     "deploy:beta": "yarn run build:beta && scp -r ./dist/* nginx@47.118.52.245:/front/admintest",
     "build:prod": "cross-env REACT_APP_API_ENV=prod umi build",
+    "deploy:prod": "yarn run build:prod && scp -r ./dist/* nginx@8.136.239.211:/front/admin",
     "deploy": "npm run site && npm run gh-pages",
     "dev": "npm run start:dev",
     "gh-pages": "cp CNAME ./dist/ && gh-pages -d dist",
