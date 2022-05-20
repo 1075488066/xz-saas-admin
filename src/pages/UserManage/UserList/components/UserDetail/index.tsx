@@ -2,7 +2,8 @@ import React, { useImperativeHandle, useState, useEffect, useRef } from 'react';
 import { Modal, message } from 'antd';
 import { useRequest } from 'ahooks';
 import Detail from './detail';
-import { addAccountUser, AddAccountUserParams } from '@/services/userInfo';
+import type { AddAccountUserParams } from '@/services/userInfo';
+import { addAccountUser } from '@/services/userInfo';
 interface UserDetailProps {
   onChange: () => void;
 }
@@ -30,6 +31,7 @@ const UserDetail = ({ onChange }: UserDetailProps, ref: any) => {
   });
   const handleOk = () => {
     detail.current.form.validateFields().then((values: AddAccountUserParams) => {
+      console.log(values);
       addUser.run(values);
     });
   };
@@ -44,9 +46,6 @@ const UserDetail = ({ onChange }: UserDetailProps, ref: any) => {
       width={700}
       maskClosable={false}
       destroyOnClose
-      bodyStyle={{
-        height: 100,
-      }}
     >
       <Detail ref={detail} />
     </Modal>
