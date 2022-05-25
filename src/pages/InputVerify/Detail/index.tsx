@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useRequest } from 'ahooks';
-import { Space, Card, Descriptions, Button, message, Input, Modal, Form } from 'antd';
+import { Space, Card, Descriptions, Button, message, Input, Modal, Form, Image } from 'antd';
 import moment from 'moment';
 import { useHistory } from 'umi';
 import styled from 'styled-components';
@@ -127,7 +127,7 @@ const ViewAuth = () => {
                 )}
               </Descriptions.Item>
               <Descriptions.Item label="统一社会信用代码证">
-                <img src={data.companyNoFile} alt="统一社会信用代码证" />
+                <Image src={data.companyNoFile} alt="统一社会信用代码证" />
               </Descriptions.Item>
               <Descriptions.Item label="企业名称">{data.companyName}</Descriptions.Item>
             </Descriptions>
@@ -169,13 +169,13 @@ const ViewAuth = () => {
                 )}
               </Descriptions.Item>
               <Descriptions.Item label="手持证件照">
-                <img src={data.artificialPersonWithIdCard} alt="手持证件照" />
+                <Image src={data.artificialPersonWithIdCard} alt="手持证件照" />
               </Descriptions.Item>
               <Descriptions.Item label="证件照正面">
-                <img src={data.idCardFront} alt="证件照正面" />
+                <Image src={data.idCardFront} alt="证件照正面" />
               </Descriptions.Item>
               <Descriptions.Item label="证件照反面">
-                <img src={data.idCardBack} alt="证件照反面" />
+                <Image src={data.idCardBack} alt="证件照反面" />
               </Descriptions.Item>
             </Descriptions>
           </Card>
@@ -194,25 +194,28 @@ const ViewAuth = () => {
                 {data.merchantAddress}
               </Descriptions.Item>
               <Descriptions.Item label="门店门头照片">
-                <img src={data.merchantDoorPic} alt="门店门头照片" />
+                <Image src={data.merchantDoorPic} alt="门店门头照片" />
               </Descriptions.Item>
               <Descriptions.Item label="门店内景照片">
-                <img src={data.merchantInnerPic} alt="门店内景照片" />
+                <Image src={data.merchantInnerPic} alt="门店内景照片" />
               </Descriptions.Item>
               <Descriptions.Item label="收银台照片">
-                <img src={data.merchantCheckoutPic} alt="收银台照片" />
+                <Image src={data.merchantCheckoutPic} alt="收银台照片" />
               </Descriptions.Item>
               <Descriptions.Item label="补充信息">
-                {/* <img src={data.ee} alt="补充信息" /> */}
+                {/* <Image src={data.ee} alt="补充信息" /> */}
               </Descriptions.Item>
             </Descriptions>
           </Card>
           <Card title="协议信息">
             <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
               <Descriptions.Item label="合同照片">
-                {data.contractPic?.split(',').map((img) => {
-                  return <img src={img} alt="合同照片" />;
-                })}
+                {data.contractPic
+                  ?.split(',')
+                  .filter(Boolean)
+                  .map((img) => {
+                    return <Image src={img} alt="合同照片" />;
+                  })}
               </Descriptions.Item>
             </Descriptions>
           </Card>
