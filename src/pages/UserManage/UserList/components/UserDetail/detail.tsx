@@ -21,7 +21,13 @@ const Detail = (props: any, ref: any) => {
   });
   return (
     <div>
-      <Form labelCol={{ span: 4 }} wrapperCol={{ span: 16 }} form={form} onFinish={onFinish}>
+      <Form
+        labelCol={{ span: 4 }}
+        wrapperCol={{ span: 16 }}
+        form={form}
+        initialValues={{ password: '123456' }}
+        onFinish={onFinish}
+      >
         <Form.Item label="用户手机号">
           <Input.Group compact>
             <Form.Item noStyle name="code" rules={[{ required: true, message: '请选择区号' }]}>
