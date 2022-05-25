@@ -15,15 +15,15 @@ const Wrapper = styled.div`
     margin-right: 16px;
   }
   .btns-box {
-    background: #fff;
-    text-align: center;
-    height: 72px;
-    box-shadow: 0px -1px 4px 0px rgba(0, 21, 41, 0.12);
-    line-height: 72px;
     position: fixed;
-    left: 230px;
     right: 24px;
     bottom: 0;
+    left: 230px;
+    height: 72px;
+    line-height: 72px;
+    text-align: center;
+    background: #fff;
+    box-shadow: 0px -1px 4px 0px rgba(0, 21, 41, 0.12);
   }
 `;
 
@@ -210,7 +210,7 @@ const ViewAuth = () => {
           <Card title="协议信息">
             <Descriptions column={1} labelStyle={{ width: 160, justifyContent: 'flex-end' }}>
               <Descriptions.Item label="合同照片">
-                {data.contractPicArray?.map((img) => {
+                {data.contractPic?.split(',').map((img) => {
                   return <img src={img} alt="合同照片" />;
                 })}
               </Descriptions.Item>
