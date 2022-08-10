@@ -294,6 +294,17 @@ export default [
           },
         ],
       },
+      {
+        name: '应用审核',
+        path: '/xzCloud/appCheck',
+        routes: [
+          {
+            name: '应用审核',
+            path: '/xzCloud/appCheck/appCheck',
+            component: './XzCloud/ApiManage/AppCheckS/list/index',
+          },
+        ],
+      },
     ],
   },
   {
