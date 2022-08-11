@@ -16,7 +16,7 @@ export interface InnerSaasoperationLabelCalculateTypeApplicationSelectApplyCheck
 }
 export const innerSaasoperationLabelCalculateTypeApplicationSelectApplyCheck = (
   params: InnerSaasoperationLabelCalculateTypeApplicationSelectApplyCheckParams,
-) => httpPost('/inner/saasoperation/labelCalculateType/application/selectApplyCheck', params);
+) => httpPost('/saasoperation/labelCalculateType/application/selectApplyCheck', params);
 
 // 运营后台审核
 export interface InnerSaasoperationLabelCalculateTypeApplicationCheckApplyStatusParams {
@@ -34,7 +34,7 @@ export const innerSaasoperationLabelCalculateTypeApplicationCheckApplyStatus = (
   params: InnerSaasoperationLabelCalculateTypeApplicationCheckApplyStatusParams,
 ) =>
   httpPost<InnerSaasoperationLabelCalculateTypeApplicationCheckApplyStatusRes>(
-    '/inner/saasoperation/labelCalculateType/application/checkApplyStatus',
+    '/saasoperation/labelCalculateType/application/checkApplyStatus',
     params,
   );
 

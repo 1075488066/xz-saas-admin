@@ -80,7 +80,7 @@ const EditableTable: React.FC<IProps> = () => {
                     <Popconfirm
                       onConfirm={() => {
                         innerSaasoperationLabelCalculateTypeApplicationCheckApplyStatusRun({
-                          status: 2,
+                          status: 1,
                           applicationId: record.applicationId,
                           userId: record.useId,
                         });
