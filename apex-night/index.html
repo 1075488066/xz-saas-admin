@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="APEX NIGHT 暗夜狂飙：无需联网的街机赛车游戏。穿越午夜高速，完成近身超车，刷新你的最高纪录。">
+  <title>APEX NIGHT · 暗夜狂飙</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307110f'/%3E%3Cpath d='M12 46 28 16h10L22 46zm20 0 16-30h8L40 46z' fill='%23d7ff3f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.25c-.8.4-1.1.9-1.1 1.75v.5M12 17h.01"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M12 14l4-4"/><circle cx="12" cy="14" r="1"/></symbol>
+      <symbol id="i-road" viewBox="0 0 24 24"><path d="M7 3 3 21M17 3l4 18M12 3v4M12 11v4M12 19v2"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></symbol>
+      <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 11V7a2 2 0 0 1 4 0v6M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-2a7 7 0 0 1-5.6-2.8L3 14.5a2 2 0 0 1 3-2.6L9 15V8a2 2 0 0 1 4 0"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="page-noise" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="APEX NIGHT 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="brand-type"><strong>APEX<span>/</span>NIGHT</strong><small>暗夜狂飙 · 午夜环线</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="best-chip">
+          <svg class="icon"><use href="#i-trophy"></use></svg>
+          <span><small>个人最高</small><strong id="bestScoreHeader">000000</strong></span>
+        </div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <button class="icon-button" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关（M）">
+          <svg class="icon"><use id="soundIconUse" href="#i-volume"></use></svg>
+        </button>
+        <button class="icon-button" id="helpBtn" type="button" aria-label="驾驶指南" title="驾驶指南">
+          <svg class="icon"><use href="#i-help"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="game-frame" id="gameFrame" data-state="menu" aria-label="赛车游戏区域">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="午夜高速公路赛车画面"></canvas>
+      <div class="canvas-vignette" aria-hidden="true"></div>
+      <div class="canvas-scanlines" aria-hidden="true"></div>
+      <div class="damage-flash" id="damageFlash" aria-hidden="true"></div>
+      <div class="boost-flash" id="boostFlash" aria-hidden="true"></div>
+
+      <div class="hud" id="hud" aria-live="off">
+        <div class="hud-top-left">
+          <div class="hud-kicker"><span class="live-dot"></span><span id="stageName">午夜环线</span><b id="stageNumber">01</b></div>
+          <div class="distance-readout">
+            <svg class="icon"><use href="#i-road"></use></svg>
+            <strong id="distanceValue">0.00</strong><span>KM</span>
+          </div>
+          <div class="integrity" aria-label="车辆耐久">
+            <span class="hud-label">车身完整度</span>
+            <div class="health-pips" id="healthPips"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="score-panel">
+          <span class="hud-label">SCORE / 得分</span>
+          <strong id="scoreValue">000000</strong>
+          <div class="combo-readout" id="comboReadout"><span>连击</span><b id="comboValue">×1.0</b></div>
+        </div>
+
+        <button class="pause-button" id="pauseBtn" type="button" aria-label="暂停游戏" title="暂停（P / Esc）">
+          <svg class="icon"><use href="#i-pause"></use></svg>
+        </button>
+
+        <div class="nitro-panel">
+          <div class="nitro-heading">
+            <span><svg class="icon"><use href="#i-zap"></use></svg>NITRO</span>
+            <b id="nitroPercent">45%</b>
+          </div>
+          <div class="nitro-track" id="nitroTrack" role="meter" aria-label="氮气余量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+            <div class="nitro-fill" id="nitroFill"></div>
+          </div>
+          <small>近身超车可补充氮气</small>
+        </div>
+
+        <div class="speed-cluster">
+          <svg class="speed-gauge" viewBox="0 0 190 190" aria-hidden="true">
+            <path class="gauge-ticks" d="M29 139l-9 5 M24 111l-11 1 M31 82l-10-5 M49 59l-7-9 M75 45l-3-11 M104 43l2-11 M131 52l7-9 M151 72l10-6 M162 98l11-1 M161 126l10 5"/>
+            <circle class="gauge-track" cx="95" cy="95" r="67"></circle>
+            <circle class="gauge-progress" id="speedArc" cx="95" cy="95" r="67"></circle>
+          </svg>
+          <div class="speed-copy">
+            <strong id="speedValue">000</strong>
+            <span>KM/H</span>
+            <small>GEAR <b id="gearValue">N</b></small>
+          </div>
+          <div class="boost-label" id="boostLabel"><svg class="icon"><use href="#i-zap"></use></svg>BOOST</div>
+        </div>
+
+        <div class="event-toast" id="eventToast" role="status" aria-live="polite">
+          <span id="eventTitle">完美超车</span>
+          <small id="eventSubtitle">+250 · 氮气补充</small>
+        </div>
+      </div>
+
+      <div class="countdown-overlay" id="countdownOverlay" hidden>
+        <strong id="countdownValue">3</strong>
+        <span>准备出发</span>
+      </div>
+
+      <section class="screen menu-screen" id="menuScreen" aria-labelledby="gameTitle">
+        <div class="menu-shade" aria-hidden="true"></div>
+        <div class="menu-content">
+          <div class="menu-hero">
+            <div class="eyebrow"><span></span>2026 NIGHT SEASON · 01</div>
+            <h1 id="gameTitle">暗夜<span>狂飙</span></h1>
+            <p class="menu-lead">引擎已经热好。穿过午夜车流，用每一次极限超车<br class="desktop-break">刷新属于你的环线纪录。</p>
+            <div class="menu-actions">
+              <button class="primary-button" id="startBtn" type="button">
+                <svg class="icon"><use href="#i-play"></use></svg>
+                <span>点火出发</span>
+                <kbd>ENTER</kbd>
+              </button>
+              <div class="menu-record">
+                <svg class="icon"><use href="#i-trophy"></use></svg>
+                <span>最佳得分 <b id="menuBestScore">000000</b></span>
+                <small id="menuBestDistance">最远 0.00 KM</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="garage-panel">
+            <div class="garage-heading">
+              <div><small>YOUR MACHINE</small><h2>选择座驾</h2></div>
+              <span class="garage-index" id="carIndex">01 / 03</span>
+            </div>
+            <div class="car-options" id="carOptions" role="group" aria-label="选择赛车"></div>
+            <p class="garage-note"><svg class="icon"><use href="#i-zap"></use></svg><span id="carTrait">均衡调校，适合首次挑战环线。</span></p>
+          </div>
+        </div>
+        <div class="menu-side-label" aria-hidden="true">MIDNIGHT EXPRESSWAY / SECTOR 07</div>
+      </section>
+
+      <section class="screen pause-screen" id="pauseScreen" hidden aria-labelledby="pauseTitle">
+        <div class="modal-card pause-card">
+          <div class="modal-kicker">RACE SUSPENDED</div>
+          <h2 id="pauseTitle">稍作休整</h2>
+          <p>午夜不会等你，但计时已经停下。</p>
+          <div class="pause-stats">
+            <div><small>当前得分</small><strong id="pauseScore">0</strong></div>
+            <div><small>行驶距离</small><strong id="pauseDistance">0.00 <em>KM</em></strong></div>
+          </div>
+          <div class="modal-actions">
+            <button class="primary-button" id="resumeBtn" type="button"><svg class="icon"><use href="#i-play"></use></svg>继续驾驶<kbd>P</kbd></button>
+            <button class="secondary-button" id="restartBtn" type="button"><svg class="icon"><use href="#i-rotate"></use></svg>重新开始</button>
+            <button class="text-button" id="quitBtn" type="button"><svg class="icon"><use href="#i-home"></use></svg>返回车库</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+        <div class="modal-card result-card">
+          <div class="result-head">
+            <div>
+              <div class="modal-kicker">RUN COMPLETE / SECTOR 07</div>
+              <h2 id="resultTitle">引擎熄火</h2>
+            </div>
+            <div class="new-record" id="newRecordBadge" hidden><svg class="icon"><use href="#i-trophy"></use></svg>新纪录</div>
+          </div>
+          <p class="result-quote" id="resultQuote">每一道刮痕，都是下一次走线的经验。</p>
+          <div class="result-score">
+            <span>本局得分</span>
+            <strong id="resultScore">000000</strong>
+          </div>
+          <div class="result-grid">
+            <div><small>行驶距离</small><strong id="resultDistance">0.00 <em>KM</em></strong></div>
+            <div><small>超越车辆</small><strong id="resultOvertakes">0</strong></div>
+            <div><small>最佳连击</small><strong id="resultCombo">×1.0</strong></div>
+            <div><small>近身超车</small><strong id="resultNearMisses">0</strong></div>
+          </div>
+          <div class="result-best"><span>历史最高</span><b id="resultBest">000000</b></div>
+          <div class="modal-actions result-actions">
+            <button class="primary-button" id="againBtn" type="button"><svg class="icon"><use href="#i-rotate"></use></svg>再跑一次<kbd>ENTER</kbd></button>
+            <button class="secondary-button" id="garageBtn" type="button"><svg class="icon"><use href="#i-home"></use></svg>返回车库</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="touch-controls" id="touchControls" aria-label="触屏驾驶控制">
+        <div class="touch-steer">
+          <button type="button" data-control="left" aria-label="向左转向"><svg class="icon"><use href="#i-arrow-left"></use></svg></button>
+          <button type="button" data-control="right" aria-label="向右转向"><svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+        <div class="touch-pedals">
+          <button type="button" class="touch-brake" data-control="brake" aria-label="刹车">刹车</button>
+          <button type="button" class="touch-nitro" data-control="nitro" aria-label="氮气加速"><svg class="icon"><use href="#i-zap"></use></svg>氮气</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="control-deck">
+      <div class="control-group">
+        <span class="control-label"><svg class="icon"><use href="#i-keyboard"></use></svg>键盘控制</span>
+        <span class="key-combo"><kbd>A</kbd><kbd>D</kbd><em>/</em><kbd>←</kbd><kbd>→</kbd>转向</span>
+        <span class="key-combo"><kbd>W</kbd><em>/</em><kbd>↑</kbd>加速</span>
+        <span class="key-combo"><kbd>S</kbd><em>/</em><kbd>↓</kbd>刹车</span>
+        <span class="key-combo"><kbd>SPACE</kbd>氮气</span>
+      </div>
+      <div class="control-group control-group-right">
+        <span class="key-combo"><kbd>P</kbd>暂停</span>
+        <span class="key-combo"><kbd>M</kbd>声音</span>
+        <span class="system-status"><i></i><span id="systemStatus">系统就绪</span></span>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="help-shell">
+      <button class="icon-button dialog-close" id="helpCloseBtn" type="button" aria-label="关闭驾驶指南"><svg class="icon"><use href="#i-x"></use></svg></button>
+      <div class="modal-kicker">DRIVER BRIEFING / 01</div>
+      <h2 id="helpTitle">午夜驾驶指南</h2>
+      <p class="help-intro">没有终点，只有不断刷新的速度。躲开往来车辆，并尽可能完成近身超车。</p>
+      <div class="help-grid">
+        <article>
+          <span class="help-icon"><svg class="icon"><use href="#i-gauge"></use></svg></span>
+          <h3>控制节奏</h3>
+          <p>车辆会自动给油。按住 W / ↑ 全速前进，S / ↓ 刹车；转向时留出车身空间。</p>
+        </article>
+        <article>
+          <span class="help-icon"><svg class="icon"><use href="#i-zap"></use></svg></span>
+          <h3>氮气与连击</h3>
+          <p>按空格或 Shift 消耗氮气。手机触屏会自动给油；每完成一次超车都会提升连击，近身超车可获得更多分数与氮气。</p>
+        </article>
+        <article>
+          <span class="help-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          <h3>保护车身</h3>
+          <p>碰撞会损失一格耐久并清空连击。三次碰撞后本局结束；驶出路面会明显减速。</p>
+        </article>
+        <article>
+          <span class="help-icon"><svg class="icon"><use href="#i-trophy"></use></svg></span>
+          <h3>刷新纪录</h3>
+          <p>得分随行驶距离和超车增长。最高得分、最远里程与座驾选择会自动保存在本机。</p>
+        </article>
+      </div>
+      <div class="help-footer">
+        <span><svg class="icon"><use href="#i-touch"></use></svg>手机可使用屏幕触控按键</span>
+        <button class="primary-button" id="helpConfirmBtn" type="button">明白了<svg class="icon"><use href="#i-chevron-right"></use></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

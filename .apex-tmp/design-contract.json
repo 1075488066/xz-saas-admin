@@ -1,0 +1,29 @@
+{
+  "project": "apex-night",
+  "stack": "vanilla-html-css-js-canvas",
+  "delivery": "pure-static-offline",
+  "aesthetic": "retro-futuristic night highway / industrial dashboard; angular cut corners; condensed display type; restrained lime glow",
+  "tokens": {
+    "primary": "#d7ff3f",
+    "primaryHover": "#e6ff85",
+    "danger": "#ff5c4d",
+    "bg": "#07110f",
+    "surface": "#0d1916",
+    "surfaceRaised": "#13231e",
+    "border": "#2a3a32",
+    "text": "#edf3e9",
+    "textSub": "#93a398",
+    "fontDisplay": "Impact, Haettenschweiler, Bahnschrift Condensed, sans-serif",
+    "fontBody": "PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif",
+    "fontMono": "SFMono-Regular, Consolas, Liberation Mono, monospace",
+    "radius": "2/6/12",
+    "spacing": "4px base",
+    "icons": "inline Lucide SVG symbols; 16/20/24; stroke 1.8"
+  },
+  "shell": "single immersive game screen; top brand/status/best/actions; centered 16:9 canvas frame; bottom keyboard status deck; no navigation drift",
+  "states": ["menu", "countdown", "playing", "paused", "ending", "gameover"],
+  "pages": ["index.html only: garage/menu, race HUD, pause, help, results"],
+  "persistence": "localStorage apex-night-run-v1: bestScore, bestDistance, selectedCar, sound",
+  "mock": "No backend and no async API. Three deterministic car definitions and procedural traffic. All records local.",
+  "controls": ["A/D or arrows steer", "W/Up throttle", "S/Down brake", "Space/Shift nitro", "P/Escape pause", "M mute", "touch controls on coarse pointers"]
+}
