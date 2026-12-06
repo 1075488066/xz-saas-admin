@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#172b35" />
+    <meta name="description" content="落日海岸极速挑战：3D 街机赛车，直接打开即可游玩。" />
+    <title>落日狂飙 · COAST RUSH</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffcb66'/%3E%3Cpath d='M10 38h44M16 46h32M22 54h20' stroke='%23172b35' stroke-width='5'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-drive-fix.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bzu4gcXQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D 海岸赛车游戏画面"></canvas>
+      <div class="sun-glow" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="落日狂飙首页">
+          <span class="brand-symbol"><i></i><i></i><i></i></span>
+          <span><b>COAST<span>RUSH</span></b><small>落日海岸 · 极速挑战</small></span>
+        </a>
+        <div class="top-actions">
+          <div class="best"><span>最佳纪录</span><strong id="bestScore">000000</strong></div>
+          <button class="round-button" id="soundButton" aria-label="关闭声音" title="声音">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button class="round-button" id="helpButton" aria-label="操作指南" title="操作指南">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>
+          </button>
+          <button class="round-button pause" id="pauseButton" aria-label="暂停游戏" hidden>
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="menu" id="menuScreen">
+        <section class="hero">
+          <div class="eyebrow"><span></span> PACIFIC HIGHWAY · 07</div>
+          <h1>落日<span>狂飙</span></h1>
+          <p class="english-title">COAST <em>RUSH</em></p>
+          <p class="intro">沿着海岸一路向前。穿过车流，追上落日，<br />把所有烦恼甩在后视镜里。</p>
+          <div class="menu-bottom">
+            <button class="primary" id="startButton">
+              <span class="play-icon"><svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6V6Z"/></svg></span>
+              <span><small>READY TO DRIVE</small><b>开始竞速</b></span>
+              <span class="arrow">↗</span>
+            </button>
+            <div class="control-hint">
+              <span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+              <span><kbd>SPACE</kbd> 氮气</span>
+            </div>
+          </div>
+        </section>
+        <aside class="run-card">
+          <div class="run-card-top"><span>TODAY'S RUN</span><i></i></div>
+          <div class="location-art" aria-hidden="true">
+            <div class="mini-sun"></div>
+            <div class="mini-line line-one"></div>
+            <div class="mini-line line-two"></div>
+            <div class="mini-line line-three"></div>
+          </div>
+          <div class="location-name"><small>当前赛道</small><strong>太平洋海岸公路</strong><span>夕阳 · 晴朗 · 海风</span></div>
+          <div class="run-stats">
+            <div><small>最远里程</small><b id="bestDistance">0.00 <em>KM</em></b></div>
+            <div><small>最佳连击</small><b id="bestCombo">×1.0</b></div>
+          </div>
+          <p class="record-note">最高得分 <strong id="menuBestScore">0</strong></p>
+        </aside>
+      </main>
+
+      <section class="hud" id="hud" hidden aria-label="比赛信息">
+        <div class="hud-score">
+          <small>SCORE / 得分</small>
+          <strong id="score">000000</strong>
+          <div class="combo" id="combo"><span>COMBO</span><b>×1.0</b></div>
+        </div>
+        <div class="distance"><span id="distance">0.00</span><small>KM</small></div>
+        <div class="car-status">
+          <div class="health"><span>车身</span><div id="healthPips"><i></i><i></i><i></i></div></div>
+          <div class="nitro-label"><span>NITRO / 氮气</span><b id="nitroValue">100%</b></div>
+          <div class="nitro-track"><i id="nitroFill"></i></div>
+        </div>
+        <div class="speedometer">
+          <div class="speed-number" id="speed">0</div>
+          <div class="speed-unit">KM/H</div>
+          <div class="gear">GEAR <b id="gear">N</b></div>
+        </div>
+        <div class="race-message" id="raceMessage"><b></b><span></span></div>
+        <div class="countdown" id="countdown" hidden>3</div>
+      </section>
+
+      <section class="overlay" id="pauseScreen" hidden>
+        <div class="panel compact">
+          <small class="panel-kicker">TAKE A BREAK</small>
+          <h2>比赛暂停</h2>
+          <p>海风会等你，落日也会。</p>
+          <button class="primary full" id="resumeButton"><b>继续驾驶</b><span>↗</span></button>
+          <button class="secondary" id="restartButton">重新开始</button>
+          <button class="text-button" id="quitButton">返回首页</button>
+        </div>
+      </section>
+
+      <section class="overlay" id="resultScreen" hidden>
+        <div class="panel result-panel">
+          <small class="panel-kicker">RUN COMPLETE</small>
+          <h2 id="resultTitle">本次旅程结束</h2>
+          <div class="new-record" id="newRecord" hidden>新纪录</div>
+          <div class="final-score"><small>本局得分</small><strong id="finalScore">0</strong></div>
+          <div class="result-grid">
+            <div><small>行驶距离</small><b id="finalDistance">0.00 KM</b></div>
+            <div><small>完成超车</small><b id="finalOvertakes">0</b></div>
+            <div><small>近身超车</small><b id="finalNear">0</b></div>
+            <div><small>最佳连击</small><b id="finalCombo">×1.0</b></div>
+          </div>
+          <button class="primary full" id="againButton"><b>再跑一次</b><span>↗</span></button>
+          <button class="text-button" id="homeButton">返回海岸</button>
+        </div>
+      </section>
+
+      <div class="touch-controls" id="touchControls" hidden>
+        <div class="steer-buttons">
+          <button data-key="left" aria-label="左转">←</button>
+          <button data-key="right" aria-label="右转">→</button>
+        </div>
+        <div class="action-buttons">
+          <button class="brake" data-key="brake">刹车</button>
+          <button class="nitro" data-key="nitro">氮气</button>
+        </div>
+      </div>
+
+      <footer class="footer-hint" id="footerHint">
+        <span><i></i> 海岸环线畅通</span>
+        <span>WASD / 方向键驾驶 · SPACE 氮气 · P 暂停</span>
+      </footer>
+    </div>
+
+    <dialog id="helpDialog">
+      <div class="help-content">
+        <button class="dialog-close" id="closeHelp" aria-label="关闭">×</button>
+        <small class="panel-kicker">DRIVER GUIDE</small>
+        <h2>驾驶指南</h2>
+        <div class="help-grid">
+          <article><b>01</b><h3>转向与速度</h3><p>使用 A / D 或左右方向键切换车道，W / ↑ 加速，S / ↓ 刹车。触屏设备会自动加速。</p></article>
+          <article><b>02</b><h3>氮气与连击</h3><p>按空格或 Shift 使用氮气。连续超车提高连击，近身超车会获得更高分数并补充氮气。</p></article>
+          <article><b>03</b><h3>保护爱车</h3><p>碰撞会损失一格车身耐久，并清空连击。三次碰撞后结束本次旅程；路上的蓝色补给可恢复氮气。</p></article>
+        </div>
+        <button class="primary full" id="gotItButton"><b>准备好了</b><span>↗</span></button>
+      </div>
+    </dialog>
+
+  </body>
+</html>
