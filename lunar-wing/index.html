@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eeeaf3" />
+    <meta name="description" content="月翼使者 · 紫白礼服与羽翼法杖的风格化 3D 角色，可旋转查看并下载 GLB 模型。" />
+    <title>月翼使者 · LUNAR WING｜3D 角色展示</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2354349a'/%3E%3Cpath d='M32 10l5 17 15 5-15 5-5 17-5-17-15-5 15-5z' fill='%23f1d797'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewer" aria-label="可旋转缩放的月翼使者三维模型"></canvas>
+      <img class="model-poster" id="modelPoster" src="./model-preview.png" alt="月翼使者三维模型静态预览" hidden />
+      <div class="fallback-note" id="fallbackNote" hidden>当前显示静态预览 · 下载 GLB 可查看完整三维模型</div>
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grain"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">✦</span>
+          <span><b>LUNAR WING</b><small>CHARACTER GALLERY · 01</small></span>
+        </div>
+        <div class="top-right">
+          <span class="status"><i></i> 3D 模型已就绪</span>
+          <a class="icon-button" href="./LunarWing.glb" download="月翼使者-LunarWing.glb" aria-label="下载 GLB 模型" title="下载 GLB">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 20h14"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="intro">
+        <div class="eyebrow"><span></span> CELESTIAL MESSENGER</div>
+        <h1>月翼<span>使者</span></h1>
+        <p class="latin">LUNAR <em>WING</em></p>
+        <p class="description">月光织成长发，羽翼点缀裙摆。<br />将这份来自星海的祝福，带入你的三维世界。</p>
+        <div class="tags"><span>风格化手办</span><span>静态模型</span><span>PBR 材质</span></div>
+        <dl class="specs">
+          <div><dt>MODEL</dt><dd> procedural · 01</dd></div>
+          <div><dt>FORMAT</dt><dd>GLB / Three.js</dd></div>
+          <div><dt>RIG</dt><dd>无骨骼绑定</dd></div>
+        </dl>
+      </main>
+
+      <aside class="view-panel" aria-label="模型视角控制">
+        <span class="panel-label">VIEW ANGLE</span>
+        <div class="view-buttons">
+          <button data-view="front"><span>01</span>正面</button>
+          <button class="active" data-view="three"><span>02</span>四分之三</button>
+          <button data-view="side"><span>03</span>侧面</button>
+          <button data-view="back"><span>04</span>背面</button>
+        </div>
+        <button id="rotateButton" class="rotate-button" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></svg>
+          <span>自动旋转</span><i></i>
+        </button>
+      </aside>
+
+      <div class="model-caption">
+        <span>DRAG TO ROTATE</span>
+        <p>拖动旋转 · 双指 / 滚轮缩放</p>
+      </div>
+
+      <footer class="bottom-bar">
+        <p>根据角色设定图制作的程序化风格化模型，非高精度复刻。</p>
+        <a class="download" href="./LunarWing.glb" download="月翼使者-LunarWing.glb">
+          <span class="download-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 20h14"/></svg></span>
+          <span><small>DOWNLOAD MODEL</small><b>下载 GLB 模型</b></span>
+          <span class="file-size" id="fileSize">—</span>
+        </a>
+      </footer>
+
+      <div class="loading" id="loading">
+        <span class="loading-star">✦</span>
+        <b>正在编织月光</b>
+        <small>BUILDING CHARACTER</small>
+      </div>
+      <div class="error" id="error" hidden>
+        <h2>模型暂未显示</h2>
+        <p id="errorText">当前浏览器无法创建 3D 画面，你仍可以下载 GLB 模型。</p>
+        <a href="./LunarWing.glb" download>下载 GLB 模型</a>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
